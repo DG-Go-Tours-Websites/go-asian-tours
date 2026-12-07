@@ -1,46 +1,62 @@
-{{-- Contact Us, laid out like goasiantours.com/contact-us: survey hero, contact information boxes left, the enquiry form
-     in an orange frame right, Google Maps link, testimonials. Contact details: Admin > Site settings. --}}
-@extends('layouts.inner', ['wide' => true, 'contactToday' => false, 'heroText' => 'Fill out the quick form below and one of our Travel Designers will respond within 24 hours.'])
+{{-- Contact Us, laid out as goasiantours.com/contact-us/ (2026-12-07): rice-field photo hero; grey band with a photo and "Get in
+     Touch with Us" (head office, support email, phone, operating hours); "Send Us a Message" with the enquiry form; reviews,
+     "Our Articles" and "Request a quote". Contact details and hours: Admin > Site settings; the text under "Send Us a Message":
+     Admin > Pages > Contact (falls back to the source's line). --}}
+@extends('layouts.app')
 
 @php
     $tel = preg_replace('/[^+\d]/', '', $site['phone'] ?? '');
     $phoneShown = $site['phone_display'] ?: ($site['phone'] ?? '');
     $address = $site['address'] ?? '';
-    $boxes = array_filter([
-        ($site['email'] ?? '') ? ['mail', 'Email:', $site['email'], 'mailto:'.$site['email']] : null,
-        $tel ? ['phone', 'Telephone:', $phoneShown.'', 'tel:'.$tel] : null,
-        ($site['opening_hours'] ?? '') ? ['clock', 'Opening hours:', $site['opening_hours'], null] : null,
-        $address ? ['pin', 'Location:', $address, 'https://www.google.com/maps/search/?api=1&query='.urlencode($address)] : null,
-    ]);
+    $hours = array_values(array_filter(array_map('trim', preg_split('/\R/', (string) ($site['opening_hours'] ?? '')))));
+    $side = \App\Models\Media::byStem('gat-contact-side');
+    $contactIntro = trim(strip_tags($content)) !== '' ? $content : '<p>Fill out the quick form below and one of our Travel Designers will respond within 24 hours.</p>';
 @endphp
 
-@section('main')
-    <div class="grid items-start gap-12 lg:grid-cols-2">
-        <div>
-            <h2 class="text-center text-3xl font-extrabold text-brand-pine">Contact Information</h2>
-            @if(trim(strip_tags($content)) !== '')<div class="gat-prose mt-4">{!! $content !!}</div>@endif
-            <ul class="mt-6 space-y-4">
-                @foreach($boxes as [$ic, $label, $value, $href])
-                    <li>
-                        <{{ $href ? 'a' : 'div' }} @if($href) href="{{ $href }}" @endif @if($href && str_starts_with($href, 'http')) target="_blank" rel="noopener" @endif class="flex items-center gap-5 rounded-lg border border-brand-copper/20 bg-white px-6 py-4 shadow-[0_2px_10px_rgb(203_76_70/0.25)] hover:border-brand-copper/50">
-                            <x-icon :name="$ic" class="size-6 shrink-0 text-brand-copper"/>
-                            <span><span class="block font-semibold text-ink">{{ $label }}</span><span class="block text-[1.05rem] font-semibold text-ink-soft">{!! nl2br(e($value)) !!}</span></span>
-                        </{{ $href ? 'a' : 'div' }}>
-                    </li>
-                @endforeach
-            </ul>
+@section('content')
+    @include('partials.gat.page-hero', ['image' => \App\Models\Media::byStem('gat-contact-hero') ?? \App\Models\Media::byStem('gat-hero-1'), 'title' => $page->title, 'size' => 100, 'short' => true])
+
+    <section class="gat-section-grey py-14 lg:py-[5.6rem]" aria-labelledby="touch-title">
+        <div class="container-x grid items-center gap-12 lg:grid-cols-[38.125rem_1fr] lg:gap-[6.25rem]">
+            @if($side)<x-picture :path="$side->path" :alt="$side->alt ?? ''" sizes="(min-width: 1024px) 38rem, 100vw" class="h-[26rem] w-full object-cover sm:h-[34rem] lg:h-[43.75rem]"/>@endif
+            <div class="mobile-center">
+                <img src="{{ asset('images/site/ornament-phone.svg') }}" alt="" width="119" height="84" class="h-auto w-[6.375rem] max-lg:mx-auto" loading="lazy">
+                <h2 id="touch-title" class="mt-5 font-display text-2xl font-normal uppercase leading-tight text-ink lg:text-[1.75rem]">Get in Touch with Us</h2>
+                @if($address)
+                    <p class="mt-6 text-xl font-medium leading-tight">Head Office</p>
+                    <p class="mt-1.5 max-w-[35rem] text-lg leading-[1.2] max-lg:mx-auto">{{ $address }}</p>
+                @endif
+                @if(! empty($site['email']))
+                    <p class="mt-6 text-xl font-medium leading-tight">Customer Support Email:</p>
+                    <a href="mailto:{{ $site['email'] }}" class="mt-1 inline-block text-lg hover:text-brand-copper-dark">{{ $site['email'] }}</a>
+                @endif
+                @if($tel)
+                    <p class="mt-3 text-xl font-medium leading-tight">Phone (Available):</p>
+                    <a href="tel:{{ $tel }}" class="mt-1.5 inline-block text-[1.75rem] font-light leading-none text-brand-copper-dark hover:text-brand-copper sm:text-[2.1875rem]">{{ $phoneShown }}</a>
+                @endif
+                @if($hours)
+                    <h3 class="mt-9 font-display text-2xl font-medium uppercase leading-tight text-ink lg:text-[1.75rem]">Operating Hours</h3>
+                    <ul class="mt-6 space-y-3 text-lg font-medium leading-tight lg:text-xl">
+                        @foreach($hours as $line)<li>{{ $line }}</li>@endforeach
+                    </ul>
+                @endif
+            </div>
         </div>
-        <div class="border-[6px] border-brand-clay bg-white p-5 sm:p-7">
-            <h2 class="text-center text-xl font-bold">Send us a message</h2>
-            <p class="mb-5 mt-1 text-center text-sm text-ink-soft">One of our Travel Designers will respond within 24 hours.</p>
-            <x-enquiry-form form-id="contact" form-name="contact" :extras="true" submit-label="Submit"/>
+    </section>
+
+    <section class="bg-white py-14 lg:pb-[5.6rem] lg:pt-[5.6rem]" aria-labelledby="message-title">
+        <div class="container-x max-w-[42.5rem]">
+            <h2 id="message-title" class="text-center font-display text-[2rem] font-normal uppercase leading-none text-brand-pine-dark sm:text-[2.75rem]">Send Us a Message</h2>
+            <div class="mx-auto mt-5 max-w-[30rem] text-center text-lg leading-[1.25] lg:text-[1.375rem]">{!! $contactIntro !!}</div>
+            <div class="mt-10">
+                <x-enquiry-form form-id="contact" form-name="contact" submit-label="Send Message"/>
+            </div>
         </div>
-    </div>
-    @if($address)
-        <div class="mt-16 text-center">
-            <h2 class="text-2xl font-extrabold">Find Us on Google Maps</h2>
-            <a class="btn btn-outline-blue mt-4" target="_blank" rel="noopener"
-               href="https://www.google.com/maps/search/?api=1&query={{ urlencode($address) }}"><x-icon name="pin" class="size-4"/> Open our office in Google Maps</a>
-        </div>
-    @endif
+    </section>
+
+    @include('partials.gat.testimonials', ['testimonials' => $testimonials])
+    @include('partials.gat.articles', ['posts' => $posts])
+    @include('partials.gat.request-quote')
 @endsection
+@section('flush_footer', '1')
+@section('dark_header', '1')

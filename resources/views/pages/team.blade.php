@@ -1,30 +1,43 @@
-{{-- Meet The Team, laid out like goasiantours.com/travel-agents: consultant cards (photo, name, intro) with a
-     "See More" profile pop-up. People: Admin > Team; intro text: Admin > Pages > Meet Our Team. --}}
-@extends('layouts.inner', ['heroTitle' => 'Meet The Team', 'wide' => true])
+{{-- Meet The Team, laid out as goasiantours.com/meet-the-team/ (2026-12-07): the About photo hero with "Meet The Team", then
+     grey cards (photo, first name, the short teaser with the brand in bold, the company Facebook link, "See More" opening the
+     profile pop-up), the newsletter band and "Request a quote". People: Admin > Team (bio = the card teaser, profile = the
+     pop-up text); an intro in Admin > Pages > Meet Our Team shows above the cards when filled in. --}}
+@extends('layouts.app')
 
-@section('main')
-    <div class="text-center">
-        <h2 class="gat-h2">Our Travel Consultants</h2>
-        @if(trim(strip_tags($content)) !== '' && ! str_contains($content, '[PLACEHOLDER'))<div class="gat-prose mx-auto mt-5 max-w-3xl">{!! $content !!}</div>@endif
-    </div>
-    @if($members->isNotEmpty())
-        <div x-data="{ open: null }" @keydown.escape.window="open = null" x-effect="document.body.classList.toggle('overflow-hidden', open !== null)">
-            <ul class="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-                @foreach($members as $m)
-                    <li class="flex flex-col overflow-hidden bg-white text-center shadow-[0_6px_18px_-8px_rgb(0_0_0/0.3)]">
-                        <div class="aspect-[3/4] overflow-hidden bg-brand-frost">
-                            @if($m->image)<x-picture :path="$m->image" sizes="(min-width: 1024px) 18rem, (min-width: 640px) 45vw, 92vw" class="h-full w-full object-cover object-top"/>
-                            @else<span class="grid h-full w-full place-items-center text-brand-pine/60" aria-hidden="true"><x-icon name="users" class="h-20 w-20"/></span>@endif
-                        </div>
-                        <div class="flex flex-1 flex-col p-5">
-                            <h2 class="text-xl font-bold text-brand-pine">{{ $m->name }}</h2>
-                            @if($m->role)<p class="mt-1 text-[0.7rem] font-bold uppercase tracking-[0.14em] text-ink-soft">{{ $m->role }}</p>@endif
-                            @if($m->bio)<p class="mt-3 line-clamp-4 text-[0.88rem] text-ink-soft">{{ $m->bio }}</p>@endif
-                            <p class="mt-auto pt-5"><button type="button" class="btn btn-primary btn-sm" @click="open = {{ $m->id }}" aria-haspopup="dialog">See More <span class="sr-only">about {{ $m->name }}</span></button></p>
-                        </div>
-                    </li>
-                @endforeach
-            </ul>
+@php
+    $hero = \App\Models\Media::byStem('gat-about-hero') ?? \App\Models\Media::byStem('gat-about-thumb');
+    $fb = $site['facebook_url'] ?? '';
+    // the source sets the brand name in bold inside each teaser
+    $teaser = fn ($text) => preg_replace('/\b(GoAsianTours|Go Asian Tours,?)/', '<strong class="font-bold">$1</strong>', e($text));
+@endphp
+
+@section('content')
+    @include('partials.gat.page-hero', ['image' => $hero, 'title' => 'Meet The Team', 'size' => 75])
+
+    <section class="bg-white pb-16 pt-14 lg:pb-[4.2rem] lg:pt-[6.25rem]" aria-label="Our travel consultants">
+        <div class="container-x">
+            @if(trim(strip_tags($content)) !== '' && ! str_contains($content, '[PLACEHOLDER'))<div class="gat-prose mx-auto mb-12 max-w-3xl text-center">{!! $content !!}</div>@endif
+            @if($members->isNotEmpty())
+                <div x-data="{ open: null }" @keydown.escape.window="open = null" x-effect="document.body.classList.toggle('overflow-hidden', open !== null)">
+                    <ul class="mx-auto grid max-w-[24rem] gap-10 sm:max-w-none sm:grid-cols-2 lg:grid-cols-4 lg:px-2.5">
+                        @foreach($members as $m)
+                            <li class="flex flex-col bg-brand-mist shadow-[0_14px_14px_-10px_rgb(0_0_0/0.12)]">
+                                <div class="h-[17rem] overflow-hidden bg-brand-frost sm:h-[14.75rem]">
+                                    @if($m->image)<x-picture :path="$m->image" sizes="(min-width: 1024px) 18.5rem, (min-width: 640px) 45vw, 92vw" class="h-full w-full object-cover object-top"/>
+                                    @else<span class="grid h-full w-full place-items-center text-brand-pine/60" aria-hidden="true"><x-icon name="users" class="h-20 w-20"/></span>@endif
+                                </div>
+                                <div class="flex flex-1 flex-col px-3.5 pb-3.5 pt-5">
+                                    <h2 class="font-display text-[1.375rem] font-medium uppercase leading-normal text-brand-pine-dark">{{ \Illuminate\Support\Str::before($m->name, ' ') }}</h2>
+                                    @if($m->role)<p class="sr-only">{{ $m->role }}</p>@endif
+                                    @if($m->bio)<p class="mt-4 text-[1.0625rem] leading-normal text-[#666]">{!! $teaser($m->bio) !!}</p>@endif
+                                    <div class="mt-auto flex items-center justify-between pt-8">
+                                        @if($fb)<a href="{{ $fb }}" target="_blank" rel="noopener" class="grid size-10 place-items-center text-brand-copper-dark hover:text-brand-copper" aria-label="Go Asian Tours on Facebook (opens in a new tab)"><x-icon name="facebook" class="size-5"/></a>@else<span></span>@endif
+                                        <button type="button" class="inline-flex min-h-[3.375rem] items-center bg-brand-copper-dark px-[1.875rem] text-base font-medium text-white transition hover:bg-brand-pine" @click="open = {{ $m->id }}" aria-haspopup="dialog">See More <span class="sr-only">about {{ $m->name }}</span></button>
+                                    </div>
+                                </div>
+                            </li>
+                        @endforeach
+                    </ul>
 
             @foreach($members as $m)
                 @php
@@ -52,6 +65,13 @@
                     </div>
                 </div>
             @endforeach
+                </div>
+            @endif
         </div>
-    @endif
+    </section>
+
+    @include('partials.gat.newsletter', ['newsletterPhoto' => 'gat-band-falls'])
+    @include('partials.gat.request-quote')
 @endsection
+@section('flush_footer', '1')
+@section('dark_header', '1')

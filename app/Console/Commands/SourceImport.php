@@ -313,7 +313,7 @@ class SourceImport extends Command
             $role = preg_match('/\b(manager|travel sales consultant|travel consultant)\b/i', ($t['teaser'] ?? '').' '.$t['intro'], $m) ? Str::title($m[1]) : null;
             TeamMember::updateOrCreate(['name' => $t['name']], [
                 'role' => $role, 'bio' => Str::limit($t['teaser'] ?: $t['intro'], 400), 'profile' => Html::clean($t['bio']) ?: null,
-                'image' => $this->image($t['photo'], "{$t['name']}, Go Asian Tours"),
+                'image' => $this->image($t['card_photo'] ?? $t['photo'], "{$t['name']}, Go Asian Tours"), // the card photo where it differs from the profile's
                 'sort' => $n + 1, 'is_active' => true,
             ]);
         }

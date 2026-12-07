@@ -106,6 +106,12 @@
     .gat-prose a { color: var(--color-brand-teal); text-decoration: underline; text-underline-offset: 2px; }
     .gat-prose strong { font-weight: 700; }
     .gat-prose figure img, .gat-prose > img { border-radius: .75rem; width: 100%; max-width: 40rem; height: auto; }
+    /* About "What Sets Us Apart": h3 + a list with the source's copper tick-box icons */
+    .gat-ticks h3 { margin-top: 2rem; font-size: 1.375rem; line-height: 1; font-weight: 500; color: var(--color-brand-pine-dark); }
+    .gat-ticks ul { margin-top: 1.5rem; display: grid; gap: .75rem; }
+    .gat-ticks li { display: flex; align-items: flex-start; gap: .5rem; line-height: 1.1; }
+    .gat-ticks li::before { content: ''; flex: none; width: 1.875rem; height: 1.875rem; margin-top: -.25rem; background: url('/images/site/tick-box.svg') center / contain no-repeat; }
+    @media (min-width: 64rem) { .gat-ticks h3 { font-size: 1.75rem; } .gat-ticks li { font-size: 1.375rem; } }
     .gat-prose blockquote { border-left: 3px solid var(--color-brand-copper); padding-left: 1rem; font-style: italic; }
 
     /* Buttons: ONE system for every call to action. Shape, type, size and hover are shared;

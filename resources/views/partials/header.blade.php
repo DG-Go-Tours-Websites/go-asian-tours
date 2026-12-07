@@ -25,15 +25,17 @@
     // the header is always on a dark background (the hero, or pine after scrolling / on light pages): the white logo
     $logoSrc = $logo ? $logo->url(min(480, max($logo->widths))) : asset('images/site/logo-white.webp').'?v='.@filemtime(public_path('images/site/logo-white.webp'));
     $solid = \Illuminate\Support\Facades\View::hasSection('solid_header');
+    // dark_header: stays fixed over the page's photo hero but is pine from the start (About, Why Us, as on the source)
+    $dark = $solid || \Illuminate\Support\Facades\View::hasSection('dark_header');
     $email = $site['email'] ?? '';
     $phone = $site['phone'] ?? '';
     $phoneDisplay = $site['phone_display'] ?: $phone;
 @endphp
 <header class="{{ $solid ? 'sticky' : 'fixed inset-x-0' }} top-0 z-40 transition-colors duration-300"
-        x-data="{ mobile: false, menu: null, scrolled: {{ $solid ? 'true' : 'false' }}, shrink: false,
+        x-data="{ mobile: false, menu: null, scrolled: {{ $dark ? 'true' : 'false' }}, shrink: false,
                   hover(name) { if (window.matchMedia('(hover: hover)').matches) this.menu = name } }"
         @keydown.escape="mobile = false; menu = null" @click.outside="menu = null"
-        x-init="shrink = window.scrollY > 24{{ $solid ? '' : '; scrolled = shrink' }}" @scroll.window.passive="shrink = window.scrollY > 24{{ $solid ? '' : '; scrolled = shrink' }}"
+        x-init="shrink = window.scrollY > 24{{ $dark ? '' : '; scrolled = shrink' }}" @scroll.window.passive="shrink = window.scrollY > 24{{ $dark ? '' : '; scrolled = shrink' }}"
         :class="scrolled || mobile ? 'bg-brand-pine/95 backdrop-blur shadow-lg' : 'bg-transparent'">
     <div class="flex items-center justify-between gap-4 px-4 text-white transition-[padding] duration-300 sm:px-6 lg:px-[4.7rem]" :class="shrink || mobile ? 'py-2.5' : 'py-4 lg:py-[0.94rem]'">
         <a href="{{ route('home') }}" class="shrink-0" aria-label="{{ $site['brand_name'] }}">

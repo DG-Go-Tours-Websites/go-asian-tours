@@ -24,6 +24,18 @@ class PageController extends Controller
         ]);
     }
 
+    /** Page rich text cut at each <h2>: [['title' => heading text, 'html' => what follows it], ...]; text before the first h2 is dropped. */
+    public static function blocks(string $html): array
+    {
+        $parts = preg_split('~<h2[^>]*>(.*?)</h2>~s', $html, -1, PREG_SPLIT_DELIM_CAPTURE);
+        $out = [];
+        for ($i = 1; $i < count($parts); $i += 2) {
+            $out[] = ['title' => trim(html_entity_decode(strip_tags($parts[$i]))), 'html' => trim($parts[$i + 1] ?? '')];
+        }
+
+        return $out;
+    }
+
     /** Page rich text with {company} filled in and a leading heading that only repeats the page title removed. */
     public static function content(Page $page): string
     {
@@ -34,9 +46,9 @@ class PageController extends Controller
             || in_array(preg_replace('/[^a-z]/', '', strtolower(strip_tags($m[1]))), ['aboutus', 'termsandconditions', 'privacypolicy'], true) ? '' : $m[0], $html);
     }
 
-    public function about() { return $this->render('about', 'pages.about', 'about'); }
+    public function about() { return $this->render('about', 'pages.about', 'about', ['testimonials' => Testimonial::forPage()]); }
 
-    public function why() { return $this->render('why', 'pages.why', 'why'); }
+    public function why() { return $this->render('why', 'pages.why', 'why', ['testimonials' => Testimonial::forPage()]); }
 
     /** Meet Our Team: consultant cards from Admin > Team, intro text from Admin > Pages. */
     public function team() { return $this->render('team', 'pages.team', 'team', ['members' => \App\Models\TeamMember::active()->get()]); }
@@ -58,6 +70,8 @@ class PageController extends Controller
 
         return view('pages.faqs', [
             'faqs' => $faqs,
+            'testimonials' => Testimonial::forPage(),
+            'posts' => \App\Models\Post::published()->reorder('published_at')->take(3)->get(), // the source's three oldest articles
             'seo' => Seo::make('Frequently Asked Questions', 'Answers about our bespoke luxury tours of Asia: experiences, planning, bookings, guides, accommodation and travel advice.', [
                 'canonical' => route('faqs'), 'schema' => [Seo::faqSchema($faqs)],
                 'breadcrumbs' => [['name' => 'Home', 'url' => url('/')], ['name' => 'FAQs', 'url' => route('faqs')]],
@@ -65,7 +79,13 @@ class PageController extends Controller
         ]);
     }
 
-    public function contact() { return $this->render('contact', 'pages.contact', 'contact'); }
+    public function contact()
+    {
+        return $this->render('contact', 'pages.contact', 'contact', [
+            'testimonials' => Testimonial::forPage(),
+            'posts' => \App\Models\Post::published()->reorder('published_at')->take(3)->get(),
+        ]);
+    }
 
     public function terms() { return $this->render('terms', 'pages.legal', 'terms'); }
 

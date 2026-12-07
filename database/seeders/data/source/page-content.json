@@ -71,14 +71,6 @@
   {
    "question": "How can I contact your customer service team?",
    "answer": "<p>Our customer service team is available via <strong>email, phone</strong>, or our <strong>live chat</strong> service. Visit our <strong>Contact Us</strong> page to reach out, and we’ll be happy to assist you with any inquiries or special requests.</p>"
-  },
-  {
-   "question": "Destinations",
-   "answer": "<ul>\n<li>\n<a href=\"/destinations/japan/\">\n<em></em>\nJapan\n</a>\n</li>\n<li>\n<a href=\"/destinations/thailand/\">\n<em></em>\nThailand\n</a>\n</li>\n<li>\n<a href=\"/destinations/vietnam/\">\n<em></em>\nVietnam\n</a>\n</li>\n<li>\n<a href=\"/destinations/singapore/\">\n<em></em>\nSingapore\n</a>\n</li>\n</ul>"
-  },
-  {
-   "question": "About Us",
-   "answer": "<ul>\n<li>\n<a href=\"/about-us/\">\n<em></em>\nAbout Us\n</a>\n</li>\n<li>\n<a href=\"/meet-the-team/\">\n<em></em>\nMeet The Team\n</a>\n</li>\n<li>\n<a href=\"/testimonial/\">\n<em></em>\nTestimonial\n</a>\n</li>\n<li>\n<a href=\"/terms-and-conditions/\">\n<em></em>\nTerms and Conditions\n</a>\n</li>\n</ul>"
   }
  ],
  "team": [
@@ -87,56 +79,57 @@
    "photo": "https://goasiantours.com/wp-content/uploads/2026/06/Headshot-Go-Asian-Tours.png",
    "bio": "<p>Hi, I’m Ian, Manager at Go Asian Tours, bringing a wealth of experience in tourism and creating tailor-made itineraries for travellers from around the world.</p><p>I’m passionate about designing personalised journeys that showcase the beauty, culture, and diversity of Asia, from vibrant cities and ancient temples to breathtaking landscapes and hidden local gems.</p><p>I love helping travellers enjoy authentic experiences and discover the true spirit of Asia.</p>",
    "intro": "Hi, I’m Ian, Manager at Go Asian Tours, bringing a wealth of experience in tourism and creating tailor-made itineraries for travellers from around the world. I’m passionate about designing personalised journeys that showcase the beauty, culture, and diversity of Asia, from vibrant cities and ancient temples to breathtaking landscapes and hidden local gems. I love helping travellers enjoy authentic",
-   "teaser": null
+   "teaser": "Hi, I’m Ian, Manager at Go Asian Tours, bringing a wealth of experience in tourism…",
+   "card_photo": "https://goasiantours.com/wp-content/uploads/2026/09/image-7.png"
   },
   {
    "name": "Micheal Devaney",
    "photo": "https://goasiantours.com/wp-content/uploads/2025/07/rectangle-3084-687e2794493e2.webp",
    "bio": "<p>I’m Michael, your dedicated Travel Consultant at <strong>GoAsianTours</strong>, here to make your dream Asia trip a reality.</p><p> From Kyoto’s serene temples to Hanoi’s vibrant street life, I’ll design a journey that blends elegance, heritage, and unforgettable moments.</p>",
    "intro": "I’m Michael, your dedicated Travel Consultant at GoAsianTours , here to make your dream Asia trip a reality. From Kyoto’s serene temples to Hanoi’s vibrant street life, I’ll design a journey that blends elegance, heritage, and unforgettable moments.",
-   "teaser": null
+   "teaser": "Hi Guys! My name is Michael and I am a travel consultant for GoAsianTours…"
   },
   {
    "name": "Shaun Liszek",
    "photo": "https://goasiantours.com/wp-content/uploads/2025/07/Rectangle-3084.webp",
    "bio": "<p>Hi, I’m Shaun, your personal Travel Consultant with <strong>GoAsianTours</strong>.</p><p>Wander ancient streets in Hoi An and feel the pulse of Tokyo at night—together we’ll craft a journey rich in culture, colour, and meaningful experiences made just for you.</p>",
    "intro": "Hi, I’m Shaun, your personal Travel Consultant with GoAsianTours . Wander ancient streets in Hoi An and feel the pulse of Tokyo at night—together we’ll craft a journey rich in culture, colour, and meaningful experiences made just for you.",
-   "teaser": null
+   "teaser": "It’s great to meet you! I’m Shaun, your Travel Consultant with GoAsianTours…"
   },
   {
    "name": "Roman Shepley",
    "photo": "https://goasiantours.com/wp-content/uploads/2025/07/Rectangle-3084-1.webp",
    "bio": "<p>I’m Roman, Travel Sales Consultant at <strong>GoAsianTours</strong>, ready to help you discover the magic of Asia.</p><p> Imagine gliding through Ha Long Bay at sunrise, or exploring Chiang Mai’s golden temples—let’s design an adventure worth telling stories about.</p>",
    "intro": "I’m Roman, Travel Sales Consultant at GoAsianTours , ready to help you discover the magic of Asia. Imagine gliding through Ha Long Bay at sunrise, or exploring Chiang Mai’s golden temples—let’s design an adventure worth telling stories about.",
-   "teaser": null
+   "teaser": "Hi fellow travelers! I’m Roman, a Travel Sales Consultant for GoAsianTours…"
   },
   {
    "name": "Mike Connolly",
    "photo": "https://goasiantours.com/wp-content/uploads/2025/07/Rectangle-3084-3.webp",
    "bio": "<p> Hello, I’m Mike, a Travel Consultant with <strong>GoAsianTours</strong>.</p><p>I love turning travel dreams into immersive escapes—like sailing around Phuket’s hidden coves or wandering Japan’s quiet ryokans. Let’s craft a seamless, luxurious adventure tailored entirely to your travel style.</p>",
    "intro": "Hello, I’m Mike, a Travel Consultant with GoAsianTours . I love turning travel dreams into immersive escapes—like sailing around Phuket’s hidden coves or wandering Japan’s quiet ryokans. Let’s craft a seamless, luxurious adventure tailored entirely to your travel style.",
-   "teaser": null
+   "teaser": "Hi, I’m Mike, a Travel Consultant at GoAsianTours…"
   },
   {
    "name": "Brian REIDY",
    "photo": "https://goasiantours.com/wp-content/uploads/2025/07/Rectangle-3084-4.webp",
    "bio": "<p>Hi, I’m Brian, your <strong>GoAsianTours</strong> Travel Sales Consultant.</p><p>Whether it’s sipping tea in a Kyoto garden or watching sunrise over Bagan’s temples, I’ll help shape your ideal getaway—elegant, enriching, and authentically Asian in every detail.</p>",
    "intro": "Hi, I’m Brian, your GoAsianTours Travel Sales Consultant. Whether it’s sipping tea in a Kyoto garden or watching sunrise over Bagan’s temples, I’ll help shape your ideal getaway—elegant, enriching, and authentically Asian in every detail.",
-   "teaser": null
+   "teaser": "Hello, I’m Brian, a Travel Sales Consultant for GoAsianTours…"
   },
   {
    "name": "Adam Smith",
    "photo": "https://goasiantours.com/wp-content/uploads/2025/08/resized_image.webp",
    "bio": "<p>Hi, I’m Adam, Travel Consultant with <strong>GoAsianTours</strong>.</p><p>Let’s explore the jungles of Borneo or dine under lanterns in Hoi An. I’ll guide you through a journey that feels personal, luxurious, and deeply connected to Asia’s natural and cultural wonders.</p>",
    "intro": "Hi, I’m Adam, Travel Consultant with GoAsianTours . Let’s explore the jungles of Borneo or dine under lanterns in Hoi An. I’ll guide you through a journey that feels personal, luxurious, and deeply connected to Asia’s natural and cultural wonders.",
-   "teaser": null
+   "teaser": "Hi, I’m Adam, a Travel Consultant with GoAsianTours…"
   },
   {
    "name": "Briannon",
    "photo": "https://goasiantours.com/wp-content/uploads/2026/09/unnamed.webp",
    "bio": "<p>Hi! My name is Briannon and I am a travel consultant with Go Asian Tours. As a lover of travel, myself, it is my goal to make every trip booked through Go Asian Tours the trip of a lifetime.</p><p>From the buzzing street food markets of Bangkok to the peaceful temples of Kyoto and the breathtaking landscapes of Vietnam, I love helping travellers discover the very best of Asia. I'll take the time to understand what makes your perfect holiday and create an itinerary that's tailored just for you.</p>",
    "intro": "Hi! My name is Briannon and I am a travel consultant with Go Asian Tours. As a lover of travel, myself, it is my goal to make every trip booked through Go Asian Tours the trip of a lifetime. From the buzzing street food markets of Bangkok to the peaceful temples of Kyoto and the breathtaking landscapes of Vietnam, I love helping travellers discover the very best of Asia. I'll take the time to unde",
-   "teaser": null
+   "teaser": "Hi, I’m Briannon, a Travel Consultant with GoAsianTours…"
   }
  ],
  "testimonials": [
