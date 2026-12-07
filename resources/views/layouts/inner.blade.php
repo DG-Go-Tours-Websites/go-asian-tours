@@ -20,7 +20,7 @@
     @endif
     @yield('after')
     @if($testimonialsOn ?? true)
-        @include('partials.gat.testimonial-cards', ['testimonials' => $testimonials ?? \App\Models\Testimonial::forPage(), 'title' => 'See <span class="text-brand-blue">what people are saying</span> about this trip'])
+        @include('partials.gat.testimonial-cards', ['testimonials' => $testimonials ?? \App\Models\Testimonial::forPage(), 'title' => 'See <span class="text-brand-teal">what people are saying</span> about this trip'])
     @endif
     @if($contactToday ?? true)@include('partials.gat.contact-today')@endif
 @endsection

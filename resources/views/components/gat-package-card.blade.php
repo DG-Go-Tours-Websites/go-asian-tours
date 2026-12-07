@@ -7,12 +7,12 @@
     $off = ($p->price_was && $p->price_from && $p->price_was > $p->price_from) ? (int) round(100 - $p->price_from / $p->price_was * 100) : null;
     $incl = $p->tourType?->inclusionList() ?? [];
 @endphp
-<article {{ $attributes->merge(['class' => 'flex flex-col bg-brand-navy text-white shadow-xl']) }}>
-    <a href="{{ $p->url() }}" class="relative block aspect-[5/3] overflow-hidden bg-brand-navy-dark" tabindex="-1" aria-hidden="true">
+<article {{ $attributes->merge(['class' => 'flex flex-col bg-brand-pine text-white shadow-xl']) }}>
+    <a href="{{ $p->url() }}" class="relative block aspect-[5/3] overflow-hidden bg-brand-pine-dark" tabindex="-1" aria-hidden="true">
         @if($cover)<x-picture :path="$cover" sizes="(min-width: 1024px) 26rem, 85vw" class="h-full w-full object-cover"/>@endif
-        <span class="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-brand-navy to-transparent"></span>
+        <span class="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-brand-pine to-transparent"></span>
         @if(($site['google_rating_enabled'] ?? '0') === '1' && ($site['google_rating'] ?? ''))
-            <span class="absolute right-3 top-3 inline-flex items-center gap-1 bg-brand-red px-2 py-1 text-[0.62rem] font-bold uppercase text-white">
+            <span class="absolute right-3 top-3 inline-flex items-center gap-1 bg-brand-copper px-2 py-1 text-[0.62rem] font-bold uppercase text-white">
                 <x-icon name="star" class="size-3"/> {{ $site['google_rating'] }} Excellent reviews on Google</span>
         @endif
     </a>
@@ -22,7 +22,7 @@
             @if($p->price_from)
                 @if($off)<span class="text-[0.7rem] text-white/70 line-through">From ${{ number_format($p->price_was) }}</span>@endif
                 <span class="text-2xl font-extrabold">${{ number_format($p->price_from) }}</span>
-                @if($off)<span class="bg-brand-red/30 px-2 py-0.5 text-[0.62rem] font-semibold text-[#ff8a84]">{{ $off }}% OFF</span>@endif
+                @if($off)<span class="bg-brand-copper/30 px-2 py-0.5 text-[0.62rem] font-semibold text-[#ff8a84]">{{ $off }}% OFF</span>@endif
             @else
                 <span class="text-sm font-semibold text-white/85">Price on request</span>
             @endif

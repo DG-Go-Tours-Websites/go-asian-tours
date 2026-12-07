@@ -20,12 +20,12 @@
             <button type="button" class="btn-pill mt-8 w-full max-w-xl" @click="$store.modal.show()">Start Your Journey Today <x-icon name="arrow-right" class="size-4"/></button>
         </div>
         <div class="saltire bg-[#e7f6ff] px-6 py-14 sm:px-12 lg:pr-[max(2.5rem,calc((100vw-80rem)/2+1.5rem))]">
-            <p class="inline-flex items-center gap-1.5 text-[0.75rem] font-semibold text-ink"><x-icon name="calendar" class="size-3.5 text-brand-red"/> The DIY Travel Problem</p>
-            <h3 class="mt-2 text-2xl font-bold text-ink">Doing it <span class="italic text-brand-blue">Yourself</span></h3>
+            <p class="inline-flex items-center gap-1.5 text-[0.75rem] font-semibold text-ink"><x-icon name="calendar" class="size-3.5 text-brand-copper"/> The DIY Travel Problem</p>
+            <h3 class="mt-2 text-2xl font-bold text-ink">Doing it <span class="italic text-brand-teal">Yourself</span></h3>
             <ul class="mt-6 max-w-xl space-y-3">
                 @foreach($s['diy'] ?? [] as [$t, $sub])
                     <li class="flex gap-3 rounded bg-white px-4 py-3 shadow-sm">
-                        <span class="mt-0.5 grid size-5 shrink-0 place-items-center rounded-sm bg-brand-red text-white"><x-icon name="x" class="size-3.5"/></span>
+                        <span class="mt-0.5 grid size-5 shrink-0 place-items-center rounded-sm bg-brand-copper text-white"><x-icon name="x" class="size-3.5"/></span>
                         <span><span class="block text-[0.9rem] font-bold text-ink">{{ $t }}</span><span class="block text-[0.78rem] text-ink-soft">{{ $sub }}</span></span>
                     </li>
                 @endforeach

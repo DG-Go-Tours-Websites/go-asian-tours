@@ -10,7 +10,7 @@
         <h1 class="mt-3 text-3xl font-extrabold leading-tight sm:text-4xl">{{ $post->title }}</h1>
         <p class="mt-2 text-sm text-ink-soft">{{ $post->published_at->format('F j, Y') }} &middot; {{ $post->readingMinutes() }} min read</p>
         @if($post->image)
-            <div class="mt-6 overflow-hidden rounded-2xl bg-brand-sky"><x-picture :path="$post->image" priority sizes="(min-width: 1024px) 50rem, 100vw" class="max-h-[30rem] w-full object-cover"/></div>
+            <div class="mt-6 overflow-hidden rounded-2xl bg-brand-sand"><x-picture :path="$post->image" priority sizes="(min-width: 1024px) 50rem, 100vw" class="max-h-[30rem] w-full object-cover"/></div>
         @endif
         @php
             $t = preg_replace('/[^a-z]/', '', strtolower($post->title));

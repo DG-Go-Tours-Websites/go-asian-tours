@@ -1,5 +1,5 @@
 {{-- Expects: $title (the page H1), optional $crumbs [[name,url]], $lead --}}
-<section class="bg-brand-navy text-white">
+<section class="bg-brand-pine text-white">
     <div class="container-x pt-28 pb-10 sm:pt-36 sm:pb-14">
         @if(!empty($crumbs))
             <nav aria-label="Breadcrumb" class="text-sm text-white/80 mb-3">

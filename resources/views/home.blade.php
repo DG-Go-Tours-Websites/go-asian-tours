@@ -41,7 +41,7 @@
         <p class="gat-eyebrow on-dark justify-center"><span class="dot"></span>Authentic Scotland Experiences</p>
         <h1 id="hero-title" class="mt-3 text-[1.6rem] font-extrabold uppercase leading-[1.08] tracking-tight sm:mt-5 sm:text-5xl lg:text-[3.6rem]">
             Find the best value vacation
-            <span class="mt-1 block font-normal italic"><span class="underline decoration-brand-red decoration-2 underline-offset-[0.2em]">Trip to Scotland</span></span>
+            <span class="mt-1 block font-normal italic"><span class="underline decoration-brand-copper decoration-2 underline-offset-[0.2em]">Trip to Scotland</span></span>
         </h1>
         <p class="mx-auto mt-6 hidden max-w-2xl text-base leading-relaxed text-white/95 sm:block sm:text-lg">
             Discover the Highlands and Islands via <strong>self-drive</strong>, <strong>chauffeur-driven</strong>, or guided <strong>coach tours</strong>, complete with expert local insights and boutique accommodations.
@@ -49,9 +49,9 @@
         <p class="mx-auto mt-3 max-w-xs text-[0.9rem] font-extrabold italic leading-snug sm:mt-6 sm:max-w-none sm:text-xl">Complete The Survey Below For Exclusive Access To Our Top Package Deals</p>
         <div class="mx-auto mt-4 max-w-2xl text-left sm:mt-5"><x-hero-survey/></div>
         <ul class="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-[0.72rem] sm:mt-8 font-bold uppercase tracking-wide max-sm:grid max-sm:grid-cols-3 max-sm:items-start max-sm:gap-x-2 max-sm:text-[0.6rem] max-sm:tracking-normal max-sm:[&>li]:flex-col max-sm:[&>li]:gap-1">
-            <li class="inline-flex items-center gap-1.5"><x-icon name="star" class="size-4 text-brand-red"/> 4.9 · 207+ Reviews</li>
-            <li class="inline-flex items-center gap-1.5 sm:border-l sm:border-white/30 sm:pl-6"><x-icon name="shield" class="size-4 text-brand-red"/> Fully Protected</li>
-            <li class="inline-flex items-center gap-1.5 sm:border-l sm:border-white/30 sm:pl-6"><x-icon name="user" class="size-4 text-brand-red"/> Local Scottish Experts</li>
+            <li class="inline-flex items-center gap-1.5"><x-icon name="star" class="size-4 text-brand-copper"/> 4.9 · 207+ Reviews</li>
+            <li class="inline-flex items-center gap-1.5 sm:border-l sm:border-white/30 sm:pl-6"><x-icon name="shield" class="size-4 text-brand-copper"/> Fully Protected</li>
+            <li class="inline-flex items-center gap-1.5 sm:border-l sm:border-white/30 sm:pl-6"><x-icon name="user" class="size-4 text-brand-copper"/> Local Scottish Experts</li>
         </ul>
     </div>
 </section>
@@ -59,10 +59,10 @@
 {{-- 2. PROMISES: navy band, four icons in circles (hidden on phones, shown from md) --}}
 <section class="hidden bg-[#0b1f3a] text-white md:block" aria-label="Why book with us">
     <div class="container-x grid grid-cols-2 divide-white/15 py-12 lg:grid-cols-4 lg:divide-x lg:py-16">
-        @foreach([['star', 'No Hidden Fees', 'What you see is what you pay no surprises, just great value.', 'text-brand-blue border-brand-blue'],
-                  ['shield', 'Best Price Guaranteed', 'The best value at the most competitive rates.', 'text-brand-red border-brand-red'],
-                  ['pin', 'Locally Crafted Itineraries', 'Designed by experts who know Scotland inside and out', 'text-brand-blue border-brand-blue'],
-                  ['headset', '7 Days a Week Support', 'Access to help throughout your journey.', 'text-brand-red border-brand-red']] as [$ic, $t, $s, $c])
+        @foreach([['star', 'No Hidden Fees', 'What you see is what you pay no surprises, just great value.', 'text-brand-teal border-brand-teal'],
+                  ['shield', 'Best Price Guaranteed', 'The best value at the most competitive rates.', 'text-brand-copper border-brand-copper'],
+                  ['pin', 'Locally Crafted Itineraries', 'Designed by experts who know Scotland inside and out', 'text-brand-teal border-brand-teal'],
+                  ['headset', '7 Days a Week Support', 'Access to help throughout your journey.', 'text-brand-copper border-brand-copper']] as [$ic, $t, $s, $c])
             <div class="px-4 py-5 text-center">
                 <span class="mx-auto grid size-16 place-items-center rounded-full border {{ $c }}"><x-icon :name="$ic" class="size-6"/></span>
                 <h2 class="mt-5 text-lg font-semibold sm:text-xl">{{ $t }}</h2>
@@ -73,7 +73,7 @@
 </section>
 
 {{-- 3. ABOUT: pale blue, photo slider left (3 photos), text right --}}
-<section class="bg-brand-sky-light py-16 lg:py-24" aria-labelledby="about-title">
+<section class="bg-brand-frost py-16 lg:py-24" aria-labelledby="about-title">
     <div class="container-x grid items-center gap-8 lg:grid-cols-2 lg:gap-16">
         <div class="relative aspect-[3/2] max-h-[37rem] overflow-hidden sm:aspect-[16/10] lg:mx-0 lg:aspect-square" x-data="{ s: 0 }" x-init="setInterval(() => s = (s + 1) % 3, 4500)">
             @foreach(['gat-about-1', 'gat-about-2', 'gat-about-3'] as $n => $stem)
@@ -147,7 +147,7 @@
 @foreach($rows as $n => [$slug, $eyebrow, $label])
     @php $list = $byType[$slug] ?? collect(); $type = $typesBySlug[$slug] ?? null; @endphp
     @continue($list->isEmpty())
-    <section class="{{ $n === 1 ? 'bg-white' : 'bg-brand-sky-light' }} py-16 lg:py-20" aria-labelledby="row-{{ $slug }}">
+    <section class="{{ $n === 1 ? 'bg-white' : 'bg-brand-frost' }} py-16 lg:py-20" aria-labelledby="row-{{ $slug }}">
         <div class="container-x">
             <div class="mobile-center flex flex-wrap items-end justify-between gap-6">
                 <div>
@@ -156,7 +156,7 @@
                 </div>
                 <dl class="flex gap-10 text-center">
                     @foreach([[$list->count(), 'Itineraries', ''], [4, 'Star Hotels', ''], [100, 'Tailored', '%']] as [$v, $l, $suf])
-                        <div class="flex flex-col-reverse"><dt class="text-[0.62rem] text-ink-soft">{{ $l }}</dt><dd class="text-3xl font-semibold text-brand-red"><span data-count-to="{{ $v }}">{{ $v }}</span>{{ $suf }}</dd></div>
+                        <div class="flex flex-col-reverse"><dt class="text-[0.62rem] text-ink-soft">{{ $l }}</dt><dd class="text-3xl font-semibold text-brand-copper"><span data-count-to="{{ $v }}">{{ $v }}</span>{{ $suf }}</dd></div>
                     @endforeach
                 </dl>
             </div>
@@ -178,7 +178,7 @@
     <div class="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgb(11_36_56/0.62),rgb(11_36_56/0.48)_50%,rgb(11_36_56/0.62))]" aria-hidden="true"></div>
     <div class="container-x max-w-5xl">
         <p class="gat-eyebrow on-dark justify-center"><span class="dot"></span>Scotland · Your next adventure awaits</p>
-        <h2 id="adv-title" class="mt-4 text-3xl font-extrabold sm:text-5xl">Start Your Scotland Adventure<span class="mt-1 block font-normal italic"><span class="underline decoration-brand-red decoration-2 underline-offset-[0.2em]">Book Your Dream Tour Today!</span></span></h2>
+        <h2 id="adv-title" class="mt-4 text-3xl font-extrabold sm:text-5xl">Start Your Scotland Adventure<span class="mt-1 block font-normal italic"><span class="underline decoration-brand-copper decoration-2 underline-offset-[0.2em]">Book Your Dream Tour Today!</span></span></h2>
         <dl class="mx-auto mt-12 grid max-w-5xl grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-5">
             @foreach([[214, 'pin', 'Scottish Locations'], [149, 'car', 'Scotland Tours'], [12, 'user', 'Personal Advisors'], [7, 'clock', 'Days Support']] as [$v, $ic, $l])
                 <div class="flex flex-col-reverse items-center rounded-md border border-white/30 bg-white/[0.06] px-4 py-7 sm:py-8">
@@ -208,7 +208,7 @@
                       ['clock', 'Guided, Yet Unrushed', 'The perfect balance of guided experiences and free time.', 'red'],
                       ['bed', 'Seamless Travel', 'Quality accommodations and seamless travel throughout.', 'blue']] as [$ic, $t, $s, $c])
                 <div class="w-[72%] shrink-0 snap-center rounded border border-gray-100 bg-white p-[1.55rem] shadow-[0_0_10px_rgb(0_48_73/0.08)] md:w-auto lg:min-h-56">
-                    <span class="ml-auto grid size-[3.375rem] place-items-center rounded-full {{ $c === 'red' ? 'bg-brand-red/10 text-brand-red' : 'bg-brand-sky text-brand-blue' }}"><x-icon :name="$ic" class="size-7"/></span>
+                    <span class="ml-auto grid size-[3.375rem] place-items-center rounded-full {{ $c === 'red' ? 'bg-brand-copper/10 text-brand-copper' : 'bg-brand-sand text-brand-teal' }}"><x-icon :name="$ic" class="size-7"/></span>
                     <h3 class="mt-5 text-lg font-bold tracking-[-0.015em]">{{ $t }}</h3>
                     <p class="mt-4 text-[0.9375rem] leading-[1.65] text-[#5a7388]">{{ $s }}</p>
                 </div>
@@ -271,7 +271,7 @@
                       ['calendar', 'Review Your Itinerary', 'Review your itinerary and pricing, and make any final adjustments with our team.'],
                       ['car', 'Travel With Confidence', 'We organize hotels, transport, and experiences—so you can simply arrive and enjoy Scotland.']] as $n => [$ic, $t, $s])
                 <li class="w-[85%] shrink-0 snap-center rounded-lg border border-white/10 md:w-auto bg-[radial-gradient(circle,transparent_20%,#072f47_100%),repeating-linear-gradient(45deg,rgb(255_255_255/0.03)_0_1px,transparent_1px_20px)] px-6 py-10">
-                    <span class="mx-auto grid size-12 place-items-center rounded-full border {{ $n === 1 ? 'border-brand-red text-brand-red' : 'border-brand-blue text-[#7cc0ea]' }}"><x-icon :name="$ic" class="size-5"/></span>
+                    <span class="mx-auto grid size-12 place-items-center rounded-full border {{ $n === 1 ? 'border-brand-copper text-brand-copper' : 'border-brand-teal text-[#7cc0ea]' }}"><x-icon :name="$ic" class="size-5"/></span>
                     <p class="mt-5 text-[0.65rem] font-bold uppercase tracking-[0.2em] text-white/60">Step 0{{ $n + 1 }}/03</p>
                     <h3 class="mt-2 text-xl font-bold">{{ $t }}</h3>
                     <p class="mt-3 text-[0.85rem] leading-relaxed text-white/80">{{ $s }}</p>
@@ -301,7 +301,7 @@
     <div class="container-x">
         <div class="mobile-center max-w-md">
             <p class="gat-eyebrow on-dark"><span class="dot"></span>Early-bird pricing</p>
-            <h2 id="eb-title" class="mt-4 text-4xl font-extrabold leading-tight sm:text-5xl">Lock in Your<span class="block font-normal italic"><span class="underline decoration-brand-red decoration-2 underline-offset-[0.2em]">Next Adventure.</span></span></h2>
+            <h2 id="eb-title" class="mt-4 text-4xl font-extrabold leading-tight sm:text-5xl">Lock in Your<span class="block font-normal italic"><span class="underline decoration-brand-copper decoration-2 underline-offset-[0.2em]">Next Adventure.</span></span></h2>
             <p class="mt-5 font-semibold leading-relaxed">Secure your dream Scotland journey before our February window closes, and experience premium, stress-free travel for considerably less.</p>
             <button type="button" class="btn-pill mt-8" data-title="Early-bird pricing" data-prefill="I'd like to know how to save with early-bird pricing." @click="$store.modal.show({form:'package_quote', ...$el.dataset})">Learn how to save up to 25%</button>
             <p class="mt-4 inline-flex items-center gap-1.5 text-[0.7rem] text-white/80"><x-icon name="shield" class="size-3.5"/> 25% deposit secures your dates · Fully protected</p>

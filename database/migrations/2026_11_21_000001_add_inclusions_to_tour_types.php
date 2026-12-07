@@ -12,15 +12,6 @@ return new class extends Migration
         Schema::table('tour_types', function (Blueprint $t) {
             $t->text('inclusions')->nullable()->after('highlights');
         });
-
-        $lists = [
-            'self-drive' => "Premium Rental Car\nFlexible Pace\n3-4 Star Hotels\nCurated Activity",
-            'coach-tours' => "Coach-Guided\nExclusive Tours\n3-4 Star Hotels\nCurated Activity",
-            'chauffeur-driven' => "Chauffeur-Guided\nExclusive Tours\n3-4 Star Hotels\nCurated Activity",
-        ];
-        foreach ($lists as $slug => $text) {
-            DB::table('tour_types')->where('slug', $slug)->update(['inclusions' => $text]);
-        }
     }
 
     public function down(): void

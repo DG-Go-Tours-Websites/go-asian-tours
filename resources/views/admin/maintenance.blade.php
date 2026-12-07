@@ -6,7 +6,7 @@
 <div class="max-w-3xl space-y-6">
     <div class="rounded-xl bg-white p-5 shadow">
         @if($enabled)
-            <span class="inline-flex items-center gap-2 rounded-full bg-red-100 px-3 py-1 text-sm font-bold text-brand-red-dark"><span class="size-2 rounded-full bg-brand-red"></span> ON: visitors see the maintenance page</span>
+            <span class="inline-flex items-center gap-2 rounded-full bg-red-100 px-3 py-1 text-sm font-bold text-brand-copper-dark"><span class="size-2 rounded-full bg-brand-copper"></span> ON: visitors see the maintenance page</span>
         @else
             <span class="inline-flex items-center gap-2 rounded-full bg-green-100 px-3 py-1 text-sm font-bold text-green-800"><span class="size-2 rounded-full bg-green-600"></span> OFF: the site is live</span>
         @endif

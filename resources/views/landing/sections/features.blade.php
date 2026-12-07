@@ -6,7 +6,7 @@
         <div data-carousel="sm" class="-mx-4 mt-12 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-auto sm:grid sm:max-w-6xl sm:grid-cols-2 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-4">
             @foreach($s['items'] ?? [] as $i => [$ic, $t, $sub])
                 <div class="w-[80%] shrink-0 snap-center rounded-md border border-gray-200 bg-white p-5 shadow-sm sm:w-auto">
-                    <span class="grid size-10 place-items-center rounded-full {{ $i % 2 ? 'bg-brand-red/10 text-brand-red' : 'bg-brand-sky text-brand-blue' }}"><x-icon :name="in_array($ic, $known, true) ? $ic : 'sparkle'" class="size-5"/></span>
+                    <span class="grid size-10 place-items-center rounded-full {{ $i % 2 ? 'bg-brand-copper/10 text-brand-copper' : 'bg-brand-sand text-brand-teal' }}"><x-icon :name="in_array($ic, $known, true) ? $ic : 'sparkle'" class="size-5"/></span>
                     <h3 class="mt-4 text-[0.98rem] font-bold text-ink">{{ $t }}</h3>
                     <p class="mt-3 text-[0.82rem] leading-relaxed text-ink-soft">{{ $sub }}</p>
                 </div>

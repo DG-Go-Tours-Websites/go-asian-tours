@@ -18,7 +18,7 @@
         @if(! empty($eyebrow))<p class="gat-eyebrow on-dark justify-center"><span class="dot"></span>{{ $eyebrow }}</p>@endif
         <{{ $tag }} id="hero-title" class="mt-3 text-[1.6rem] font-extrabold leading-[1.1] tracking-tight sm:mt-5 sm:text-5xl lg:text-[3.4rem]">
             {{ $title }}
-            @if(! empty($accent))<span class="mt-1 block font-normal italic"><span class="underline decoration-brand-red decoration-2 underline-offset-[0.2em]">{{ $accent }}</span></span>@endif
+            @if(! empty($accent))<span class="mt-1 block font-normal italic"><span class="underline decoration-brand-copper decoration-2 underline-offset-[0.2em]">{{ $accent }}</span></span>@endif
             @if(! empty($titleAfter))<span class="mt-1 block">{{ $titleAfter }}</span>@endif
         </{{ $tag }}>
         @if(! empty($text))<p class="mx-auto mt-6 hidden max-w-2xl text-base leading-relaxed text-white/95 sm:block sm:text-lg">{!! $text !!}</p>@endif
@@ -27,7 +27,7 @@
         @if($trust)
             <ul class="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-[0.72rem] sm:mt-8 font-bold uppercase tracking-wide max-sm:grid max-sm:grid-cols-3 max-sm:items-start max-sm:gap-x-2 max-sm:text-[0.6rem] max-sm:tracking-normal max-sm:[&>li]:flex-col max-sm:[&>li]:gap-1">
                 @foreach($trust as $n => $t)
-                    <li class="inline-flex items-center gap-1.5 {{ $n ? 'sm:border-l sm:border-white/30 sm:pl-6' : '' }}"><x-icon :name="['star', 'shield', 'pin'][$n % 3]" class="size-4 text-brand-red"/> {{ $t }}</li>
+                    <li class="inline-flex items-center gap-1.5 {{ $n ? 'sm:border-l sm:border-white/30 sm:pl-6' : '' }}"><x-icon :name="['star', 'shield', 'pin'][$n % 3]" class="size-4 text-brand-copper"/> {{ $t }}</li>
                 @endforeach
             </ul>
         @endif

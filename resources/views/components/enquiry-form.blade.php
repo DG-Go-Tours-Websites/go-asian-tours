@@ -47,7 +47,7 @@
     </div>
 
     @if($submitted && $bag->any())
-        <p class="rounded-lg bg-red-50 border border-brand-red text-brand-red-dark font-bold p-3" role="alert">Please check the highlighted fields below.</p>
+        <p class="rounded-lg bg-red-50 border border-brand-copper text-brand-copper-dark font-bold p-3" role="alert">Please check the highlighted fields below.</p>
     @endif
 
     <div class="grid {{ $compact ? 'gap-3' : 'gap-4' }} sm:grid-cols-2 {{ $modal ? 'max-sm:grid-cols-2 max-sm:gap-2' : '' }}">
@@ -75,7 +75,7 @@
     @if($compact)
         <div x-data="{ more: {{ $modal ? 'window.innerWidth >= 640' : 'false' }} }">
             <button type="button" x-show="!more" @click="more = true; $nextTick(() => $refs.sr.querySelector('textarea').focus())"
-                    class="text-sm font-bold text-brand-red-dark underline underline-offset-2 hover:text-brand-navy">+ Add a special request (optional)</button>
+                    class="text-sm font-bold text-brand-copper-dark underline underline-offset-2 hover:text-brand-pine">+ Add a special request (optional)</button>
             <div x-ref="sr" x-show="more" x-cloak>
                 <x-form-field name="special_request" type="textarea" label="Special request" :form-id="$formId" :hide-label="$compact" :bag="$bag" :rows="2"
                               :x-value="$modal ? '$store.modal.prefill' : null"/>
@@ -89,9 +89,9 @@
     {{-- Required consent: unticked by default. Wording is fixed in config/goasian.php --}}
     <div>
         <div class="flex items-start gap-3 {{ $modal ? 'max-sm:gap-2' : '' }}">
-            <input id="{{ $formId }}-consent" type="checkbox" name="consent" value="1" required class="mt-1 h-5 w-5 shrink-0 accent-brand-red"
+            <input id="{{ $formId }}-consent" type="checkbox" name="consent" value="1" required class="mt-1 h-5 w-5 shrink-0 accent-brand-copper"
                    aria-describedby="{{ $formId }}-consent-err" @checked($submitted && old('consent'))>
-            <label for="{{ $formId }}-consent" class="{{ $compact ? 'text-[0.7rem] leading-snug' : 'text-xs leading-relaxed' }} {{ $modal ? 'max-sm:text-[0.65rem]' : '' }} text-ink-soft">{!! $consent !!} <span class="text-brand-red font-bold" aria-hidden="true">*</span></label>
+            <label for="{{ $formId }}-consent" class="{{ $compact ? 'text-[0.7rem] leading-snug' : 'text-xs leading-relaxed' }} {{ $modal ? 'max-sm:text-[0.65rem]' : '' }} text-ink-soft">{!! $consent !!} <span class="text-brand-copper font-bold" aria-hidden="true">*</span></label>
         </div>
         <div id="{{ $formId }}-consent-err" aria-live="polite">
             @if($bag->first('consent'))<p class="field-error">{{ $bag->first('consent') }}</p>@endif
@@ -125,5 +125,5 @@
         <span x-show="sending" x-cloak>Sending...</span>
         <span x-show="success" x-cloak>Thank you!</span>
     </button>
-    <p x-show="success" x-cloak class="text-center font-bold text-brand-navy" role="status">Thank you! Your enquiry has been sent. Taking you to the next page...</p>
+    <p x-show="success" x-cloak class="text-center font-bold text-brand-pine" role="status">Thank you! Your enquiry has been sent. Taking you to the next page...</p>
 </form>

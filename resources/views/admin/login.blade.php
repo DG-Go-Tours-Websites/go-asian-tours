@@ -7,7 +7,7 @@
     <title>Admin login | {{ $site['brand_name'] }}</title>
     @vite(['resources/css/app.css'])
 </head>
-<body class="min-h-screen bg-brand-navy grid place-items-center p-4">
+<body class="min-h-screen bg-brand-pine grid place-items-center p-4">
     <main class="w-full max-w-sm bg-white rounded-2xl shadow-card p-7 border-t-8 border-brand-gold">
         <h1 class="text-2xl">{{ $site['brand_name'] }} admin</h1>
         <p class="text-ink-soft mt-1">Sign in to manage the website.</p>
@@ -23,7 +23,7 @@
             </div>
             @error('email')<p class="field-error" role="alert">{{ $message }}</p>@enderror
             @if(session('status'))<p class="text-green-800 font-bold">{{ session('status') }}</p>@endif
-            <label class="flex items-center gap-2 text-sm"><input type="checkbox" name="remember" value="1" class="accent-brand-red"> Keep me signed in</label>
+            <label class="flex items-center gap-2 text-sm"><input type="checkbox" name="remember" value="1" class="accent-brand-copper"> Keep me signed in</label>
             <button class="btn btn-primary w-full" type="submit">Sign in</button>
         </form>
     </main>

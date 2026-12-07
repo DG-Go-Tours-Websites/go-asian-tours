@@ -1,5 +1,5 @@
 {{-- 6. OUR DIFFERENCE (dark, split layout) --}}
-<section class="relative isolate overflow-hidden py-16 sm:py-24 bg-brand-navy text-white" aria-labelledby="why-title">
+<section class="relative isolate overflow-hidden py-16 sm:py-24 bg-brand-pine text-white" aria-labelledby="why-title">
     {{-- faint backdrop on smaller screens; a full map column on wide ones --}}
     <x-scotland-map class="pointer-events-none absolute -z-10 top-1/2 h-[110%] w-auto -translate-y-1/2 opacity-25 -right-16 hidden sm:block xl:hidden"/>
     <div class="container-x relative grid gap-14 lg:grid-cols-[0.8fr_1.2fr] xl:grid-cols-[0.8fr_0.7fr_1.3fr] xl:gap-10">

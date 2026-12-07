@@ -17,7 +17,7 @@
     </div>
 
     @if(session('sheets_error'))
-        <p class="rounded-lg border border-brand-red bg-red-50 p-3 font-bold text-brand-red-dark" role="alert">{{ session('sheets_error') }}</p>
+        <p class="rounded-lg border border-brand-copper bg-red-50 p-3 font-bold text-brand-copper-dark" role="alert">{{ session('sheets_error') }}</p>
     @endif
 
     <form method="POST" action="{{ route('admin.sheets.update') }}" class="grid gap-4 rounded-xl bg-white p-5 shadow" autocomplete="off">
@@ -27,10 +27,10 @@
             <x-admin.field name="sheets_webhook_url" label="Web app URL" type="password" :placeholder="$urlHint ?: 'https://script.google.com/macros/s/.../exec'"
                 help="{{ $hasUrl ? 'A URL is saved ('.$urlHint.'). Leave blank to keep it, or paste a new one to replace it.' : 'From step 6 below. Stored encrypted and never shown again.' }}"/>
             @if($hasUrl)
-                <label class="mt-2 flex items-center gap-2 text-sm"><input type="checkbox" name="remove_url" value="1" class="size-4 accent-brand-red"> Remove the saved URL</label>
+                <label class="mt-2 flex items-center gap-2 text-sm"><input type="checkbox" name="remove_url" value="1" class="size-4 accent-brand-copper"> Remove the saved URL</label>
             @endif
         </div>
-        <label class="flex items-center gap-2 font-bold"><input type="checkbox" name="sheets_enabled" value="1" class="size-4 accent-brand-red" @checked($enabled)> Send new enquiries to the sheet</label>
+        <label class="flex items-center gap-2 font-bold"><input type="checkbox" name="sheets_enabled" value="1" class="size-4 accent-brand-copper" @checked($enabled)> Send new enquiries to the sheet</label>
         <div><button class="btn btn-primary">Save</button></div>
     </form>
 

@@ -1,20 +1,15 @@
 @import 'tailwindcss';
 
-/* Self-hosted Inter (goasiantours.com uses Inter throughout): latin subset, variable weight, font-display: swap. */
-@font-face {
-    font-family: 'Inter Variable';
-    font-style: normal;
-    font-display: swap;
-    font-weight: 100 900;
-    src: url('@fontsource-variable/inter/files/inter-latin-wght-normal.woff2') format('woff2-variations');
-}
-@font-face {
-    font-family: 'Inter Variable';
-    font-style: italic;
-    font-display: swap;
-    font-weight: 100 900;
-    src: url('@fontsource-variable/inter/files/inter-latin-wght-italic.woff2') format('woff2-variations');
-}
+/* Self-hosted fonts copied from goasiantours.com: Satoshi (text; Indian Type Foundry, free licence) and Mansory
+   (headings). [CONFIRM: the Mansory licence covers web use on this domain.] font-display: swap. */
+@font-face { font-family: 'Satoshi'; font-style: normal; font-display: swap; font-weight: 300; src: url('../fonts/Satoshi-Light.woff2') format('woff2'); }
+@font-face { font-family: 'Satoshi'; font-style: normal; font-display: swap; font-weight: 400; src: url('../fonts/Satoshi-Regular.woff2') format('woff2'); }
+@font-face { font-family: 'Satoshi'; font-style: normal; font-display: swap; font-weight: 500; src: url('../fonts/Satoshi-Medium.woff2') format('woff2'); }
+@font-face { font-family: 'Satoshi'; font-style: normal; font-display: swap; font-weight: 700; src: url('../fonts/Satoshi-Bold.woff2') format('woff2'); }
+@font-face { font-family: 'Mansory'; font-style: normal; font-display: swap; font-weight: 400; src: url('../fonts/Mansory.woff') format('woff'); }
+@font-face { font-family: 'Mansory'; font-style: normal; font-display: swap; font-weight: 500; src: url('../fonts/Mansory-Medium.woff') format('woff'); }
+@font-face { font-family: 'Mansory'; font-style: normal; font-display: swap; font-weight: 600; src: url('../fonts/Mansory-Semi-Bold.woff') format('woff'); }
+@font-face { font-family: 'Mansory'; font-style: normal; font-display: swap; font-weight: 700; src: url('../fonts/Mansory-Bold.woff') format('woff'); }
 
 @source '../../storage/framework/views/*.php';
 @source '../**/*.blade.php';
@@ -25,37 +20,34 @@
  | DESIGN TOKENS: the ONLY place to change when re-skinning a brand.
  | See docs/reference/DESIGN_SYSTEM.md
  |----------------------------------------------------------------------
- | Brand palette (copied from goasiantours.com): loch navy #072F47,
- | heading ink #0B2438, Atlantic blue #046CAC / #08466D, red CTA #CB4C46,
- | gold #FFB000, orange #E65C00, pale sky section backgrounds.
- | Contrast notes (WCAG AA): white on red 4.5:1, white on navy 13:1,
- | navy on gold/sky/white > 8:1. Orange only for borders and fills behind NAVY text.
+ | Brand palette (copied from goasiantours.com, Elementor global colours): pine #263E41 (header, dark bands),
+ | deep pine #011A1D, teal #396465 (primary buttons), copper #A15F41 (CTA; the source's #CC8B6C clay is too light
+ | for white text, so it is used for borders, rules and decoration only), sand #F7EDE9, frost #EBF1F1, mist #F1F1F1.
+ | Contrast notes (WCAG AA): white on copper 5.0:1, white on teal 6.6:1, white on pine 11.4:1. Clay never behind text.
  */
 @theme {
-    --font-sans: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-    --font-display: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    --font-sans: 'Satoshi', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    --font-display: 'Mansory', 'Satoshi', Georgia, 'Times New Roman', serif;
 
-    --color-brand-sky: #e7f6ff;
+    --color-brand-pine: #263e41;
+    --color-brand-pine-dark: #011a1d;
+    --color-brand-teal: #396465;
+    --color-brand-teal-light: #71b9bb;
+    --color-brand-copper: #a15f41;
+    --color-brand-copper-dark: #774933;
+    --color-brand-clay: #cc8b6c;
     --color-brand-gold: #ffb000;
-    --color-brand-red: #cb4c46;
-    --color-brand-navy: #072f47;
-    --color-brand-orange: #e65c00;
-
-    /* Derived tones */
-    --color-brand-sky-light: #f1faff;
-    --color-brand-mist: #f4f8fb;    /* section background (cards keep sky-light) */
-    --color-brand-navy-dark: #061a29;
-    --color-brand-navy-soft: #08466d;
-    --color-brand-blue: #046cac;
-    --color-brand-red-dark: #a93b36;
     --color-brand-gold-dark: #e09b00;
-    --color-ink: #0b2438;
-    --color-ink-soft: #3e5568;
+    --color-brand-sand: #f7ede9;
+    --color-brand-frost: #ebf1f1;
+    --color-brand-mist: #f1f1f1;
+    --color-ink: #263e41;
+    --color-ink-soft: #5b5b5b;
 
     --breakpoint-xs: 30rem;
 
     --radius-card: .5rem;
-    --shadow-card: 0 12px 32px -20px rgb(7 47 71 / 0.35);
+    --shadow-card: 0 12px 32px -20px rgb(1 26 29 / 0.35);
 
     --animate-fade-up: fade-up 0.4s ease-out both;
     @keyframes fade-up {
@@ -73,7 +65,7 @@
         line-height: 1.6;
         overflow-x: hidden;
     }
-    h1, h2, h3, h4 { font-family: var(--font-display); line-height: 1.12; letter-spacing: -0.02em; font-weight: 700;
+    h1, h2, h3, h4 { font-family: var(--font-display); line-height: 1.15; letter-spacing: .01em; font-weight: 400;
         /* even line lengths: never one word alone on the last line (e.g. "Chauffeur Driven / Tours Packages") */
         text-wrap: balance; }
     p { text-wrap: pretty; }
@@ -81,7 +73,7 @@
     @media (min-width: 40rem) { h1 { font-size: 3rem; } }
     h2 { font-size: 2rem; } h3 { font-size: 1.375rem; }
     @media (min-width: 40rem) { h2 { font-size: 2.75rem; } }
-    :focus-visible { outline: 3px solid var(--color-brand-orange); outline-offset: 2px; border-radius: 4px; }
+    :focus-visible { outline: 3px solid var(--color-brand-clay); outline-offset: 2px; border-radius: 4px; }
     img { height: auto; }
     /* Tailwind v4 no longer shows the hand cursor on buttons */
     button:not(:disabled), [role='button']:not(:disabled), summary { cursor: pointer; }
@@ -101,7 +93,7 @@
     .prose-ggt h3 { font-size: 1.2rem; margin-top: 1.5rem; }
     .prose-ggt ul { list-style: disc; padding-left: 1.25rem; }
     .prose-ggt ol { list-style: decimal; padding-left: 1.25rem; }
-    .prose-ggt a { color: var(--color-brand-red-dark); text-decoration: underline; }
+    .prose-ggt a { color: var(--color-brand-copper-dark); text-decoration: underline; }
     /* Rich text copied from goasiantours.com inner pages: full column width, blue headings, inline photos */
     /* Endless photo strip (partials/gat/marquee): the track holds two copies of the set and slides by one set */
     .gat-marquee { overflow: hidden;
@@ -119,55 +111,55 @@
     .gat-prose { color: var(--color-ink); font-size: 1rem; line-height: 1.7; }
     .gat-prose > * + * { margin-top: 1rem; }
     .gat-prose h2 { font-size: 1.6rem; line-height: 1.2; font-weight: 800; margin-top: 2.25rem; color: var(--color-ink); }
-    .gat-prose h3 { font-size: 1.2rem; line-height: 1.3; font-weight: 700; margin-top: 1.75rem; color: var(--color-brand-blue); }
+    .gat-prose h3 { font-size: 1.2rem; line-height: 1.3; font-weight: 700; margin-top: 1.75rem; color: var(--color-brand-teal); }
     .gat-prose h4 { font-size: 1.05rem; font-weight: 700; margin-top: 1.5rem; }
     .gat-prose ul { list-style: disc; padding-left: 1.25rem; } .gat-prose ol { list-style: decimal; padding-left: 1.25rem; }
     .gat-prose li + li { margin-top: .35rem; }
-    .gat-prose a { color: var(--color-brand-blue); text-decoration: underline; text-underline-offset: 2px; }
+    .gat-prose a { color: var(--color-brand-teal); text-decoration: underline; text-underline-offset: 2px; }
     .gat-prose strong { font-weight: 700; }
     .gat-prose figure img, .gat-prose > img { border-radius: .75rem; width: 100%; max-width: 40rem; height: auto; }
-    .gat-prose blockquote { border-left: 3px solid var(--color-brand-red); padding-left: 1rem; font-style: italic; }
+    .gat-prose blockquote { border-left: 3px solid var(--color-brand-copper); padding-left: 1rem; font-style: italic; }
 
     /* Buttons: ONE system for every call to action. Shape, type, size and hover are shared;
        only the colour variant changes. .btn-pill (= btn btn-primary) and .btn-box (= small btn) are kept as aliases
        for the views copied from goasiantours.com. Hover: darker fill + 2px lift + soft shadow (no lift with reduced motion). */
     .btn, .btn-pill, .btn-box {
         display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
-        min-height: 2.75rem; padding: .85rem 1.9rem; border: 2px solid transparent; border-radius: 9999px;
-        font-size: .75rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; line-height: 1.2; text-align: center;
+        min-height: 2.75rem; padding: .8rem 1.75rem; border: 1px solid transparent; border-radius: 0;
+        font-family: var(--font-display); font-size: .95rem; font-weight: 400; letter-spacing: .03em; text-transform: uppercase; line-height: 1.2; text-align: center;
         cursor: pointer; transition: background-color .2s, color .2s, border-color .2s, box-shadow .2s, transform .2s;
     }
-    :is(.btn, .btn-pill, .btn-box):hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 12px 24px -12px rgb(7 47 71 / .55); }
+    :is(.btn, .btn-pill, .btn-box):hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 12px 24px -12px rgb(1 26 29 / .5); }
     :is(.btn, .btn-pill, .btn-box):active:not(:disabled) { transform: none; box-shadow: none; }
     :is(.btn, .btn-pill, .btn-box):disabled { opacity: .6; cursor: not-allowed; }
     @media (prefers-reduced-motion: reduce) { :is(.btn, .btn-pill, .btn-box):hover { transform: none; } }
 
-    .btn-primary, .btn-pill, .btn-box.red { background: var(--color-brand-red); color: #fff; } /* CTA red, as on goasiantours.com */
-    :is(.btn-primary, .btn-pill, .btn-box.red):hover { background: var(--color-brand-red-dark); color: #fff; }
-    .btn-gold { background: var(--color-brand-gold); color: var(--color-brand-navy); }
-    .btn-gold:hover { background: var(--color-brand-gold-dark); color: var(--color-brand-navy); }
-    .btn-white { background: #fff; color: var(--color-brand-navy); }
-    .btn-white:hover { background: var(--color-brand-sky); color: var(--color-brand-navy); }
-    .btn-outline { border-color: var(--color-brand-navy); color: var(--color-brand-navy); background: transparent; }
-    .btn-outline:hover { background: var(--color-brand-navy); color: #fff; }
-    .btn-outline-blue { border-color: var(--color-brand-blue); color: var(--color-brand-blue); background: transparent; }
-    .btn-outline-blue:hover { background: var(--color-brand-blue); color: #fff; }
+    .btn-primary, .btn-pill, .btn-box.red { background: var(--color-brand-copper); color: #fff; } /* copper CTA, as on goasiantours.com */
+    :is(.btn-primary, .btn-pill, .btn-box.red):hover { background: var(--color-brand-copper-dark); color: #fff; }
+    .btn-gold, .btn-teal { background: var(--color-brand-teal); color: #fff; } /* teal: the source's card and section buttons */
+    :is(.btn-gold, .btn-teal):hover { background: var(--color-brand-pine); color: #fff; }
+    .btn-white { background: #fff; color: var(--color-brand-pine); }
+    .btn-white:hover { background: var(--color-brand-sand); color: var(--color-brand-pine); }
+    .btn-outline { border-color: var(--color-brand-pine); color: var(--color-brand-pine); background: transparent; }
+    .btn-outline:hover { background: var(--color-brand-pine); color: #fff; }
+    .btn-outline-blue { border-color: var(--color-brand-teal); color: var(--color-brand-teal); background: transparent; }
+    .btn-outline-blue:hover { background: var(--color-brand-teal); color: #fff; }
     .btn-outline-light, .btn-box.ghost { border-color: rgb(255 255 255 / .85); color: #fff; background: transparent; }
-    :is(.btn-outline-light, .btn-box.ghost):hover { background: #fff; color: var(--color-brand-navy); }
+    :is(.btn-outline-light, .btn-box.ghost):hover { background: #fff; color: var(--color-brand-pine); }
 
-    .btn-sm, .btn-box { min-height: 2.25rem; padding: .55rem 1.15rem; font-size: .68rem; }
-    .btn-lg { min-height: 3.25rem; padding: 1rem 2.75rem; font-size: .85rem; }
+    .btn-sm, .btn-box { min-height: 2.25rem; padding: .5rem 1.1rem; font-size: .82rem; }
+    .btn-lg { min-height: 3.25rem; padding: .95rem 2.5rem; font-size: 1.1rem; }
 
     .field-label { display: block; font-weight: 700; font-size: .875rem; margin-bottom: .25rem; }
     .field-input {
-        width: 100%; border: 2px solid #c9d3d9; border-radius: .5rem; background: #fff; color: var(--color-ink);
+        width: 100%; border: 1px solid #b9c4c4; border-radius: 0; background: #fff; color: var(--color-ink);
         padding: .6rem .75rem; min-height: 2.75rem; font-size: 1rem; /* 16px stops iOS zoom */
     }
-    .field-input:focus { border-color: var(--color-brand-blue); outline: none; box-shadow: 0 0 0 3px rgb(4 108 172 / .3); }
-    .field-input[aria-invalid='true'] { border-color: var(--color-brand-red); }
-    .field-error { color: var(--color-brand-red-dark); font-size: .875rem; font-weight: 700; margin-top: .25rem; }
+    .field-input:focus { border-color: var(--color-brand-teal); outline: none; box-shadow: 0 0 0 3px rgb(57 100 101 / .3); }
+    .field-input[aria-invalid='true'] { border-color: var(--color-brand-copper); }
+    .field-error { color: var(--color-brand-copper-dark); font-size: .875rem; font-weight: 700; margin-top: .25rem; }
 
-    .card { background: #fff; border-radius: var(--radius-card); box-shadow: 0 1px 2px rgb(7 47 71 / .06), 0 12px 32px -20px rgb(7 47 71 / .35); overflow: hidden; }
+    .card { background: #fff; border-radius: 0; box-shadow: 0 1px 2px rgb(1 26 29 / .06), 0 12px 32px -20px rgb(1 26 29 / .35); overflow: hidden; }
     .card img { transition: transform 1s ease; }
     .card:hover img { transform: scale(1.04); }
 
@@ -176,12 +168,12 @@
     .eyebrow::before { content: ''; width: 1.75rem; height: 1px; background: currentColor; }
     .eyebrow.centered::after { content: ''; width: 1.75rem; height: 1px; background: currentColor; }
 
-    /* Accent rule under section headings: Atlantic blue + red CTA colour */
-    .flag-rule { display: block; width: 3.5rem; height: 3px; margin-top: 1.25rem; background: linear-gradient(to right, var(--color-brand-blue) 0 64%, var(--color-brand-red) 64%); }
+    /* Accent rule under section headings: a thin clay line */
+    .flag-rule { display: block; width: 3.5rem; height: 2px; margin-top: 1.25rem; background: var(--color-brand-clay); }
     .flag-rule.centered { margin-inline: auto; }
 
     /* Large step numerals (01, 02, 03) */
-    .step-num { font-family: var(--font-display); font-weight: 500; font-size: 3.5rem; line-height: 1; color: var(--color-brand-red); }
+    .step-num { font-family: var(--font-display); font-weight: 500; font-size: 3.5rem; line-height: 1; color: var(--color-brand-copper); }
     [x-cloak] { display: none !important; }
 }
 
@@ -228,55 +220,38 @@
 
 /*
  |----------------------------------------------------------------------
- | goasiantours.com look (copied 2026-11-30): eyebrow with blue rule + red dot,
- | italic blue accent words with a red underline, red pill buttons, pale saltire
- | decorations behind light sections.
+ | goasiantours.com look (copied 2026-12-07): a small hand-drawn copper ornament above each section title,
+ | two-line uppercase Mansory titles (small first line, larger second line), small uppercase teal eyebrows,
+ | square buttons, pale grey (#F1F1F1) and white sections, pine-dark bands.
  |----------------------------------------------------------------------
  */
 @layer components {
-    .gat-eyebrow { display: inline-flex; align-items: center; gap: .6rem; font-size: .68rem; font-weight: 800; letter-spacing: .26em; text-transform: uppercase; color: var(--color-brand-blue); }
-    .gat-eyebrow::before { content: ''; width: 1.75rem; height: 1px; background: var(--color-brand-blue); }
-    .gat-eyebrow > .dot, .gat-eyebrow::after { content: none; }
-    .gat-eyebrow .dot { display: inline-block; width: .4rem; height: .4rem; border-radius: 9999px; background: var(--color-brand-red); box-shadow: 0 0 0 3px rgb(203 76 70 / .18); }
+    .gat-eyebrow { display: inline-flex; align-items: center; gap: .6rem; font-size: .8rem; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--color-brand-teal); }
+    .gat-eyebrow > .dot { display: none; }
     .gat-eyebrow.on-dark { color: #fff; }
-    .gat-eyebrow.on-dark::before { background: rgb(255 255 255 / .6); }
-    .gat-h2 { font-size: 2.1rem; line-height: 1.1; font-weight: 800; letter-spacing: -0.02em; color: var(--color-ink); }
-    @media (min-width: 64rem) { .gat-h2 { font-size: 3.25rem; } }
-    .gat-accent { font-style: italic; font-weight: 400; color: var(--color-brand-blue); text-decoration: underline; text-decoration-color: var(--color-brand-red); text-decoration-thickness: 2px; text-underline-offset: .18em; }
+    .gat-h2 { font-family: var(--font-display); font-size: 2rem; line-height: 1.15; font-weight: 400; text-transform: uppercase; color: var(--color-ink); }
+    @media (min-width: 64rem) { .gat-h2 { font-size: 2.6rem; } }
+    .gat-h2 .gat-lead { display: block; font-size: .62em; letter-spacing: .04em; }
+    .gat-accent { font-style: normal; color: inherit; }
     .gat-accent.on-dark { color: #fff; }
-    .gat-accent.plain { text-decoration-color: #7a8794; text-decoration-thickness: 1px; }
-    /* Shield saltires of the discount band (<x-discount-band>), sizes and offsets from goasiantours.com */
-    .discount-shield { position: absolute; display: none; pointer-events: none; }
-    .discount-shield-left { top: 50%; left: -180px; width: 480px; height: 480px; opacity: .07; transform: translateY(-50%) rotate(-8deg); }
-    .discount-shield-right { top: 50%; right: -200px; width: 560px; height: 560px; opacity: .08; transform: translateY(-50%) rotate(6deg); }
-    @media (min-width: 48rem) { .discount-shield { display: block; } }
-    /* Pale shield saltires (blue shield, white cross) behind light sections and the footer, as on goasiantours.com:
-       480px on the left, 560px on the right, kept near the 1390px content width on wide screens. */
-    .saltire { position: relative; isolation: isolate; overflow: hidden; }
-    .saltire::before, .saltire::after { content: ''; position: absolute; z-index: -1; pointer-events: none;
-        background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3CclipPath id='c'%3E%3Cpath d='M100,8 L180,30 V110 Q180,160 100,192 Q20,160 20,110 V30 Z'/%3E%3C/clipPath%3E%3Cpath d='M100,8 L180,30 V110 Q180,160 100,192 Q20,160 20,110 V30 Z' fill='%23046cac'/%3E%3Cpath d='M20,30 L180,192 M180,30 L20,192' stroke='%23fff' stroke-width='22' clip-path='url%28%23c%29'/%3E%3C/svg%3E") center/contain no-repeat; }
-    .saltire::before { width: 30rem; height: 30rem; left: max(-11.25rem, calc(50% - 875px)); top: -6rem; opacity: .07; transform: rotate(-8deg); }
-    .saltire::after { width: 35rem; height: 35rem; right: max(-12.5rem, calc(50% - 895px)); bottom: -8rem; opacity: .08; transform: rotate(6deg); }
-    .saltire.saltire-top::after { top: -8rem; bottom: auto; }
-    .saltire.saltire-left-only::after { content: none; }
+    .gat-ornament { display: block; margin-inline: auto; height: auto; }
+    .gat-section-grey { background: var(--color-brand-mist); }
+    /* Photo tile with a dark gradient and an outlined Explore button (destinations, best places, menu cards) */
+    .gat-tile { position: relative; display: block; overflow: hidden; color: #fff; }
+    .gat-tile img { transition: transform 1s ease; }
+    .gat-tile:hover img, .gat-tile:focus-visible img { transform: scale(1.05); }
+    .gat-tile::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgb(1 26 29 / .8), rgb(1 26 29 / .05) 55%); pointer-events: none; }
+    /* Itinerary timeline (package page): copper line with a tick per day */
+    .gat-timeline { position: relative; }
+    @media (min-width: 48rem) { .gat-timeline::before { content: ''; position: absolute; left: 4.75rem; top: 0; bottom: 0; width: 2px; background: var(--color-brand-clay); } }
 }
 
 /* Dark footer: app.js (initFooterTone) adds .is-dark when the section above the footer is light */
 /* unlayered on purpose: it must beat the footer's bg-white / text / hover utilities */
-/* footer: both shields vertically centred, as on the source */
-.site-footer.saltire::before { top: calc(50% - 15rem); bottom: auto; }
-.site-footer.saltire::after { top: calc(50% - 17.5rem); bottom: auto; }
-/* phones: same size and placement as goasiantours.com at 378px: 480px shield from the top left (centre 55px down),
-   560px shield bottom right (centre 150px above the end) */
-@media (max-width: 47.98rem) {
-    .site-footer.saltire::before { left: -160px; top: -185px; }
-    .site-footer.saltire::after { right: -180px; top: auto; bottom: -130px; }
-}
-.site-footer.is-dark { background-color: var(--color-brand-navy); color: #fff; }
-.site-footer.is-dark::before, .site-footer.is-dark::after { opacity: .06; }
-.site-footer.is-dark .footer-icon { color: #7cc0ea; }
-.site-footer.is-dark a:hover { color: var(--color-brand-gold); }
-.site-footer.is-dark > div:last-child { background-color: var(--color-brand-navy-dark); border-top: 1px solid rgb(255 255 255 / .08); }
+.site-footer.is-dark { background-color: var(--color-brand-pine); color: #fff; }
+.site-footer.is-dark .footer-icon { color: var(--color-brand-clay); }
+.site-footer.is-dark a:hover { color: var(--color-brand-clay); }
+.site-footer.is-dark > div:last-child { background-color: var(--color-brand-pine-dark); border-top: 1px solid rgb(255 255 255 / .08); }
 
 /* Centre a text block on phones/tablets and keep it left-aligned on desktop (two-column) layouts.
    .mobile-center: below lg (1024px); .mobile-center-md: below md (768px), for blocks that sit beside a button from md. */
@@ -297,6 +272,5 @@
 /* Eyebrows are always one line. Phones: smaller, tighter tracking, shorter rule; app.js (fitEyebrows) shrinks any that still overflow. */
 .gat-eyebrow { white-space: nowrap; max-width: 100%; }
 @media (max-width: 39.98rem) {
-    .gat-eyebrow { font-size: .62rem; letter-spacing: .16em; gap: .45rem; }
-    .gat-eyebrow::before { width: 1.1rem; }
+    .gat-eyebrow { font-size: .72rem; letter-spacing: .06em; gap: .45rem; }
 }

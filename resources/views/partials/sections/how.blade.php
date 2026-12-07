@@ -17,7 +17,7 @@
         <ol class="relative mx-3 space-y-8 border-l-2 border-dashed border-brand-gold/70 pl-10 sm:mx-6 lg:hidden">
             @foreach($how as $n => [$t, $d])
                 <li class="relative">
-                    <span class="absolute -left-[3.6rem] top-0 grid size-11 place-items-center rounded-full bg-brand-navy font-display text-lg text-white ring-4 ring-brand-gold shadow-md" aria-hidden="true">{{ sprintf('%02d', $n + 1) }}</span>
+                    <span class="absolute -left-[3.6rem] top-0 grid size-11 place-items-center rounded-full bg-brand-pine font-display text-lg text-white ring-4 ring-brand-gold shadow-md" aria-hidden="true">{{ sprintf('%02d', $n + 1) }}</span>
                     <h3>{{ $t }}</h3>
                     <p class="mt-2 text-ink-soft">{{ $d }}</p>
                 </li>
@@ -31,7 +31,7 @@
             </svg>
             @foreach($how as $n => [$t, $d, $x, $y])
                 <li class="absolute" style="left: {{ round($x / 6, 2) }}%; top: {{ round($y / 5.4, 2) }}%;">
-                    <span class="absolute left-0 top-0 grid size-14 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-brand-navy font-display text-xl text-white ring-4 ring-brand-gold shadow-lg" aria-hidden="true">{{ sprintf('%02d', $n + 1) }}</span>
+                    <span class="absolute left-0 top-0 grid size-14 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-brand-pine font-display text-xl text-white ring-4 ring-brand-gold shadow-lg" aria-hidden="true">{{ sprintf('%02d', $n + 1) }}</span>
                     <div class="absolute left-0 top-0 ml-12 w-64 -translate-y-1/2">
                         <h3>{{ $t }}</h3>
                         <p class="mt-2 text-ink-soft">{{ $d }}</p>

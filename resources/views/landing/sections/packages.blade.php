@@ -8,7 +8,7 @@
     <div class="container-x">
         @include('partials.gat.heading', ['id' => "pk-$n", 'eyebrow' => $s['eyebrow'] ?? null, 'title' => $s['title'] ?? '', 'accent' => $s['accent'] ?? null, 'text' => $s['text'] ?? null])
         @foreach($groups as [$label, $list])
-            @if($label)<h3 class="mt-12 text-center text-2xl italic text-brand-blue">{{ $label }}</h3>@endif
+            @if($label)<h3 class="mt-12 text-center text-2xl italic text-brand-teal">{{ $label }}</h3>@endif
             <div class="mx-auto mt-10 grid max-w-6xl gap-5 sm:grid-cols-2 lg:grid-cols-3">
                 @foreach($list as $p)<x-gat-trip-card :package="$p"/>@endforeach
             </div>

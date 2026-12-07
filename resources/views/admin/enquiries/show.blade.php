@@ -62,8 +62,8 @@
         <h2 id="sh" class="text-xl">Google Sheets</h2>
         <p>Status: <strong>{{ $e->sheet_status }}</strong>@if($e->sheet_synced_at) ({{ $e->sheet_synced_at->format('M j, H:i') }})@endif</p>
         <p class="text-ink-soft">off = Google Sheets was not switched on when this was sent.</p>
-        @if($e->sheet_error)<p class="text-brand-red-dark break-words">Last error: {{ $e->sheet_error }}</p>@endif
-        @error('sheet')<p class="text-brand-red-dark break-words" role="alert">{{ $message }}</p>@enderror
+        @if($e->sheet_error)<p class="text-brand-copper-dark break-words">Last error: {{ $e->sheet_error }}</p>@endif
+        @error('sheet')<p class="text-brand-copper-dark break-words" role="alert">{{ $message }}</p>@enderror
         <form method="POST" action="{{ route('admin.enquiries.sheet-retry', $e) }}">@csrf<button class="btn btn-outline btn-sm">Send to sheet now</button></form>
     </section>
 
@@ -71,7 +71,7 @@
         <h2 id="g" class="text-xl">GoHighLevel</h2>
         <p>Status: <strong>{{ $e->ghl_status }}</strong> ({{ $e->ghl_attempts }} attempts)</p>
         @if($e->ghl_contact_id)<p class="break-all">Contact ID: {{ $e->ghl_contact_id }}</p>@endif
-        @if($e->ghl_error)<p class="text-brand-red-dark break-words">Last error: {{ $e->ghl_error }}</p>@endif
+        @if($e->ghl_error)<p class="text-brand-copper-dark break-words">Last error: {{ $e->ghl_error }}</p>@endif
         @if($ghlOn)
             <form method="POST" action="{{ route('admin.enquiries.ghl-retry', $e) }}">@csrf<button class="btn btn-outline btn-sm">Retry sync</button></form>
         @else
@@ -82,7 +82,7 @@
 
     <form method="POST" action="{{ route('admin.enquiries.destroy', $e) }}" x-data="{ sure: false }" @submit="if (!sure) { $event.preventDefault(); sure = true }">
         @csrf @method('DELETE')
-        <button class="btn btn-outline btn-sm w-full" :class="sure && '!bg-brand-red !text-white !border-brand-red'" x-text="sure ? 'Click again to permanently delete' : 'Delete enquiry'">Delete enquiry</button>
+        <button class="btn btn-outline btn-sm w-full" :class="sure && '!bg-brand-copper !text-white !border-brand-copper'" x-text="sure ? 'Click again to permanently delete' : 'Delete enquiry'">Delete enquiry</button>
     </form>
 </aside>
 </div>

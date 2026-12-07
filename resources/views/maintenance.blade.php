@@ -8,7 +8,7 @@
     <meta name="theme-color" content="#072F47">
     @vite(['resources/css/app.css'])
 </head>
-<body class="min-h-screen bg-brand-navy-dark text-white">
+<body class="min-h-screen bg-brand-pine-dark text-white">
 @php $tel = preg_replace('/[^+\d]/', '', $site['phone'] ?? ''); @endphp
 <main class="grid min-h-screen place-items-center px-4 py-12 text-center">
     <div class="max-w-xl">

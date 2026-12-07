@@ -6,7 +6,7 @@
         <div class="flex flex-wrap items-end justify-between gap-8 max-lg:justify-center">
             @include('partials.gat.heading', ['id' => "gr-$n", 'eyebrow' => $s['eyebrow'] ?? null, 'title' => $s['title'] ?? '', 'accent' => $s['accent'] ?? null, 'center' => false, 'dark' => ! $light, 'level' => $level ?? 'h2'])
             @if(($site['google_rating_enabled'] ?? '0') === '1' && ($site['google_rating'] ?? ''))
-                <p class="flex items-center gap-3 rounded-lg border px-5 py-3 {{ $light ? 'border-gray-200 bg-brand-sky-light' : 'border-white/15 bg-white/5' }}"><span class="font-serif text-4xl {{ $light ? 'text-ink' : 'text-white/80' }}">{{ $site['google_rating'] }}</span><span class="text-[0.7rem] leading-tight"><span class="block text-brand-gold">★★★★★</span><span class="block font-bold">Excellent Rated</span>@if($site['google_reviews_count'] ?? '')<span class="block {{ $light ? 'text-ink-soft' : 'text-white/60' }}">{{ $site['google_reviews_count'] }}+ verified reviews</span>@endif</span></p>
+                <p class="flex items-center gap-3 rounded-lg border px-5 py-3 {{ $light ? 'border-gray-200 bg-brand-frost' : 'border-white/15 bg-white/5' }}"><span class="font-serif text-4xl {{ $light ? 'text-ink' : 'text-white/80' }}">{{ $site['google_rating'] }}</span><span class="text-[0.7rem] leading-tight"><span class="block text-brand-gold">★★★★★</span><span class="block font-bold">Excellent Rated</span>@if($site['google_reviews_count'] ?? '')<span class="block {{ $light ? 'text-ink-soft' : 'text-white/60' }}">{{ $site['google_reviews_count'] }}+ verified reviews</span>@endif</span></p>
             @endif
         </div>
         {{-- phones: a carousel, except on the light (Testimonials page) version, which stays a stacked list --}}

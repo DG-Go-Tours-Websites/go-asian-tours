@@ -5,7 +5,7 @@
 @endphp
 <div {{ $attributes->merge(['class' => 'inline-flex items-center gap-2']) }} role="img" aria-label="Rated {{ number_format($r, 1) }} out of 5{{ $count ? ' from '.$count.' reviews' : '' }}{{ $sample ? ' (sample rating)' : '' }}">
     <span class="relative inline-flex" aria-hidden="true">
-        <span class="flex gap-0.5 text-brand-navy/15">
+        <span class="flex gap-0.5 text-brand-pine/15">
             @for($i = 0; $i < 5; $i++)<svg viewBox="0 0 24 24" class="size-4 fill-current"><path d="{{ $star }}"/></svg>@endfor
         </span>
         <span class="absolute inset-y-0 left-0 overflow-hidden" style="width: {{ $r / 5 * 100 }}%">
@@ -14,7 +14,7 @@
             </span>
         </span>
     </span>
-    <span class="text-sm font-extrabold {{ $light ? 'text-white' : 'text-brand-navy' }}">{{ number_format($r, 1) }}</span>
+    <span class="text-sm font-extrabold {{ $light ? 'text-white' : 'text-brand-pine' }}">{{ number_format($r, 1) }}</span>
     @if($count)<span class="text-xs {{ $light ? 'text-white/75' : 'text-ink-soft' }}">({{ number_format($count) }} reviews)</span>@endif
-    @if($sample)<span class="rounded-full bg-brand-gold/25 px-2 py-0.5 text-[0.65rem] font-bold uppercase tracking-wide text-brand-navy">sample rating</span>@endif
+    @if($sample)<span class="rounded-full bg-brand-gold/25 px-2 py-0.5 text-[0.65rem] font-bold uppercase tracking-wide text-brand-pine">sample rating</span>@endif
 </div>

@@ -7,7 +7,7 @@
 
     <div class="rounded-xl bg-white p-5 shadow">
         @if($testKeys)
-            <p class="rounded-lg border border-brand-red bg-red-50 p-3 font-bold text-brand-red-dark" role="alert">The forms are using Google's public TEST keys. Every check passes, so spam is NOT blocked. Enter your real keys below before running ads.</p>
+            <p class="rounded-lg border border-brand-copper bg-red-50 p-3 font-bold text-brand-copper-dark" role="alert">The forms are using Google's public TEST keys. Every check passes, so spam is NOT blocked. Enter your real keys below before running ads.</p>
         @elseif($source)
             <span class="inline-flex items-center gap-2 rounded-full bg-green-100 px-3 py-1 text-sm font-bold text-green-800"><span class="size-2 rounded-full bg-green-600"></span> Live keys in use ({{ $source === 'admin' ? 'saved here' : 'from the server .env file' }})</span>
         @else
@@ -17,7 +17,7 @@
     </div>
 
     @if(session('recaptcha_error'))
-        <p class="rounded-lg border border-brand-red bg-red-50 p-3 font-bold text-brand-red-dark" role="alert">{{ session('recaptcha_error') }}</p>
+        <p class="rounded-lg border border-brand-copper bg-red-50 p-3 font-bold text-brand-copper-dark" role="alert">{{ session('recaptcha_error') }}</p>
     @endif
 
     <form method="POST" action="{{ route('admin.recaptcha.update') }}" class="grid gap-4 rounded-xl bg-white p-5 shadow sm:grid-cols-2" autocomplete="off">
@@ -28,7 +28,7 @@
             <x-admin.field name="recaptcha_secret_key" label="Secret key" type="password" :placeholder="$secretHint ?: '6Lc...'"
                 help="{{ $source === 'admin' && $secretHint ? 'A secret is saved ('.$secretHint.'). Leave blank to keep it, or paste a new one to replace it.' : 'Stored encrypted and never shown again.' }}"/>
             @if($source === 'admin' && $secretHint)
-                <label class="mt-2 flex items-center gap-2 text-sm"><input type="checkbox" name="remove_secret" value="1" class="size-4 accent-brand-red"> Remove the saved secret</label>
+                <label class="mt-2 flex items-center gap-2 text-sm"><input type="checkbox" name="remove_secret" value="1" class="size-4 accent-brand-copper"> Remove the saved secret</label>
             @endif
         </div>
         <div class="sm:col-span-2"><button class="btn btn-primary">Save keys</button></div>

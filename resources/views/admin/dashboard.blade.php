@@ -6,7 +6,7 @@
     {{-- period switch --}}
     <nav class="inline-flex overflow-hidden rounded-full border border-gray-300 bg-white text-sm" aria-label="Period">
         @foreach(\App\Http\Controllers\Admin\DashboardController::RANGES as $d)
-            <a href="{{ route('admin.dashboard', ['days' => $d]) }}" class="px-4 py-2 {{ $days === $d ? 'bg-brand-navy font-bold text-white' : 'hover:bg-gray-100' }}" @if($days === $d) aria-current="page" @endif>{{ $d }} days</a>
+            <a href="{{ route('admin.dashboard', ['days' => $d]) }}" class="px-4 py-2 {{ $days === $d ? 'bg-brand-pine font-bold text-white' : 'hover:bg-gray-100' }}" @if($days === $d) aria-current="page" @endif>{{ $d }} days</a>
         @endforeach
     </nav>
 @endsection
@@ -39,7 +39,7 @@
     <div class="{{ $card }}">
         <p class="text-sm">Enquiries, last {{ $days }} days</p>
         <p class="mt-1 font-display text-4xl">{{ $total }}</p>
-        <p class="mt-1 text-sm {{ $change > 0 ? 'text-green-700' : ($change < 0 ? 'text-brand-red-dark' : 'text-ink-soft') }}">
+        <p class="mt-1 text-sm {{ $change > 0 ? 'text-green-700' : ($change < 0 ? 'text-brand-copper-dark' : 'text-ink-soft') }}">
             {{ $change > 0 ? '+' : '' }}{{ $change }} vs the previous {{ $days }} days</p>
     </div>
     <div class="{{ $card }}">
@@ -70,8 +70,8 @@
             <div class="absolute inset-0 flex items-end {{ $days > 30 ? 'gap-px' : 'gap-1' }}">
                 @foreach($perDay as $date => $n)
                     <div class="group relative flex h-full flex-1 items-end">
-                        <div class="w-full rounded-t bg-brand-navy transition group-hover:bg-brand-gold-dark" style="height: {{ $n ? max(3, $n / $max * 100) : 0 }}%"></div>
-                        <span class="pointer-events-none absolute bottom-full left-1/2 z-10 mb-1 hidden -translate-x-1/2 whitespace-nowrap rounded bg-brand-navy px-2 py-1 text-xs text-white group-hover:block">{{ \Carbon\Carbon::parse($date)->format('D j M') }}: {{ $n }}</span>
+                        <div class="w-full rounded-t bg-brand-pine transition group-hover:bg-brand-gold-dark" style="height: {{ $n ? max(3, $n / $max * 100) : 0 }}%"></div>
+                        <span class="pointer-events-none absolute bottom-full left-1/2 z-10 mb-1 hidden -translate-x-1/2 whitespace-nowrap rounded bg-brand-pine px-2 py-1 text-xs text-white group-hover:block">{{ \Carbon\Carbon::parse($date)->format('D j M') }}: {{ $n }}</span>
                     </div>
                 @endforeach
             </div>
@@ -88,7 +88,7 @@
             @foreach($pipeline as $key => $row)
                 <li>
                     <div class="flex justify-between text-sm"><a href="{{ route('admin.enquiries.index', ['status' => $key]) }}" class="underline">{{ $row['label'] }}</a><span class="font-bold">{{ $row['count'] }}</span></div>
-                    <div class="mt-1 h-2 rounded-full bg-gray-100"><div class="h-2 rounded-full {{ $key === 'won' ? 'bg-green-600' : ($key === 'lost' ? 'bg-gray-400' : 'bg-brand-navy') }}" style="width: {{ $pct($row['count']) }}%"></div></div>
+                    <div class="mt-1 h-2 rounded-full bg-gray-100"><div class="h-2 rounded-full {{ $key === 'won' ? 'bg-green-600' : ($key === 'lost' ? 'bg-gray-400' : 'bg-brand-pine') }}" style="width: {{ $pct($row['count']) }}%"></div></div>
                 </li>
             @endforeach
         </ul>
@@ -150,7 +150,7 @@
                 <li class="flex gap-3 p-3 text-sm">
                     <span class="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full text-xs font-bold {{ $ok ? 'bg-green-100 text-green-700' : 'bg-amber-100 text-amber-800' }}" aria-hidden="true">{{ $ok ? '✓' : '!' }}</span>
                     <div><p class="{{ $ok ? '' : 'font-bold' }}">{{ $title }}<span class="sr-only">: {{ $ok ? 'OK' : 'needs attention' }}</span></p>
-                        @unless($ok)<p class="text-ink-soft">{{ $detail }} <a href="{{ route($fix) }}" class="font-bold text-brand-navy underline">Fix</a></p>@endunless</div>
+                        @unless($ok)<p class="text-ink-soft">{{ $detail }} <a href="{{ route($fix) }}" class="font-bold text-brand-pine underline">Fix</a></p>@endunless</div>
                 </li>
             @endforeach
         </ul>

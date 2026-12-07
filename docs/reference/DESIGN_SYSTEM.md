@@ -5,19 +5,19 @@ Hand-built with Tailwind CSS v4. **Every brand-specific value lives in one place
 ## Tokens (`resources/css/app.css`)
 | Token | Value | Use |
 |---|---|---|
-| `--color-brand-navy` | `#072F47` loch navy (goasiantours.com) | text, header/footer, hero overlay, dark sections |
-| `--color-brand-red` | `#CB4C46` CTA red (goasiantours.com "Get instant quote") | primary buttons (white text 4.5:1) |
+| `--color-brand-pine` | `#072F47` loch navy (goasiantours.com) | text, header/footer, hero overlay, dark sections |
+| `--color-brand-copper` | `#CB4C46` CTA red (goasiantours.com "Get instant quote") | primary buttons (white text 4.5:1) |
 | `--color-brand-gold` | `#FFB000` gold | secondary buttons, badges, accents, map outline (navy text) |
-| `--color-brand-blue` | `#046CAC` Atlantic blue | links, focus ring on fields, section rule |
-| `--color-brand-sky` / `-light` | `#E7F6FF` / `#F1FAFF` pale sky | cards' borders, chips, light panels |
+| `--color-brand-teal` | `#046CAC` Atlantic blue | links, focus ring on fields, section rule |
+| `--color-brand-sand` / `-light` | `#E7F6FF` / `#F1FAFF` pale sky | cards' borders, chips, light panels |
 | `--color-brand-mist` | `#F4F8FB` | section background |
-| `--color-brand-orange` | `#E65C00` | focus ring, small accents. Never small text (fails contrast) |
+| `--color-brand-clay` | `#E65C00` | focus ring, small accents. Never small text (fails contrast) |
 | derived | `navy-dark #061A29`, `navy-soft #08466D`, `red-dark #A93B36` (link/eyebrow text), `gold-dark`, `ink #0B2438` (heading/body text) | hovers and text-on-light |
 | `--font-display` | Inter (variable, self-hosted, weight 700 for headings) | headings |
 | `--font-sans` | Inter (variable, self-hosted) | body |
 | `--radius-card`, `--shadow-card`, `--breakpoint-xs` | | cards |
 
-Utilities are generated automatically: `bg-brand-red`, `text-brand-navy`, `border-brand-orange`, `font-display`, etc.
+Utilities are generated automatically: `bg-brand-copper`, `text-brand-pine`, `border-brand-clay`, `font-display`, etc.
 
 ## Component classes (`@layer components`)
 `.btn` + `.btn-primary | .btn-gold | .btn-outline | .btn-outline-light`, `.btn-sm`; `.field-label`, `.field-input`, `.field-error`; `.card` (lifts + image zoom on hover); `.eyebrow` (small caps label with leading rule, add `centered` for a trailing rule); `.flag-rule` (thin navy-red-gold Germany accent under headings); `.step-num` (large 01/02/03 numerals); buttons are small uppercase with a 4px radius; `.container-x` (max-width + 16/24px gutters); `.prose-ggt` (rich text).

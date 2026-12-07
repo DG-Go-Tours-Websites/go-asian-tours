@@ -14,7 +14,7 @@
                 <ul class="mt-8 max-w-xl divide-y divide-gray-200 max-md:hidden">
                     @foreach($s['checks'] as [$t, $sub])
                         <li class="flex gap-3 py-4">
-                            <span class="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full border border-brand-blue text-brand-blue"><x-icon name="check" class="size-3"/></span>
+                            <span class="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full border border-brand-teal text-brand-teal"><x-icon name="check" class="size-3"/></span>
                             <span><span class="block text-[0.95rem] font-bold text-ink">{{ $t }}</span><span class="mt-1 block text-[0.85rem] leading-relaxed text-ink-soft">{{ $sub }}</span></span>
                         </li>
                     @endforeach

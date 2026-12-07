@@ -4,14 +4,14 @@
 @extends('layouts.inner', ['heroImage' => $package->images->first()?->path])
 
 @section('main')
-    <h1 class="text-3xl font-bold leading-tight text-brand-blue sm:text-4xl">{{ $package->title }}</h1>
+    <h1 class="text-3xl font-bold leading-tight text-brand-teal sm:text-4xl">{{ $package->title }}</h1>
     <p class="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-[0.8rem] font-semibold uppercase tracking-wide text-ink-soft">
         <span>{{ $package->tourType->name }}</span><span>{{ $package->nights + 1 }} days / {{ $package->nights }} nights</span>
-        @if($package->destination)<a class="text-brand-blue underline underline-offset-2" href="{{ route('destinations.show', $package->destination->slug) }}">{{ $package->destination->name }}</a>@endif
+        @if($package->destination)<a class="text-brand-teal underline underline-offset-2" href="{{ route('destinations.show', $package->destination->slug) }}">{{ $package->destination->name }}</a>@endif
     </p>
 
     @if($package->is_sample)
-        <p class="mt-6 rounded-xl border-2 border-brand-gold bg-brand-sky-light p-4 font-bold">SAMPLE package: itinerary, inclusions and pricing are placeholders and will be replaced.</p>
+        <p class="mt-6 rounded-xl border-2 border-brand-gold bg-brand-frost p-4 font-bold">SAMPLE package: itinerary, inclusions and pricing are placeholders and will be replaced.</p>
     @endif
 
     <div class="gat-prose mt-6 text-[1.02rem]">{!! $package->description !!}</div>
@@ -22,8 +22,8 @@
             <div class="space-y-1.5">
                 @foreach($package->itinerary as $day)
                     @php $dt = trim($day['title'] ?? ''); $dt = preg_match('/^day\s*\d/i', $dt) ? $dt : 'Day '.$loop->iteration.': '.$dt; @endphp
-                    <details class="group border border-brand-blue/40 bg-white" @if($loop->first) open @endif>
-                        <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-3 py-2.5 text-[0.8rem] font-bold uppercase tracking-wide text-ink group-open:bg-brand-blue group-open:text-white">
+                    <details class="group border border-brand-teal/40 bg-white" @if($loop->first) open @endif>
+                        <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-3 py-2.5 text-[0.8rem] font-bold uppercase tracking-wide text-ink group-open:bg-brand-teal group-open:text-white">
                             <span>{{ $dt }}</span><x-icon name="chevron-down" class="size-4 shrink-0 transition-transform group-open:rotate-180"/>
                         </summary>
                         <div class="p-4">
@@ -48,8 +48,8 @@
         <section class="mt-10" x-data="{ tab: '{{ array_key_first($tabs) }}' }" aria-label="Trip details">
             <div class="grid gap-1.5 sm:grid-flow-col" role="tablist">
                 @foreach($tabs as $key => $label)
-                    <button type="button" role="tab" class="flex items-center justify-center gap-2 border-2 border-brand-blue px-4 py-3 text-[0.85rem] font-bold" @click="tab = '{{ $key }}'"
-                            :class="tab === '{{ $key }}' ? 'bg-white text-brand-blue' : 'bg-brand-blue text-white'" :aria-selected="tab === '{{ $key }}'">
+                    <button type="button" role="tab" class="flex items-center justify-center gap-2 border-2 border-brand-teal px-4 py-3 text-[0.85rem] font-bold" @click="tab = '{{ $key }}'"
+                            :class="tab === '{{ $key }}' ? 'bg-white text-brand-teal' : 'bg-brand-teal text-white'" :aria-selected="tab === '{{ $key }}'">
                         {{ $label }} <x-icon :name="['highlights' => 'pin', 'overnights' => 'home', 'includes' => 'menu'][$key]" class="size-4"/></button>
                 @endforeach
             </div>
@@ -83,8 +83,8 @@
 @endsection
 
 @section('sidebar_top')
-    <div class="border-[5px] border-brand-orange bg-white p-5 shadow-card" id="package-quote">
-        <p class="text-2xl font-extrabold leading-tight text-brand-navy">@if($package->hasSale())<s class="block text-base font-semibold text-ink-soft decoration-brand-red">{{ $package->wasLabel() }}</s>@endif{{ $package->priceLabel() }}</p>
+    <div class="border-[5px] border-brand-clay bg-white p-5 shadow-card" id="package-quote">
+        <p class="text-2xl font-extrabold leading-tight text-brand-pine">@if($package->hasSale())<s class="block text-base font-semibold text-ink-soft decoration-brand-copper">{{ $package->wasLabel() }}</s>@endif{{ $package->priceLabel() }}</p>
         @if($package->is_sample)<p class="text-xs text-ink-soft">Sample price: placeholder only</p>@endif
         <h2 class="mt-2 text-xl font-bold">Get a quote for this trip</h2>
         <div class="mt-4"><x-enquiry-form form-id="package-quote" form-name="package_quote" :package="$package" :extras="true"/></div>
@@ -95,7 +95,7 @@
 
 @section('after')
     @if($related->isNotEmpty())
-        <section class="bg-brand-sky-light py-16" aria-labelledby="related">
+        <section class="bg-brand-frost py-16" aria-labelledby="related">
             <div class="container-x">
                 @include('partials.gat.heading', ['id' => 'related', 'eyebrow' => 'Signature Journeys', 'title' => 'You may also', 'accent' => 'like these trips'])
                 <div class="mx-auto mt-10 grid max-w-6xl gap-5 sm:grid-cols-2 lg:grid-cols-3">@foreach($related as $p)<x-gat-trip-card :package="$p"/>@endforeach</div>

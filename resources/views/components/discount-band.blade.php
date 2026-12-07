@@ -12,7 +12,7 @@
                 <h2 id="{{ $id }}" class="mt-4 text-2xl font-bold sm:text-4xl">{{ $title }} @if($accent)<span @class(['block' => $stacked])><span class="gat-accent">{{ $accent }}</span></span>@endif</h2>
                 @if(! $slot->isEmpty())<p class="mt-5 text-base font-light leading-relaxed text-ink [&_strong]:font-medium">{{ $slot }}</p>@endif
                 <ul class="mt-7 flex flex-wrap gap-x-5 gap-y-1 text-[0.8rem] text-ink">
-                    @foreach(['25% deposit secures your dates', 'Free consultation', 'Fully protected'] as $x)<li class="inline-flex items-center gap-1.5"><x-icon name="check" class="size-3.5 text-brand-blue"/>{{ $x }}</li>@endforeach
+                    @foreach(['25% deposit secures your dates', 'Free consultation', 'Fully protected'] as $x)<li class="inline-flex items-center gap-1.5"><x-icon name="check" class="size-3.5 text-brand-teal"/>{{ $x }}</li>@endforeach
                 </ul>
             </div>
             <div class="text-center">

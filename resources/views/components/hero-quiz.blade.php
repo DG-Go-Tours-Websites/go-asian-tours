@@ -1,7 +1,7 @@
 @props(['solid' => false])
 @php $steps = \App\Models\QuizStep::forQuiz(); @endphp
 <section id="quote" aria-labelledby="quiz-title"
-         class="relative overflow-hidden rounded-2xl border border-white/25 {{ $solid ? 'bg-brand-navy-dark/95 shadow-brand-navy-dark/40' : 'bg-brand-navy-dark/45 shadow-black/40 backdrop-blur-xl' }} text-white shadow-2xl min-h-[26rem] scroll-mt-28 supports-[not(backdrop-filter:blur(1px))]:bg-brand-navy-dark/85"
+         class="relative overflow-hidden rounded-2xl border border-white/25 {{ $solid ? 'bg-brand-pine-dark/95 shadow-brand-pine-dark/40' : 'bg-brand-pine-dark/45 shadow-black/40 backdrop-blur-xl' }} text-white shadow-2xl min-h-[26rem] scroll-mt-28 supports-[not(backdrop-filter:blur(1px))]:bg-brand-pine-dark/85"
          x-data="heroQuiz(@js($steps))" x-ref="card">
     <span class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-brand-gold to-transparent" aria-hidden="true"></span>
     <div class="p-4 sm:p-7">
@@ -16,7 +16,7 @@
 
     <noscript>
         <p class="mt-4 text-center text-sm text-white/85">Tell us about your trip and we will send a quote.</p>
-        <div class="mt-4 rounded-xl border border-white/60 bg-white/90 p-4 text-brand-navy shadow-lg backdrop-blur-md"><x-enquiry-form form-id="hero-plain" form-name="hero_quiz" :extras="true" :in-noscript="true"/></div>
+        <div class="mt-4 rounded-xl border border-white/60 bg-white/90 p-4 text-brand-pine shadow-lg backdrop-blur-md"><x-enquiry-form form-id="hero-plain" form-name="hero_quiz" :extras="true" :in-noscript="true"/></div>
     </noscript>
 
     {{-- The first question is also rendered on the server, so the card is not an empty box until JavaScript has started (much faster first paint).
@@ -81,7 +81,7 @@
             <div :class="touched && 'animate-fade-up'">
                 <p class="font-display text-2xl font-bold text-white">Where should we send your quote?</p>
                 <details class="mt-1 text-xs text-white/80" x-show="summary()"><summary class="cursor-pointer font-bold">Your answers &#10003; <span class="font-normal underline">show</span></summary><span class="mt-1 block" x-text="summary()"></span></details>
-                <div class="mt-3 rounded-xl border border-white/60 bg-white/90 p-4 text-brand-navy shadow-lg backdrop-blur-md">
+                <div class="mt-3 rounded-xl border border-white/60 bg-white/90 p-4 text-brand-pine shadow-lg backdrop-blur-md">
                     <x-enquiry-form form-id="hero-quiz" form-name="hero_quiz" :quiz="true" :eager="true" submit-label="Send My Free Quote"/>
                 </div>
                 <button type="button" @click="back()" class="mt-3 text-sm font-bold text-white/90 underline underline-offset-2 hover:text-brand-gold">&larr; Back</button>

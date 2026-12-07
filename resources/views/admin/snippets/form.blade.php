@@ -14,7 +14,7 @@
         <x-admin.field name="position" label="Place it" type="select" :options="\App\Models\CodeSnippet::POSITIONS" :value="$item->position" help="Most tracking and style code goes in <head>. Noscript fallbacks go at the start of <body>. Widgets can go at the end of <body>."/>
     </div>
     <div>
-        <label for="f-code" class="field-label">Code <span class="text-brand-red">*</span></label>
+        <label for="f-code" class="field-label">Code <span class="text-brand-copper">*</span></label>
         <textarea id="f-code" name="code" rows="14" required spellcheck="false" autocomplete="off" class="field-input font-mono text-sm" placeholder="&lt;script&gt;...&lt;/script&gt;">{{ old('code', $item->code) }}</textarea>
         @error('code')<p class="field-error">{{ $message }}</p>@enderror
     </div>

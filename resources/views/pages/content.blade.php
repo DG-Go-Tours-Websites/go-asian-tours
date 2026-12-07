@@ -3,14 +3,14 @@
 @extends('layouts.inner', ['heroTitle' => $hero[0] ?? 'Find the best value vacation', 'heroAccent' => $hero[1] ?? 'Trip To Scotland'])
 
 @section('main')
-    <h1 class="text-3xl font-extrabold leading-tight text-brand-blue sm:text-4xl">{{ $h1 ?? $page->title }}</h1>
+    <h1 class="text-3xl font-extrabold leading-tight text-brand-teal sm:text-4xl">{{ $h1 ?? $page->title }}</h1>
     <div class="gat-prose mt-6">{!! $content !!}</div>
     <p class="mt-10"><button type="button" class="btn btn-primary" @click="$store.modal.show()">Get Free Quote</button></p>
 @endsection
 
 @section('after')
     @if($packages->isNotEmpty())
-        <section class="bg-brand-sky-light py-16" aria-labelledby="page-pkgs">
+        <section class="bg-brand-frost py-16" aria-labelledby="page-pkgs">
             <div class="container-x">
                 @include('partials.gat.heading', ['id' => 'page-pkgs', 'eyebrow' => 'Signature Journeys', 'title' => 'Our most-loved', 'accent' => 'Journeys'])
                 <div class="mx-auto mt-10 grid max-w-6xl gap-5 sm:grid-cols-2 lg:grid-cols-3">

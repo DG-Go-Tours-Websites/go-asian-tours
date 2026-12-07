@@ -7,5 +7,5 @@
          @if($priority) fetchpriority="high" loading="eager" @else loading="lazy" fetchpriority="low" @endif decoding="async" class="{{ $class }}">
 @else
     {{-- No image uploaded yet: clearly labelled placeholder --}}
-    <div class="{{ $class }} bg-brand-sky grid place-items-center text-ink-soft text-sm font-bold" role="img" aria-label="Image placeholder">[Image placeholder]</div>
+    <div class="{{ $class }} bg-brand-sand grid place-items-center text-ink-soft text-sm font-bold" role="img" aria-label="Image placeholder">[Image placeholder]</div>
 @endif

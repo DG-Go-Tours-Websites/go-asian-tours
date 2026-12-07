@@ -17,9 +17,10 @@ abstract class TestCase extends BaseTestCase
         Setting::flush(); // settings are memoised per process
     }
 
-    /** Seed content without the (slow) image import. */
+    /** Seed content and the real packages copied from goasiantours.com, without the (slow) photo downloads. */
     protected function seedContent(): void
     {
         $this->seed([PagesSeeder::class, CatalogSeeder::class, QuizSeeder::class, ContentSeeder::class]);
+        $this->artisan('source:import', ['--only' => 'packages', '--no-images' => true])->assertSuccessful();
     }
 }

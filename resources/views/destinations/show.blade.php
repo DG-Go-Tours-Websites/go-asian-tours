@@ -12,16 +12,16 @@
 {{-- ABOUT --}}
 <section class="bg-white py-16 sm:py-24" aria-labelledby="about-dest">
     <div class="container-x max-w-3xl text-center">
-        <p class="eyebrow centered text-brand-red-dark">About {{ $destination->name }}</p>
-        <h2 id="about-dest" class="mt-4">Discover <em class="font-medium italic text-brand-red">{{ $destination->name }}</em></h2>
+        <p class="eyebrow centered text-brand-copper-dark">About {{ $destination->name }}</p>
+        <h2 id="about-dest" class="mt-4">Discover <em class="font-medium italic text-brand-copper">{{ $destination->name }}</em></h2>
         <span class="flag-rule centered" aria-hidden="true"></span>
         @if($destination->description)<div class="prose-ggt mx-auto mt-6 text-left sm:text-center">{!! $destination->description !!}</div>
         @elseif($destination->summary)<p class="mt-6 text-lg text-ink-soft">{{ $destination->summary }}</p>@endif
         @if($places)
             <ul class="mt-8 flex flex-wrap justify-center gap-2" aria-label="Highlights of the region">
                 @foreach($places as [$name, $note])
-                    <li class="inline-flex items-center gap-1.5 rounded-full border border-brand-sky bg-brand-sky-light px-3.5 py-1.5 text-sm font-semibold text-brand-navy" @if($note) title="{{ $note }}" @endif>
-                        <x-icon name="pin" class="size-4 text-brand-red"/>{{ $name }}</li>
+                    <li class="inline-flex items-center gap-1.5 rounded-full border border-brand-sand bg-brand-frost px-3.5 py-1.5 text-sm font-semibold text-brand-pine" @if($note) title="{{ $note }}" @endif>
+                        <x-icon name="pin" class="size-4 text-brand-copper"/>{{ $name }}</li>
                 @endforeach
             </ul>
         @endif
@@ -35,7 +35,7 @@
     <div class="container-x">
         <div class="mb-10 flex flex-wrap items-end justify-between gap-6">
             <div class="max-w-2xl">
-                <h2 id="dest-pkgs">Trips that visit <em class="font-medium italic text-brand-red">{{ $destination->name }}</em></h2>
+                <h2 id="dest-pkgs">Trips that visit <em class="font-medium italic text-brand-copper">{{ $destination->name }}</em></h2>
                 <span class="flag-rule" aria-hidden="true"></span>
                 <p class="mt-5 text-base text-ink-soft sm:text-lg">Sample trips to start from. Every one can be changed to fit your dates, pace and budget.</p>
             </div>
@@ -50,7 +50,7 @@
 @if($others->isNotEmpty())
 <section class="bg-white py-16 sm:py-24" aria-labelledby="dest-more">
     <div class="container-x">
-        <h2 id="dest-more">More destinations to <em class="font-medium italic text-brand-red">explore</em></h2>
+        <h2 id="dest-more">More destinations to <em class="font-medium italic text-brand-copper">explore</em></h2>
         <span class="flag-rule" aria-hidden="true"></span>
         <div class="mt-10">@include('partials.collection-tiles', ['items' => $others, 'itemRoute' => 'destinations.show'])</div>
     </div>

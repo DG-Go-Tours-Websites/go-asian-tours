@@ -7,10 +7,10 @@
     @if($type === 'checkbox')
         <label class="inline-flex items-center gap-2 font-bold">
             <input type="hidden" name="{{ $name }}" value="0">
-            <input type="checkbox" name="{{ $name }}" value="1" class="h-5 w-5 accent-brand-red" @checked($current)> {{ $label }}
+            <input type="checkbox" name="{{ $name }}" value="1" class="h-5 w-5 accent-brand-copper" @checked($current)> {{ $label }}
         </label>
     @else
-        <label for="{{ $id }}" class="field-label">{{ $label }}@if($required) <span class="text-brand-red">*</span>@endif</label>
+        <label for="{{ $id }}" class="field-label">{{ $label }}@if($required) <span class="text-brand-copper">*</span>@endif</label>
         @if($type === 'textarea')
             <textarea id="{{ $id }}" name="{{ $name }}" rows="{{ $rows }}" class="field-input" placeholder="{{ $placeholder }}" @required($required) @if($maxlength) maxlength="{{ $maxlength }}" @endif>{{ $current }}</textarea>
         @elseif($type === 'select')

@@ -41,22 +41,22 @@
             <button type="submit" formaction="{{ $bulk('unsample') }}" name="_method" value="POST" class="{{ $btn }}" :disabled="!ids.length">Not sample</button>
             <button type="submit" formaction="{{ $bulk('trash') }}" name="_method" value="POST" :disabled="!ids.length"
                     @click="if (!confirm('Move ' + ids.length + ' package(s) to the trash? You can restore them from the Trash tab.')) $event.preventDefault()"
-                    class="btn btn-outline btn-sm !border-brand-red !text-brand-red hover:!bg-brand-red hover:!text-white disabled:opacity-40 disabled:cursor-not-allowed">Trash</button>
+                    class="btn btn-outline btn-sm !border-brand-copper !text-brand-copper hover:!bg-brand-copper hover:!text-white disabled:opacity-40 disabled:cursor-not-allowed">Trash</button>
         @endif
     </div>
     @endif
 
     <table class="w-full text-sm">
         <thead class="bg-gray-50 text-left"><tr>
-            <th class="p-3 w-10"><label class="sr-only" for="pk-all">Select all packages</label><input id="pk-all" type="checkbox" class="size-4 accent-[var(--color-brand-navy)]" :checked="ids.length && ids.length === all.length" @change="toggleAll($event.target.checked)"></th>
+            <th class="p-3 w-10"><label class="sr-only" for="pk-all">Select all packages</label><input id="pk-all" type="checkbox" class="size-4 accent-[var(--color-brand-pine)]" :checked="ids.length && ids.length === all.length" @change="toggleAll($event.target.checked)"></th>
             @if($view !== 'trash')<th class="p-3 w-20">Order</th>@endif
             <th class="p-3">Package</th><th class="p-3">Type / destination</th><th class="p-3">Price</th><th class="p-3">Status</th>
             @if($view !== 'trash')<th class="p-3 text-right">Actions</th>@endif
         </tr></thead>
         <tbody>
         @forelse($packages as $p)
-            <tr class="border-t align-top" :class="ids.includes({{ $p->id }}) && 'bg-brand-sky-light'">
-                <td class="p-3"><label class="sr-only" for="pk{{ $p->id }}">Select {{ $p->title }}</label><input id="pk{{ $p->id }}" type="checkbox" name="ids[]" value="{{ $p->id }}" x-model.number="ids" class="size-4 accent-[var(--color-brand-navy)]"></td>
+            <tr class="border-t align-top" :class="ids.includes({{ $p->id }}) && 'bg-brand-frost'">
+                <td class="p-3"><label class="sr-only" for="pk{{ $p->id }}">Select {{ $p->title }}</label><input id="pk{{ $p->id }}" type="checkbox" name="ids[]" value="{{ $p->id }}" x-model.number="ids" class="size-4 accent-[var(--color-brand-pine)]"></td>
                 @if($view !== 'trash')
                 <td class="p-3"><label class="sr-only" for="o{{ $p->id }}">Order for {{ $p->title }}</label><input id="o{{ $p->id }}" type="number" min="0" name="sort[{{ $p->id }}]" value="{{ $p->sort }}" class="field-input !min-h-9 !py-1 w-16"></td>
                 @endif

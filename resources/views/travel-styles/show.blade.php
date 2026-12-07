@@ -12,16 +12,16 @@
 {{-- ABOUT --}}
 <section class="bg-white py-16 sm:py-24" aria-labelledby="about-style">
     <div class="container-x max-w-3xl text-center">
-        <p class="eyebrow centered text-brand-red-dark">{{ $style->name }} travel</p>
-        <h2 id="about-style" class="mt-4">Scotland for <em class="font-medium italic text-brand-red">{{ strtolower($style->name) }}</em> travelers</h2>
+        <p class="eyebrow centered text-brand-copper-dark">{{ $style->name }} travel</p>
+        <h2 id="about-style" class="mt-4">Scotland for <em class="font-medium italic text-brand-copper">{{ strtolower($style->name) }}</em> travelers</h2>
         <span class="flag-rule centered" aria-hidden="true"></span>
         @if($style->description)<div class="prose-ggt mx-auto mt-6 text-left sm:text-center">{!! $style->description !!}</div>
         @elseif($style->summary)<p class="mt-6 text-lg text-ink-soft">{{ $style->summary }}</p>@endif
         @if($points)
             <ul class="mt-8 flex flex-wrap justify-center gap-2" aria-label="What to expect">
                 @foreach($points as $pt)
-                    <li class="inline-flex items-center gap-1.5 rounded-full border border-brand-sky bg-brand-sky-light px-3.5 py-1.5 text-sm font-semibold text-brand-navy">
-                        <x-icon name="check" class="size-4 text-brand-red"/>{{ $pt }}</li>
+                    <li class="inline-flex items-center gap-1.5 rounded-full border border-brand-sand bg-brand-frost px-3.5 py-1.5 text-sm font-semibold text-brand-pine">
+                        <x-icon name="check" class="size-4 text-brand-copper"/>{{ $pt }}</li>
                 @endforeach
             </ul>
         @endif
@@ -35,7 +35,7 @@
     <div class="container-x">
         <div class="mb-10 flex flex-wrap items-end justify-between gap-6">
             <div class="max-w-2xl">
-                <h2 id="style-pkgs">{{ $style->name }} <em class="font-medium italic text-brand-red">trips</em></h2>
+                <h2 id="style-pkgs">{{ $style->name }} <em class="font-medium italic text-brand-copper">trips</em></h2>
                 <span class="flag-rule" aria-hidden="true"></span>
                 <p class="mt-5 text-base text-ink-soft sm:text-lg">{{ $packages->count() }} {{ Str::plural('trip', $packages->count()) }} to start from. Every one can be changed to fit your dates, pace and budget.</p>
             </div>
@@ -50,7 +50,7 @@
 @if($others->isNotEmpty())
 <section class="bg-white py-16 sm:py-24" aria-labelledby="style-more">
     <div class="container-x">
-        <h2 id="style-more">Other ways to see <em class="font-medium italic text-brand-red">Scotland</em></h2>
+        <h2 id="style-more">Other ways to see <em class="font-medium italic text-brand-copper">Scotland</em></h2>
         <span class="flag-rule" aria-hidden="true"></span>
         <div class="mt-10">@include('partials.collection-tiles', ['items' => $others, 'itemRoute' => 'travel-styles.show'])</div>
     </div>

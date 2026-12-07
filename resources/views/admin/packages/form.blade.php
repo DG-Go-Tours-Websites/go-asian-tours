@@ -11,7 +11,7 @@
         <form method="POST" action="{{ route('admin.packages.destroy', $package) }}" class="inline" x-data
               @submit="if (!confirm('Permanently delete this package? This cannot be undone.')) $event.preventDefault()">
             @csrf @method('DELETE')
-            <button class="btn btn-outline btn-sm !border-brand-red !text-brand-red hover:!bg-brand-red hover:!text-white">Delete package</button>
+            <button class="btn btn-outline btn-sm !border-brand-copper !text-brand-copper hover:!bg-brand-copper hover:!text-white">Delete package</button>
         </form>
     @endunless
 @endsection
@@ -33,7 +33,7 @@
         <x-admin.field name="tour_type_id" label="Tour type" type="select" :options="$types" :value="$package->tour_type_id" required/>
         <x-admin.field name="destination_id" label="Destination" type="select" :options="$destinations" :value="$package->destination_id" help="Leave empty for England, Wales and Ireland trips."/>
         {{-- Where the package is featured: extra destination pages (the main destination above is always included) and travel style pages --}}
-        <div class="sm:col-span-2 rounded-xl border border-brand-sky bg-brand-sky-light/50 p-4"
+        <div class="sm:col-span-2 rounded-xl border border-brand-sand bg-brand-frost/50 p-4"
              x-data="{ main: {{ (int) old('destination_id', $package->destination_id) }} }"
              x-init="$el.closest('form').querySelector('[name=destination_id]')?.addEventListener('change', e => main = +e.target.value)">
             <h3 class="font-sans text-base font-bold">Where this package is featured</h3>
@@ -153,7 +153,7 @@
                         <input id="ia{{ $img->id }}" class="field-input" name="images[{{ $img->id }}][alt]" value="{{ old("images.{$img->id}.alt", $img->alt) }}" required maxlength="200">
                         <div class="flex items-center gap-3">
                             <label class="text-sm font-bold">Order <input type="number" class="field-input !w-20 !min-h-9 !py-1 inline-block" name="images[{{ $img->id }}][sort]" value="{{ $img->sort }}"></label>
-                            <label class="text-sm font-bold inline-flex items-center gap-1"><input type="checkbox" name="images[{{ $img->id }}][delete]" value="1" class="accent-brand-red"> Remove</label>
+                            <label class="text-sm font-bold inline-flex items-center gap-1"><input type="checkbox" name="images[{{ $img->id }}][delete]" value="1" class="accent-brand-copper"> Remove</label>
                         </div>
                     </div>
                 @endforeach
@@ -186,7 +186,7 @@
 @unless($isNew)
 <form method="POST" action="{{ route('admin.packages.destroy', $package) }}" class="mt-6" x-data="{ sure: false }" @submit="if (!sure) { $event.preventDefault(); sure = true }">
     @csrf @method('DELETE')
-    <button class="btn btn-outline btn-sm" :class="sure && '!bg-brand-red !text-white !border-brand-red'" x-text="sure ? 'Click again to permanently delete this package' : 'Delete package'">Delete package</button>
+    <button class="btn btn-outline btn-sm" :class="sure && '!bg-brand-copper !text-white !border-brand-copper'" x-text="sure ? 'Click again to permanently delete this package' : 'Delete package'">Delete package</button>
 </form>
 @endunless
 @endsection

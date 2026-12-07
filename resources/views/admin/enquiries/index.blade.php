@@ -4,7 +4,7 @@
 @section('actions')<a class="btn btn-outline btn-sm" href="#export" onclick="document.getElementById('export').open = true">Export CSV</a>@endsection
 
 @section('content')
-@if(session('export_error'))<div class="mb-4 rounded-lg border border-brand-red bg-red-50 p-3 font-bold text-brand-red-dark" role="alert">{{ session('export_error') }}</div>@endif
+@if(session('export_error'))<div class="mb-4 rounded-lg border border-brand-copper bg-red-50 p-3 font-bold text-brand-copper-dark" role="alert">{{ session('export_error') }}</div>@endif
 @php $picked = array_filter((array) request('form')); @endphp
 <details id="export" class="mb-4 rounded-xl bg-white shadow" @if($errors->any() || session('export_error')) open @endif>
     <summary class="cursor-pointer select-none p-4 font-bold">Export to CSV&hellip; <span class="font-normal text-ink-soft">(choose the dates and forms)</span></summary>
@@ -19,7 +19,7 @@
             <legend class="field-label">Forms to include</legend>
             <div class="mt-1 flex flex-wrap gap-x-6 gap-y-2">
                 @foreach($forms as $key => $label)
-                    <label class="inline-flex items-center gap-2 font-semibold"><input type="checkbox" name="form[]" value="{{ $key }}" class="h-5 w-5 accent-brand-red" @checked(! $picked || in_array($key, $picked, true))> {{ $label }}</label>
+                    <label class="inline-flex items-center gap-2 font-semibold"><input type="checkbox" name="form[]" value="{{ $key }}" class="h-5 w-5 accent-brand-copper" @checked(! $picked || in_array($key, $picked, true))> {{ $label }}</label>
                 @endforeach
             </div>
             <p class="mt-1 text-xs text-ink-soft">Leave all ticked to include every form. Dates are inclusive; leave them empty for no limit.</p>

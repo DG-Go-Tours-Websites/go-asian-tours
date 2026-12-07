@@ -36,6 +36,8 @@ class PageController extends Controller
 
     public function about() { return $this->render('about', 'pages.about', 'about'); }
 
+    public function why() { return $this->render('why', 'pages.why', 'why'); }
+
     /** Meet Our Team: consultant cards from Admin > Team, intro text from Admin > Pages. */
     public function team() { return $this->render('team', 'pages.team', 'team', ['members' => \App\Models\TeamMember::active()->get()]); }
 
@@ -82,7 +84,13 @@ class PageController extends Controller
     /** /{slug}: a landing page or content page copied from goasiantours.com (pages.slug). */
     public function show(string $slug)
     {
-        $page = Page::where('slug', $slug)->whereIn('template', ['landing', 'content'])->firstOrFail();
+        $page = Page::where('slug', $slug)->whereIn('template', ['landing', 'content'])->first();
+        if (! $page) {
+            // goasiantours.com articles lived at /{slug}/
+            abort_unless(\App\Models\Post::where('slug', $slug)->where('is_published', true)->exists(), 404);
+
+            return redirect()->route('blog.show', $slug, 301);
+        }
         $crumbs = [['name' => 'Home', 'url' => url('/')], ['name' => $page->title, 'url' => url($slug)]];
 
         if ($page->template === 'landing') {

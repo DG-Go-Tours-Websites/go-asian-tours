@@ -231,7 +231,7 @@ function initCarousels() {
         const bp = track.dataset.carousel || 'md';
         const light = track.hasAttribute('data-carousel-light');
         const hide = bp === 'all' ? '' : bp === 'sm' ? 'sm:hidden' : 'md:hidden';
-        const arrow = (dir) => `<button type="button" data-dir="${dir}" aria-label="${dir < 0 ? 'Previous' : 'Next'}" class="grid size-10 place-items-center rounded-full border-2 transition ${light ? 'border-white text-white hover:bg-white hover:text-brand-navy' : 'border-brand-navy text-brand-navy hover:bg-brand-navy hover:text-white'}"><svg viewBox="0 0 24 24" class="size-4 ${dir < 0 ? 'rotate-180' : ''}" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>`;
+        const arrow = (dir) => `<button type="button" data-dir="${dir}" aria-label="${dir < 0 ? 'Previous' : 'Next'}" class="grid size-10 place-items-center rounded-full border-2 transition ${light ? 'border-white text-white hover:bg-white hover:text-brand-pine' : 'border-brand-pine text-brand-pine hover:bg-brand-pine hover:text-white'}"><svg viewBox="0 0 24 24" class="size-4 ${dir < 0 ? 'rotate-180' : ''}" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>`;
         const nav = document.createElement('div');
         nav.className = `mt-4 flex items-center justify-center gap-4 ${hide}`;
         track.after(nav);
@@ -242,7 +242,7 @@ function initCarousels() {
         const build = () => {
             count = positions();
             nav.innerHTML = arrow(-1)
-                + `<div class="flex items-center gap-2" aria-hidden="true">${Array.from({ length: count }, () => `<span class="h-2 w-2 rounded-full transition-all ${light ? 'bg-white/40' : 'bg-brand-navy/25'}"></span>`).join('')}</div>`
+                + `<div class="flex items-center gap-2" aria-hidden="true">${Array.from({ length: count }, () => `<span class="h-2 w-2 rounded-full transition-all ${light ? 'bg-white/40' : 'bg-brand-pine/25'}"></span>`).join('')}</div>`
                 + arrow(1);
             dots = [...nav.querySelectorAll('span')];
             paint();
@@ -253,8 +253,8 @@ function initCarousels() {
             dots.forEach((d, i) => {
                 d.classList.toggle('w-6', i === cur);
                 d.classList.toggle('w-2', i !== cur);
-                d.classList.toggle(light ? 'bg-brand-gold' : 'bg-brand-red', i === cur);
-                d.classList.toggle(light ? 'bg-white/40' : 'bg-brand-navy/25', i !== cur);
+                d.classList.toggle(light ? 'bg-brand-gold' : 'bg-brand-copper', i === cur);
+                d.classList.toggle(light ? 'bg-white/40' : 'bg-brand-pine/25', i !== cur);
             });
         };
         nav.addEventListener('click', (e) => {

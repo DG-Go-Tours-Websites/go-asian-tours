@@ -19,16 +19,16 @@
             @if($source === 'admin')<span class="text-sm text-ink-soft">Credentials saved here (the token is stored encrypted).</span>@endif
         </div>
         @if($failed > 0)
-            <p class="mt-3 text-sm font-bold text-brand-red-dark">{{ $failed }} enquiry sync(s) failed. Open Enquiries and press "Retry GHL" on them once the connection works.</p>
+            <p class="mt-3 text-sm font-bold text-brand-copper-dark">{{ $failed }} enquiry sync(s) failed. Open Enquiries and press "Retry GHL" on them once the connection works.</p>
         @endif
         <p class="mt-3 text-sm text-ink-soft">Enquiries are always saved here first. If GoHighLevel is off or fails, nothing is lost and the enquiry is never blocked.</p>
     </div>
 
     @if($errors->has('ghl'))
-        <p class="rounded-lg border border-brand-red bg-red-50 p-3 font-bold text-brand-red-dark" role="alert">{{ $errors->first('ghl') }}</p>
+        <p class="rounded-lg border border-brand-copper bg-red-50 p-3 font-bold text-brand-copper-dark" role="alert">{{ $errors->first('ghl') }}</p>
     @endif
     @if(session('ghl_messages'))
-        <ul class="space-y-1 rounded-lg border border-brand-sky bg-brand-sky-light p-4 text-sm font-semibold" role="status">
+        <ul class="space-y-1 rounded-lg border border-brand-sand bg-brand-frost p-4 text-sm font-semibold" role="status">
             @foreach(session('ghl_messages') as $m)<li>{{ $m }}</li>@endforeach
         </ul>
     @endif
@@ -45,13 +45,13 @@
             <x-admin.field name="ghl_api_token" label="API token (Private Integration token)" type="password" :placeholder="$tokenHint ?: 'pit-...'"
                 help="{{ $tokenHint ? 'A token is saved ('.$tokenHint.'). Leave blank to keep it, or paste a new one to replace it.' : 'Paste the token once; it is stored encrypted and never shown again.' }}"/>
             @if($tokenHint && $source === 'admin')
-                <label class="mt-2 flex items-center gap-2 text-sm"><input type="checkbox" name="remove_token" value="1" class="size-4 accent-brand-red"> Remove the saved token</label>
+                <label class="mt-2 flex items-center gap-2 text-sm"><input type="checkbox" name="remove_token" value="1" class="size-4 accent-brand-copper"> Remove the saved token</label>
             @endif
         </div>
 
         <div class="sm:col-span-2">
             <input type="hidden" name="ghl_enabled" value="0">
-            <label class="flex items-center gap-3 font-bold"><input type="checkbox" name="ghl_enabled" value="1" class="size-5 accent-brand-red" @checked(! $switchedOff)> Send enquiries to GoHighLevel</label>
+            <label class="flex items-center gap-3 font-bold"><input type="checkbox" name="ghl_enabled" value="1" class="size-5 accent-brand-copper" @checked(! $switchedOff)> Send enquiries to GoHighLevel</label>
             <p class="mt-1 text-sm text-ink-soft">Untick to pause the sync without losing your credentials.</p>
         </div>
 

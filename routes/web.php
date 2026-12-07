@@ -24,6 +24,7 @@ Route::get('/about', [PageController::class, 'about'])->name('about');
 Route::get('/meet-our-team', [PageController::class, 'team'])->name('team');
 Route::get('/testimonials', [PageController::class, 'testimonials'])->name('testimonials');
 Route::get('/faqs', [PageController::class, 'faqs'])->name('faqs');
+Route::get('/why-us', [PageController::class, 'why'])->name('why');
 Route::get('/contact', [PageController::class, 'contact'])->name('contact');
 Route::get('/terms-and-conditions', [PageController::class, 'terms'])->name('terms');
 Route::get('/privacy-policy', [PageController::class, 'privacy'])->name('privacy');
@@ -42,23 +43,18 @@ Route::get('/robots.txt', [SitemapController::class, 'robots'])->name('robots');
 require __DIR__.'/admin.php';
 
 // goasiantours.com URLs -> the same content here (301), so copied links, bookmarks and old ads keep working
-foreach (['about-us' => 'about', 'contact-us' => 'contact', 'frequently-asked-questions' => 'faqs', 'testimonial' => 'testimonials',
-    'guest-reviews-ratings' => 'testimonials', 'travel-agents' => 'team', 'blogs' => 'blog.index'] as $from => $to) {
+foreach (['about-us' => 'about', 'contact-us' => 'contact', 'testimonial' => 'testimonials', 'meet-the-team' => 'team',
+    'articles' => 'blog.index', 'blog' => 'blog.index'] as $from => $to) {
     Route::get("/$from", fn () => redirect()->route($to, status: 301));
 }
-foreach (App\Console\Commands\SourceImport::TOUR_LANDINGS as $from => $type) {
-    Route::get("/$from", fn () => redirect()->route('tours.show', $type, 301));
+// the source's two older single-country pages
+foreach (['japan', 'philippines'] as $country) {
+    Route::get("/$country", fn () => redirect()->route('destinations.show', $country, 301));
 }
-// older addresses still linked from copied text
-foreach (['scottish-selfdrive', 'self-drive', 'self-drive-old'] as $from) {
-    Route::get("/$from", fn () => redirect()->route('tours.show', 'self-drive', 301));
-}
-Route::get('/meet-the-team', fn () => redirect()->route('team', status: 301));
 Route::get('/package/{slug}', fn (string $slug) => redirect()->route('packages.show', $slug, 301))->where('slug', '[A-Za-z0-9-]+');
-Route::get('/{y}/{m}/{d}/{slug}', fn ($y, $m, $d, string $slug) => redirect()->route('blog.show', $slug, 301))
-    ->where(['y' => '\d{4}', 'm' => '\d{2}', 'd' => '\d{2}', 'slug' => '[A-Za-z0-9-]+']);
-
-// Landing and content pages copied from goasiantours.com: /{slug} (pages.slug; Admin > Pages). Keep last.
+// articles lived at /{slug}/ (handled by PageController@show) and are listed by date at /YYYY/MM/DD/
+Route::get('/{y}/{m}/{d}', fn () => redirect()->route('blog.index', status: 301))->where(['y' => '\d{4}', 'm' => '\d{2}', 'd' => '\d{2}']);
+// Content pages (pages.slug; Admin > Pages), and the old goasiantours.com article addresses (/{post-slug} -> /guides/{slug}). Keep last.
 Route::get('/{slug}', [PageController::class, 'show'])->where('slug', '[a-z0-9][a-z0-9-]*')->name('pages.show');
 
 // Unknown URLs run through the web middleware (session, CSRF) so the custom 404 page can show the enquiry modal.

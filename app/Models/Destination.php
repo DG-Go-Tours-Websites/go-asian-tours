@@ -11,7 +11,7 @@ class Destination extends Model
 
     protected $guarded = [];
 
-    protected $casts = ['is_active' => 'boolean'];
+    protected $casts = ['is_active' => 'boolean', 'hero_images' => 'array', 'place_images' => 'array'];
 
     public function packages(): HasMany
     {

@@ -3,61 +3,51 @@
 namespace Database\Seeders;
 
 use App\Models\Page;
+use App\Support\Html;
 use Illuminate\Database\Seeder;
 
+/**
+ * The CMS pages (title, SEO, editable text). Copy is from goasiantours.com (copied 2026-12-07): the About text, and
+ * Terms and Privacy as published there (database/seeders/data/source/page-content.json). The source has no meta
+ * descriptions, so those are written here from the page's own text. Only creates pages that do not exist yet.
+ */
 class PagesSeeder extends Seeder
 {
     public function run(): void
     {
-        $banner = '<p><strong>[CONFIRM: this is a starter template only. Have it reviewed by a qualified lawyer before launch.]</strong></p>';
+        $legal = collect(json_decode(file_get_contents(database_path('seeders/data/source/page-content.json')), true)['pages'])->keyBy('slug');
+        $review = '<p><strong>[CONFIRM: copied from goasiantours.com. Have it reviewed by a qualified lawyer, including the SMS consent wording, before launch.]</strong></p>';
 
         $pages = [
             'home' => ['title' => 'Home', 'content' => null, 'data' => [],
-                'seo_title' => 'Go Asian Tours | Self Drive, Chauffeur and Coach Tours of Scotland',
-                'meta_description' => 'Self drive, chauffeur driven and coach tours of Edinburgh, the Isle of Skye, Loch Ness, Glen Coe and St Andrews. Get a free quote in 30 seconds.'],
-            'about' => ['title' => 'About Go Asian Tours', 'content' => '<p>Go Asian Tours plans Scotland vacations for travelers from the United States, from Edinburgh\'s Old Town to the glens of the Highlands and the islands of the west coast.</p>'
-                .'<p>Choose how you want to travel: drive yourself, relax with a chauffeur, or join a coach tour. Tell us what you have in mind and we will send a tailored quote.</p>'
-                .'<p>[CONFIRM: company story, years in business, team, accreditation and licence details]</p>',
-                'seo_title' => 'About Go Asian Tours', 'meta_description' => 'Learn about Go Asian Tours and how we plan self drive, chauffeur driven and coach vacations in Scotland.'],
-            'team' => ['title' => 'Meet Our Team', 'content' => '<p>[CONFIRM: introduce the team. Add the real name, role and a short bio of each person, ideally with a photo, here in Admin > Pages > Meet Our Team.]</p><h2>[PLACEHOLDER: Team member name]</h2><p><em>[PLACEHOLDER: role]</em></p><p>[PLACEHOLDER: short bio]</p><h2>[PLACEHOLDER: Team member name]</h2><p><em>[PLACEHOLDER: role]</em></p><p>[PLACEHOLDER: short bio]</p><h2>[PLACEHOLDER: Team member name]</h2><p><em>[PLACEHOLDER: role]</em></p><p>[PLACEHOLDER: short bio]</p>', 'data' => [],
-                'seo_title' => 'Meet Our Team | Go Asian Tours', 'meta_description' => 'Meet the people who plan your Scotland vacation at Go Asian Tours.'],
-            'contact' => ['title' => 'Contact Us', 'content' => '<p>Tell us about your trip and we will come back to you with a personalised quote. Fill in the form and a member of the team will be in touch.</p>',
-                'seo_title' => 'Contact Go Asian Tours', 'meta_description' => 'Contact Go Asian Tours for a free, no-obligation quote on your Scotland vacation.'],
-            'terms' => ['title' => 'Terms and Conditions', 'content' => $banner.<<<'HTML'
-<p>These Terms and Conditions apply to your use of this website and to enquiries made through it. They are provided by {company}.</p>
-<h2>1. Enquiries and quotes</h2>
-<p>Submitting an enquiry does not create a booking. A booking is only confirmed when {company} confirms it in writing and any required deposit is received. Quotes are subject to availability and may change until confirmed.</p>
-<h2>2. Prices</h2>
-<p>Prices shown on this website are guides ("from" prices) and are not an offer. [CONFIRM: pricing basis, currency, deposit and payment terms]</p>
-<h2>3. Cancellations and changes</h2>
-<p>[CONFIRM: cancellation, amendment and refund policy]</p>
-<h2>4. SMS and contact consent</h2>
-<p>If you give us your phone number and tick the consent box, you agree to receive SMS messages from {company} about your enquiry, booking updates, itinerary updates, reminders and customer support. Message and data rates may apply. Reply STOP to unsubscribe or HELP for assistance. Consent is not a condition of purchase.</p>
-<h2>5. Liability</h2>
-<p>[CONFIRM: limitation of liability and governing law]</p>
-<h2>6. Contact</h2>
-<p>Questions about these terms can be sent to us through the contact page.</p>
-HTML, 'seo_title' => 'Terms and Conditions', 'meta_description' => 'Terms and Conditions for enquiries and bookings with Go Asian Tours.'],
-            'privacy' => ['title' => 'Privacy Policy', 'content' => $banner.<<<'HTML'
-<p>This Privacy Policy explains how {company} collects and uses personal information when you use this website or send an enquiry.</p>
-<h2>1. Information we collect</h2>
-<p>Name, email address, phone number, travel preferences and any message you send. We also record technical and marketing information such as your IP address, browser, the page you were on, and campaign details (for example UTM parameters or Google click identifiers) so we can understand how enquiries reach us.</p>
-<h2>2. How we use it</h2>
-<p>To respond to your enquiry, prepare quotes, contact you about your trip (including by SMS where you have consented), improve our marketing, and meet legal obligations.</p>
-<h2>3. Sharing</h2>
-<p>We use service providers such as email, customer-relationship, analytics and advertising platforms. If you ask for a second quote from a partner, we may share your enquiry details with them. [CONFIRM: list of processors and partners]</p>
-<h2>4. Retention and your rights</h2>
-<p>[CONFIRM: retention periods and the rights available to you, including access, correction and deletion]</p>
-<h2>5. Cookies</h2>
-<p>We use cookies to keep forms secure and to remember the campaign that brought you here for up to 30 days. [CONFIRM: cookie and consent banner requirements for target markets]</p>
-<h2>6. Contact</h2>
-<p>Contact {company} through the contact page about any privacy question.</p>
-HTML, 'seo_title' => 'Privacy Policy', 'meta_description' => 'How Go Asian Tours collects, uses and protects your personal information.'],
+                'seo_title' => 'Go Asian Tours | Luxury Private Tours of Asia',
+                'meta_description' => 'Explore Asia in luxury: bespoke private tours of Japan, Thailand, Vietnam, Singapore and 15 more countries, with private transfers, expert guides and luxury stays.'],
+            'about' => ['title' => 'About Us', 'content' => '<h2>Bespoke Journeys Across Asia</h2>'
+                .'<p>At Go Asian Tours, we redefine luxury travel with curated experiences that are as elegant as they are immersive. From the gilded serenity of mountaintop monasteries to the private seclusion of sapphire-blue archipelagos, every journey is designed with intention, precision, and exclusivity. We partner with the finest properties, expert local guides, and cultural insiders to craft seamless itineraries that indulge your senses and elevate your perspective. This is travel—tailored with distinction, delivered with grace.</p>'
+                .'<h2>Our Story</h2>'
+                .'<p>Go Asian Tours was founded on a love for refined discovery and a deep admiration for Asia’s timeless beauty and traditions. Guided by a team of seasoned jetsetters and cultural tastemakers, we set out to create a travel company where every journey becomes a masterpiece. With an eye for elegance and a heart for authenticity, our vision was simple: to transform exploration into an artful expression of luxury.</p>'
+                .'<h2>What Sets Us Apart</h2>'
+                .'<p>At Go Asian Tours, luxury isn’t just about five stars, it’s about five senses. We believe in travel that awakens wonder, nurtures connections, and leaves you with stories you\'ll tell for a lifetime. Our dedicated travel designers, with their intimate local knowledge and global standards, ensure that every journey is exceptional from the first call to your final sunset.</p>',
+                'seo_title' => 'About Us | Go Asian Tours',
+                'meta_description' => 'Go Asian Tours creates bespoke luxury journeys across Asia with the finest properties, expert local guides and cultural insiders.'],
+            'why' => ['title' => 'Why Us?', 'content' => '<p>We deliver exceptional, immersive journeys defined by comfort, exclusivity, and cultural depth. We curate every detail with care, ensuring our guests enjoy unforgettable adventures with a touch of luxury and authenticity.</p>',
+                'seo_title' => 'Why Travel With Us | Go Asian Tours',
+                'meta_description' => 'Why travelers choose Go Asian Tours: a seamless 5-step process, expert local guides, VIP access and every detail handled from arrival to departure.'],
+            'team' => ['title' => 'Meet The Team', 'content' => null, 'data' => [],
+                'seo_title' => 'Meet The Team | Go Asian Tours',
+                'meta_description' => 'Meet the Go Asian Tours travel consultants who design your tailor-made journey across Asia.'],
+            'contact' => ['title' => 'Contact Us', 'content' => '<p>Fill out the quick form below and one of our Travel Designers will respond within 24 hours.</p>',
+                'seo_title' => 'Contact Us | Go Asian Tours',
+                'meta_description' => 'Contact Go Asian Tours by phone, email or the quick form, and one of our Travel Designers will respond within 24 hours.'],
+            'terms' => ['title' => 'Terms and Conditions', 'content' => $review.Html::clean($legal['terms-and-conditions']['body']),
+                'seo_title' => 'Terms and Conditions | Go Asian Tours', 'meta_description' => 'The terms and conditions for enquiries and bookings with Go Asian Tours.'],
+            'privacy' => ['title' => 'Privacy Policy', 'content' => $review.Html::clean($legal['privacy-policy']['body']),
+                'seo_title' => 'Privacy Policy | Go Asian Tours', 'meta_description' => 'How Go Asian Tours collects, uses and protects your personal information.'],
             'thank-you' => ['title' => 'Thank you', 'content' => null, 'data' => [], 'seo_title' => 'Thank you for your enquiry', 'meta_description' => '', 'noindex' => true],
         ];
 
         foreach ($pages as $key => $p) {
-            Page::updateOrCreate(['key' => $key], $p);
+            Page::firstOrCreate(['key' => $key], $p);
         }
     }
 }

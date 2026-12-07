@@ -11,7 +11,7 @@
 <section class="bg-white py-16 sm:py-24" aria-labelledby="styles-title">
     <div class="container-x">
         <div class="mb-10 max-w-2xl">
-            <h2 id="styles-title">All our <em class="font-medium italic text-brand-red">travel styles</em></h2>
+            <h2 id="styles-title">All our <em class="font-medium italic text-brand-copper">travel styles</em></h2>
             <span class="flag-rule" aria-hidden="true"></span>
             <p class="mt-5 text-base text-ink-soft sm:text-lg">Pick a style to see the trips that fit it. Every style works with self drive, a private driver or a small-group coach.</p>
         </div>

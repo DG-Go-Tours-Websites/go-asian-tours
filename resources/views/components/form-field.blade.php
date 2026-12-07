@@ -9,7 +9,7 @@
     $current = old('form_id') === $formId ? old($name, $value) : $value;
 @endphp
 <div {{ $attributes->only('class') }}>
-    <label for="{{ $id }}" class="field-label {{ $hideLabel ? 'sr-only' : '' }}">{{ $label }}@if($required) <span class="text-brand-red" aria-hidden="true">*</span><span class="sr-only">(required)</span>@endif</label>
+    <label for="{{ $id }}" class="field-label {{ $hideLabel ? 'sr-only' : '' }}">{{ $label }}@if($required) <span class="text-brand-copper" aria-hidden="true">*</span><span class="sr-only">(required)</span>@endif</label>
 
     @if($type === 'textarea')
         <textarea id="{{ $id }}" name="{{ $name }}" rows="{{ $rows }}" class="field-input" placeholder="{{ $ph }}"

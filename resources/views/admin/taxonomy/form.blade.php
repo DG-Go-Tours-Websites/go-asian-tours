@@ -62,7 +62,7 @@
 @unless($isNew)
 <form method="POST" action="{{ route($routeBase.'.destroy', $item) }}" class="mt-6" x-data="{ sure: false }" @submit="if (!sure) { $event.preventDefault(); sure = true }">
     @csrf @method('DELETE')
-    <button class="btn btn-outline btn-sm" :class="sure && '!bg-brand-red !text-white !border-brand-red'" x-text="sure ? 'Click again to delete' : 'Delete'">Delete</button>
+    <button class="btn btn-outline btn-sm" :class="sure && '!bg-brand-copper !text-white !border-brand-copper'" x-text="sure ? 'Click again to delete' : 'Delete'">Delete</button>
 </form>
 @endunless
 @endsection

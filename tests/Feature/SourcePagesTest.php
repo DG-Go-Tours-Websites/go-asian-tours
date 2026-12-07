@@ -56,7 +56,7 @@ class SourcePagesTest extends TestCase
             'data' => ['hero' => ['Find the best value vacation', 'Trip To England'], 'packages' => [$p->slug]]]);
 
         $this->get('/england')->assertOk()
-            ->assertSee('Trip To England')->assertSee('<h1 class="text-3xl font-extrabold leading-tight text-brand-blue sm:text-4xl">Self-Drive England Vacations</h1>', false)
+            ->assertSee('Trip To England')->assertSee('<h1 class="text-3xl font-extrabold leading-tight text-brand-teal sm:text-4xl">Self-Drive England Vacations</h1>', false)
             ->assertSee('Discover the timeless beauty of England.')->assertSee($p->title)->assertSee('More reasons to choose us')->assertSee('Contact Us');
         $this->get('/no-such-page')->assertNotFound();
         $this->get('/sitemap.xml')->assertOk()->assertSee(url('/england'));

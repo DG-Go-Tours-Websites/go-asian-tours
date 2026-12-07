@@ -10,73 +10,49 @@ use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\File;
 
 /**
- * Imports the openly licensed photos in database/seed-images (photographer, licence and source per file in
- * credits.json, shown on /photo-credits; see docs/reference/IMAGE_CREDITS.md) and sets the home hero / share image.
- * Pages, tour types, destinations, styles and packages pick their photos by stem in CatalogSeeder.
+ * Imports the design photos in database/seed-images (the company's own goasiantours.com photos, downloaded by
+ * scripts/source-import/fetch-design-images.php; source per file in credits.json, shown on /photo-credits) and sets the
+ * home hero / share image. Tour types, destinations and travel styles pick their photos by stem in CatalogSeeder.
  * `php artisan images:import-seed` (run on every deploy) imports any stem listed here that is not in the library yet.
  */
 class ImageSeeder extends Seeder
 {
     public const ALT = [
-        // goasiantours.com design photos (the company's own; reused with the owner's confirmation, 2026-11-30)
-        'gat-hero' => 'A steam train crossing the curving Glenfinnan Viaduct among autumn hills in the Scottish Highlands',
-        'gat-about-1' => 'Scottish landscape from the Go Asian Tours about section',
-        'gat-about-2' => 'Historic Scottish street with church spire and stone buildings',
-        'gat-about-3' => 'Scottish castle and countryside',
-        'gat-type-self-drive' => 'A car on a Highland road, for Self Drive tours',
-        'gat-type-coach' => 'A touring coach in front of the Edinburgh skyline, for Coach Tours',
-        'gat-type-chauffeur' => 'A chauffeur-driven car in the Scottish countryside, for Chauffeur Driven tours',
-        'gat-band-adventure' => 'Scottish Highland landscape behind the Start Your Scotland Adventure section',
-        'gat-band-earlybird' => 'Scottish landscape behind the early-bird pricing section',
-        'gat-mega-scotland' => 'A Scottish castle by the water',
-        'gat-mega-england' => 'Historic college buildings and domes in Oxford, England',
-        'gat-mega-wales' => 'A suspension bridge over the Menai Strait in Wales',
-        'gat-mega-ch-scotland' => 'The Old Man of Storr on the Isle of Skye',
-        'gat-mega-ch-england' => 'English countryside village',
-        'gat-mega-ch-wales' => 'The Pembrokeshire coast in Wales',
-        'gat-mega-edinburgh' => 'Edinburgh at dusk with the castle and old town',
-        'gat-mega-inveraray' => 'Inveraray Castle in Argyll',
-        'gat-mega-team' => 'The Go Asian Tours team',
-        'gat-mega-testimonial' => 'Go Asian Tours travelers on a trip in Scotland',
-        'gat-mega-terms' => 'Eilean Donan Castle and its footbridge',
-        'hero-eilean-donan' => 'Eilean Donan Castle and its stone footbridge reflected in Loch Duich, with the hills of Kintail behind',
-        'banner-highlands' => 'Buachaille Etive Mòr rising above the moor at the entrance to Glen Coe',
-        'band-loch' => 'Loch Lomond and its islands seen from the slopes of Ben Lomond',
-        'dest-edinburgh' => 'Edinburgh Castle on Castle Rock above the rooftops and spires of the Old Town',
-        'dest-skye' => 'The Old Man of Storr rock pinnacle on the Trotternish ridge, Isle of Skye',
-        'dest-loch-ness' => 'Urquhart Castle ruins on a headland above Loch Ness',
-        'dest-glencoe' => 'The Three Sisters of Glen Coe above the green valley floor',
-        'dest-st-andrews' => 'The stone pier and harbour at St Andrews on the Fife coast',
-        'type-self-drive' => 'An open road running through a Highland glen between mountains',
-        'type-chauffeur' => 'A quiet road along Glen Etive towards the mountains',
-        'type-coach' => 'A white touring coach parked on a street in a Scottish town',
-        'style-slow' => 'Boats moored in the sheltered bay at Plockton on Loch Carron',
-        'style-luxury' => 'Dunrobin Castle above its formal gardens in the Highlands',
-        'hl-royal-mile' => 'Tall stone tenements and shopfronts on the Royal Mile in Edinburgh',
-        'hl-calton-hill' => 'The Nelson Monument and the National Monument on Calton Hill above the Firth of Forth',
-        'hl-stirling-castle' => 'Stirling Castle on its wooded rock above the town',
-        'hl-kelpies' => 'The Kelpies, two giant steel horse-head sculptures at the Helix park in Falkirk',
-        'hl-quiraing' => 'The green ridges and pinnacles of the Quiraing on the Isle of Skye',
-        'hl-fairy-pools' => 'A waterfall pouring into a clear pool at the Fairy Pools in Glen Brittle',
-        'hl-neist-point' => 'Neist Point lighthouse on the cliffs at the western tip of Skye',
-        'hl-dunvegan' => 'Dunvegan Castle on its rock above the seaweed-covered shore of Loch Dunvegan',
-        'hl-portree' => 'Colorful houses along the harbour in Portree, Isle of Skye',
-        'hl-culloden' => 'Leanach Cottage, a thatched stone cottage on Culloden Battlefield',
-        'hl-inverness' => 'Inverness Castle on the hill above the River Ness',
-        'hl-fort-augustus' => 'Boats in the Caledonian Canal locks at Fort Augustus',
-        'hl-distillery' => 'Copper pot stills inside a Highland whisky distillery',
-        'hl-cairngorms' => 'A road winding through a valley in the Cairngorms National Park',
-        'hl-glenfinnan-viaduct' => 'A steam train crossing the curving Glenfinnan Viaduct',
-        'hl-ben-nevis' => 'Ben Nevis under snow above Loch Linnhe, with an old boat on the shore at Corpach',
-        'hl-oban' => 'Fishing boats and the harbour front at Oban',
-        'hl-glencoe-lochan' => 'Mountains and trees reflected in still water at Glencoe Lochan',
-        'hl-old-course' => 'The Swilcan Bridge and the R&A clubhouse on the Old Course at St Andrews',
-        'hl-st-andrews-cathedral' => 'Evening light on the ruins of St Andrews Cathedral and St Rule\'s Tower',
-        'hl-crail' => 'Whitewashed houses above the harbour at Crail in the East Neuk of Fife',
-        'hl-falkland' => 'Falkland Palace in the village of Falkland, Fife',
-        'hl-edinburgh-castle' => 'Edinburgh Castle gatehouse seen from the Esplanade',
-        'hl-castle-stalker' => 'Castle Stalker on its small island in Loch Laich, with the hills of Morvern behind',
-        'hl-loch-lomond' => 'Sheep grazing on the shore of Loch Lomond in the evening light',
+        // home hero slideshow
+        'gat-hero-1' => 'A seated Buddha statue between ancient brick pillars at sunset in Sukhothai, Thailand',
+        'gat-hero-2' => 'A woman in a kimono with a paper umbrella looking across Lake Kawaguchi to Mount Fuji, Japan',
+        'gat-hero-3' => 'The prangs of Wat Chaiwatthanaram temple in Ayutthaya, Thailand',
+        'gat-hero-4' => 'The Golden Pavilion of Kinkaku-ji temple above its pond in Kyoto, Japan',
+        // travel styles ("Unlock the Essence of Asia")
+        'gat-essence-city' => 'The Marina Bay Sands towers and Gardens by the Bay domes in Singapore at sunset',
+        'gat-essence-tropical' => 'A traveler in a long-tail boat among limestone islands in turquoise water, Thailand',
+        'gat-essence-history' => 'Rows of Buddha statues draped in saffron cloth in front of an old brick stupa',
+        'gat-essence-wellness' => 'A woman relaxing in a steaming outdoor hot spring bath',
+        'gat-essence-jungle' => 'Floating bungalows on a jungle lake below forested limestone hills',
+        'gat-essence-culinary' => 'A chef finishing a row of salmon sushi rolls',
+        'gat-essence-cultural' => 'A woman in a kimono with a red umbrella on stone steps in an autumn garden in Japan',
+        'gat-essence-village' => 'Thatched farmhouses in autumn colours below snow-capped Mount Fuji',
+        // destination tiles
+        'gat-dest-japan' => 'A traveler looking through a red torii gate towards a shrine in Japan',
+        'gat-dest-vietnam' => 'Boats with sun umbrellas below a pagoda among limestone peaks in Ninh Binh, Vietnam',
+        'gat-dest-thailand' => 'A woman on a beach seen through a sea cave, with limestone islands offshore in Thailand',
+        'gat-dest-singapore' => 'The Merlion statue facing the Marina Bay Sands towers in Singapore',
+        // bands and sections
+        'gat-band-offer' => 'A woman in a kimono with an umbrella on a lantern-lit street below a pagoda in Kyoto, Japan',
+        'gat-band-reviews' => 'Marina Bay Sands and the Singapore waterfront at dusk',
+        'gat-story' => 'A woman in a kimono with an umbrella walking along an avenue of autumn trees in Japan',
+        'gat-about-thumb' => 'A traveler in a sun hat facing a red torii gate and shrine in Japan',
+        'gat-why-thumb' => 'A traveler walking through a stone gateway towards a pagoda at sunrise',
+        // gallery
+        'gat-gallery-1' => 'A red five-storey pagoda among autumn trees in Kyoto, Japan',
+        'gat-gallery-2' => 'Thatched houses reflected in a pond at Oshino Hakkai, below Mount Fuji, Japan',
+        'gat-gallery-3' => 'Brick stupas and pillars on the lawns of Wat Mahathat, Sukhothai, Thailand',
+        'gat-gallery-4' => 'Terraced rice fields at sunset in Mu Cang Chai, Vietnam',
+        // mega menu cards
+        'gat-menu-japan' => 'Thatched houses by a pond at Oshino Hakkai, Japan',
+        'gat-menu-thailand' => 'Ancient brick ruins at Sukhothai, Thailand',
+        'gat-menu-vietnam' => 'Terraced rice fields in the mountains of northern Vietnam',
+        'gat-menu-singapore' => 'Marina Bay Sands and Gardens by the Bay, Singapore',
     ];
 
     public function run(): void
@@ -94,7 +70,7 @@ class ImageSeeder extends Seeder
             }
         }
 
-        $hero = Media::where('original_name', 'gat-hero.jpg')->first();
+        $hero = Media::where('original_name', 'gat-hero-1.jpg')->first();
         $home = Page::where('key', 'home')->first();
         if ($hero && $home && empty($home->data['hero_image'])) {
             $home->update(['data' => array_merge($home->data ?? [], ['hero_image' => $hero->path]), 'og_image' => $hero->path]);

@@ -2,7 +2,7 @@
      (flag images when the option icon is an image path). Same Alpine logic (heroQuiz) and the same <x-enquiry-form> as
      <x-hero-quiz>, so every answer still posts to POST /enquiry. --}}
 @php $steps = \App\Models\QuizStep::forQuiz(); $first = $steps[0] ?? null; @endphp
-<section id="quote" aria-labelledby="quiz-title" class="scroll-mt-28 border-4 sm:border-[6px] border-brand-red bg-white text-brand-navy shadow-2xl"
+<section id="quote" aria-labelledby="quiz-title" class="scroll-mt-28 border-4 sm:border-[6px] border-brand-copper bg-white text-brand-pine shadow-2xl"
          x-data="heroQuiz(@js($steps))" x-ref="card">
     <h2 id="quiz-title" class="sr-only">Find your Scotland vacation: quick survey</h2>
     <div class="px-4 py-4 sm:px-8 sm:py-5">
@@ -19,7 +19,7 @@
                     <div class="mx-auto mt-3 grid max-w-md gap-2 sm:gap-2.5 grid-cols-[repeat(var(--cols),minmax(0,1fr))] {{ count($first['options']) === 4 ? 'max-sm:!grid-cols-2' : '' }}" style="--cols: {{ min(4, count($first['options'])) }}">
                         @foreach($first['options'] as $o)
                             <span class="flex min-h-[4.75rem] flex-col items-center justify-center gap-1.5 sm:min-h-24 sm:gap-2 border border-gray-300 bg-white p-2 text-center text-sm">
-                                @if($o['img'])<img src="{{ $o['img'] }}" alt="" width="36" height="36" class="size-9">@elseif($o['svg'])<span class="text-brand-blue">{!! $o['svg'] !!}</span>@else<span class="text-3xl">{{ $o['icon'] }}</span>@endif
+                                @if($o['img'])<img src="{{ $o['img'] }}" alt="" width="36" height="36" class="size-9">@elseif($o['svg'])<span class="text-brand-teal">{!! $o['svg'] !!}</span>@else<span class="text-3xl">{{ $o['icon'] }}</span>@endif
                                 {{ $o['label'] }}
                             </span>
                         @endforeach
@@ -36,10 +36,10 @@
                     <div x-show="step.type === 'tiles'" class="mx-auto mt-3 grid max-w-md gap-2 sm:gap-2.5 grid-cols-[repeat(var(--cols),minmax(0,1fr))]" :class="step.options.length === 4 && 'max-sm:!grid-cols-2'" :style="{ '--cols': Math.min(4, step.options.length) }">
                         <template x-for="(o, idx) in step.options" :key="o.label">
                             <button type="button" @click="pick(o.label)" :data-autofocus="idx === 0 ? '' : null"
-                                    class="flex min-h-[4.75rem] flex-col items-center justify-center gap-1.5 sm:min-h-24 sm:gap-2 border bg-white p-2 text-center text-sm transition hover:border-brand-blue hover:shadow-md"
-                                    :class="answers[step.key] === o.label ? 'border-brand-blue ring-2 ring-brand-blue/30' : 'border-gray-300'" :aria-pressed="answers[step.key] === o.label">
+                                    class="flex min-h-[4.75rem] flex-col items-center justify-center gap-1.5 sm:min-h-24 sm:gap-2 border bg-white p-2 text-center text-sm transition hover:border-brand-teal hover:shadow-md"
+                                    :class="answers[step.key] === o.label ? 'border-brand-teal ring-2 ring-brand-teal/30' : 'border-gray-300'" :aria-pressed="answers[step.key] === o.label">
                                 <img x-show="o.img" :src="o.img" alt="" width="36" height="36" class="size-9">
-                                <span x-show="!o.img && o.svg" class="text-brand-blue" x-html="o.svg" aria-hidden="true"></span>
+                                <span x-show="!o.img && o.svg" class="text-brand-teal" x-html="o.svg" aria-hidden="true"></span>
                                 <span x-show="!o.img && !o.svg" class="text-3xl" x-text="o.icon" aria-hidden="true"></span>
                                 <span x-text="o.label"></span>
                             </button>
@@ -53,14 +53,14 @@
                         </select>
                         <button type="button" x-show="answers[step.key]" class="btn btn-primary mt-3 w-full" @click="next()">Next</button>
                     </div>
-                    <p class="mt-3 text-center"><button type="button" x-show="i > 0" @click="back()" class="text-sm font-bold text-brand-blue underline underline-offset-2">&larr; Back</button></p>
+                    <p class="mt-3 text-center"><button type="button" x-show="i > 0" @click="back()" class="text-sm font-bold text-brand-teal underline underline-offset-2">&larr; Back</button></p>
                 </fieldset>
             </template>
             <template x-if="onForm">
                 <div :class="touched && 'animate-fade-up'" class="mx-auto max-w-lg">
                     <p class="text-center text-lg font-bold">Where should we send your exclusive package deals?</p>
                     <div class="mt-3"><x-enquiry-form form-id="hero-quiz" form-name="hero_quiz" :quiz="true" :eager="true" submit-label="Send My Free Quote"/></div>
-                    <p class="mt-2 text-center"><button type="button" @click="back()" class="text-sm font-bold text-brand-blue underline underline-offset-2">&larr; Back</button></p>
+                    <p class="mt-2 text-center"><button type="button" @click="back()" class="text-sm font-bold text-brand-teal underline underline-offset-2">&larr; Back</button></p>
                 </div>
             </template>
         </div>

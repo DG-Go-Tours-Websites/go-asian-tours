@@ -3,102 +3,85 @@
 namespace Database\Seeders;
 
 use App\Models\Destination;
-use App\Models\Package;
-use App\Models\PackageImage;
 use App\Models\TourType;
 use App\Models\TravelStyle;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Str;
 
 /**
- * Tour types, destinations, travel styles and the clearly-marked SAMPLE packages for Scotland, from
- * database/seeders/data/scotland.php. Photos are linked by stem when ImageSeeder has imported them (not in tests).
- * Only creates rows whose slug does not exist yet, so admin edits are never overwritten.
+ * Tour types (the three regions of Asia), destinations (the 19 countries) and the 8 travel styles, from
+ * database/seeders/data/asia.php and the country text copied from goasiantours.com
+ * (database/seeders/data/source/destinations.json). Packages are not seeded here: the real ones come from
+ * `php artisan source:import`. Photos are linked by stem when ImageSeeder has imported them (not in tests); the
+ * import adds the country hero and place photos. Only creates rows whose slug does not exist yet, so admin edits
+ * are never overwritten.
  */
 class CatalogSeeder extends Seeder
 {
     public function run(): void
     {
-        $data = require database_path('seeders/data/scotland.php');
+        $data = require database_path('seeders/data/asia.php');
+        $source = collect(json_decode(file_get_contents(database_path('seeders/data/source/destinations.json')), true))->keyBy('slug');
         $img = fn (?string $stem) => ImageSeeder::path($stem);
 
         $i = 0;
-        foreach ($data['tour_types'] as $slug => [$name, $icon, $summary, $desc, $expect, $inclusions, $stem]) {
+        foreach ($data['tour_types'] as $slug => [$name, $icon, $summary, $countries, $stem]) {
             TourType::firstOrCreate(['slug' => $slug], [
-                'name' => $name, 'icon' => $icon, 'summary' => $summary, 'description' => "<p>{$desc}</p>",
-                'highlights' => $expect, 'inclusions' => $inclusions, 'image' => $img($stem), 'sort' => $i++,
-                'seo_title' => preg_replace('/\s+Tours$/i', '', $name).' Tours of Scotland',
-                'meta_description' => "{$name} vacations in Scotland for US travelers. {$summary}",
+                'name' => $name, 'icon' => $icon, 'summary' => $summary, 'description' => '<p>'.e($summary).'</p>',
+                'highlights' => null, 'inclusions' => $data['inclusions'], 'image' => $img($stem), 'sort' => $i++,
+                'seo_title' => "Luxury {$name} Tours",
+                'meta_description' => Str::limit("Private, tailor-made {$name} tours from Go Asian Tours. {$summary}", 155),
             ]);
         }
 
-        $i = 0;
-        foreach ($data['destinations'] as $slug => [$name, $tagline, $summary, $desc, $places, $stem]) {
+        foreach ($data['destinations'] as $i => $slug) {
+            $d = $source[$slug] ?? null;
+            $name = $d['name'] ?? $data['extra_destinations'][$slug];
+            $places = collect($d['places'] ?? [])->map(fn ($p) => $p['note'] ? "{$p['name']}: {$p['note']}" : $p['name'])->join("\n");
             Destination::firstOrCreate(['slug' => $slug], [
-                'name' => $name, 'tagline' => $tagline, 'summary' => $summary, 'description' => "<p>{$desc}</p>", 'places' => $places,
-                'image' => $img($stem), 'sort' => $i++, 'is_active' => true,
-                'seo_title' => "{$name} Vacations and Tours", 'meta_description' => "Plan a trip to {$name}, Scotland. {$summary}",
+                'name' => $name, 'tagline' => $d['tagline'] ?? null,
+                'summary' => $d ? Str::limit((string) ($d['summary'] ?: $d['tagline']), 480) : null,
+                'description' => $d && $d['description'] ? '<p>'.e($d['description']).'</p>' : null,
+                'places' => $places ?: null, 'places_title' => $d['places_title'] ?? null, 'places_intro' => $d['places_intro'] ?? null,
+                'image' => $img("gat-dest-$slug"), 'sort' => $i, 'is_active' => true,
+                'seo_title' => "Luxury {$name} Tours & Vacation Packages",
+                'meta_description' => Str::limit($d ? (string) ($d['tagline'] ?: $d['description']) : "Private, tailor-made {$name} tours from Go Asian Tours.", 155),
             ]);
         }
 
         $i = 0;
-        foreach ($data['styles'] as $slug => [$name, $tagline, $summary, $expect, $stem]) {
+        foreach ($data['styles'] as $slug => [$name, $text, $categories, $stem]) {
             TravelStyle::firstOrCreate(['slug' => $slug], [
-                'name' => $name, 'tagline' => $tagline, 'summary' => $summary, 'highlights' => $expect,
-                'image' => $img($stem), 'sort' => ++$i, 'is_active' => true, 'seo_title' => "{$name} Tours of Scotland",
+                'name' => $name, 'tagline' => null, 'summary' => $text, 'highlights' => null,
+                'image' => $img($stem), 'sort' => ++$i, 'is_active' => true, 'seo_title' => "{$name} Tours in Asia",
+                'meta_description' => Str::limit($text, 155),
             ]);
-        }
-
-        $sort = (int) Package::withTrashed()->max('sort');
-        foreach ($data['packages'] as $slug => [$title, $type, $dest, $nights, $price, $featured, $alsoOn, $styles, $gallery, $summary, $hlStems, $days]) {
-            if (Package::withTrashed()->where('slug', $slug)->exists()) {
-                continue;
-            }
-            $tour = TourType::where('slug', $type)->firstOrFail();
-            $destination = Destination::where('slug', $dest)->firstOrFail();
-            $package = Package::create([
-                'slug' => $slug, 'tour_type_id' => $tour->id, 'destination_id' => $destination->id,
-                'title' => $title, 'nights' => $nights, 'price_from' => $price, 'currency' => 'USD',
-                'summary' => $summary,
-                'description' => '<p>'.e($summary).'</p><p>'.e($this->typeText($type)).'</p>'
-                    .'<p>This is a sample itinerary to start from. Dates, hotels, pace and price can all be changed to suit you.</p>',
-                'highlights' => array_map(fn ($s) => ['title' => $data['hl'][$s][0], 'text' => $data['hl'][$s][1], 'image' => $img($s)], $hlStems),
-                'itinerary' => array_map(fn ($d, $n) => ['title' => 'Day '.($n + 1).': '.$d[0], 'body' => $d[1]], $days, array_keys($days)),
-                'inclusions' => $this->inclusions($type, $nights),
-                'exclusions' => ['International flights', 'Travel insurance', 'Meals and entrance fees not listed as included'],
-                'is_published' => true, 'is_featured' => $featured, 'is_sample' => true, 'sort' => ++$sort,
-                'seo_title' => $title,
-                'meta_description' => "{$nights}-night ".strtolower($tour->name)." trip around {$destination->name}, Scotland. Sample itinerary: request a free, tailored quote.",
-            ]);
-
-            foreach ($gallery as $n => $stem) {
-                if ($path = $img($stem)) {
-                    PackageImage::create(['package_id' => $package->id, 'path' => $path, 'alt' => \App\Models\Media::where('path', $path)->value('alt'), 'sort' => $n]);
-                }
-            }
-            if ($cover = $package->images()->first()) {
-                $package->update(['og_image' => $cover->path]);
-            }
-            $package->featuredDestinations()->syncWithoutDetaching(Destination::whereIn('slug', $alsoOn)->pluck('id'));
-            $package->travelStyles()->syncWithoutDetaching(TravelStyle::whereIn('slug', $styles)->pluck('id'));
         }
     }
 
-    private function typeText(string $type): string
+    /** Travel style slug for each source package_category slug (asia.php), used by the import. */
+    public static function styleForCategory(): array
     {
-        return match ($type) {
-            'self-drive' => 'You drive at your own pace with the stays booked and the route planned for you. Scotland drives on the left, and many Highland and island roads are single track with passing places, so every day has suggested stops and realistic driving times.',
-            'chauffeur-driven' => 'A private driver takes care of the roads, parking and timings, so you can simply enjoy the views. Your driver meets you on arrival and shapes each day around your pace.',
-            default => 'Travel in a small group with a tour leader who handles the route, the luggage and the hotel check-ins, with free time in every town.',
-        };
+        $map = [];
+        foreach ((require database_path('seeders/data/asia.php'))['styles'] as $slug => [, , $categories]) {
+            foreach ($categories as $c) {
+                $map[$c] ??= $slug;
+            }
+        }
+
+        return $map;
     }
 
-    /** SAMPLE inclusions: to be confirmed per package (CONTENT_TO_CONFIRM.md). */
-    private function inclusions(string $type, int $nights): array
+    /** Tour type (region) slug for each destination (country) slug. */
+    public static function regionForCountry(): array
     {
-        return match ($type) {
-            'self-drive' => ["[SAMPLE] {$nights} nights in hotels or B&Bs with breakfast", '[SAMPLE] Rental car', '[SAMPLE] Route plan with day-by-day notes', '[SAMPLE] Local tips for stops and restaurants'],
-            'chauffeur-driven' => ["[SAMPLE] {$nights} nights in hand-picked hotels with breakfast", '[SAMPLE] Private driver and vehicle on touring days', '[SAMPLE] Arrival and departure transfers'],
-            default => ["[SAMPLE] {$nights} nights in hotels with breakfast", '[SAMPLE] Small-group coach travel', '[SAMPLE] Tour leader'],
-        };
+        $map = [];
+        foreach ((require database_path('seeders/data/asia.php'))['tour_types'] as $slug => [, , , $countries]) {
+            foreach ($countries as $c) {
+                $map[$c] = $slug;
+            }
+        }
+
+        return $map;
     }
 }

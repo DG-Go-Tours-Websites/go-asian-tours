@@ -3,11 +3,11 @@
 @if($alps)
 <section class="relative isolate overflow-hidden flex items-center min-h-[36rem] sm:min-h-[46rem] text-white text-center" aria-labelledby="banner-title"
          x-data="{ shown: false }" x-init="const o = new IntersectionObserver(([e]) => { if (e.isIntersecting) { shown = true; o.disconnect() } }, { threshold: 0.2 }); o.observe($el)">
-    <div class="absolute inset-0 -z-20 bg-brand-navy-dark" aria-hidden="true">
+    <div class="absolute inset-0 -z-20 bg-brand-pine-dark" aria-hidden="true">
         <x-picture :path="$alps->path" hires sizes="100vw" class="banner-zoom w-full h-full object-cover"/>
     </div>
     <x-video-bg src="banner.mp4" class="absolute inset-0 -z-[15] w-full h-full object-cover"/>
-    <div class="absolute inset-0 -z-10 bg-gradient-to-b from-brand-navy-dark/55 via-brand-navy-dark/15 to-brand-navy-dark/75" aria-hidden="true"></div>
+    <div class="absolute inset-0 -z-10 bg-gradient-to-b from-brand-pine-dark/55 via-brand-pine-dark/15 to-brand-pine-dark/75" aria-hidden="true"></div>
     <div class="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_70%_60%_at_50%_50%,rgb(0_31_48/0.6),transparent)]" aria-hidden="true"></div>
 
     <div class="container-x max-w-4xl py-24 sm:py-32 transition duration-1000 ease-out [text-shadow:0_2px_28px_rgb(0_20_30/0.75)]"
