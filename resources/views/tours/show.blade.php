@@ -3,7 +3,6 @@
 {{-- One region (East Asia, Southeast Asia, South Asia & the Himalayas): survey hero, its countries as tiles, its packages. --}}
 @section('content')
 @include('partials.gat.survey-hero', ['image' => $type->image, 'title' => $type->name.' Tours', 'text' => $type->summary])
-@include('partials.gat.consult-strip')
 
 @if($countries->isNotEmpty())
 <section class="bg-white py-20 sm:py-24" aria-labelledby="countries-title">

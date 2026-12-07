@@ -29,7 +29,7 @@ class HomeController extends Controller
             'styles' => TravelStyle::where('is_active', true)->orderBy('sort')->get(),
             'featured' => Package::published()->where('is_featured', true)->with(['images'])->take(3)->get(),
             'testimonials' => Testimonial::forPage(),
-            'posts' => Post::published()->take(3)->get(),
+            'posts' => Post::published()->reorder('published_at')->take(3)->get(), // oldest first, as the source's home page
             'seo' => Seo::make($page->seo_title, $page->meta_description, [
                 'image' => $page->og_image, 'noindex' => $page->noindex,
             ]),

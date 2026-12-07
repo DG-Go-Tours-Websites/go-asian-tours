@@ -40,6 +40,7 @@ class ImageSeeder extends Seeder
         // bands and sections
         'gat-band-offer' => 'A woman in a kimono with an umbrella on a lantern-lit street below a pagoda in Kyoto, Japan',
         'gat-band-reviews' => 'Marina Bay Sands and the Singapore waterfront at dusk',
+        'gat-band-newsletter' => 'The Chureito Pagoda among autumn trees at sunset, with Mount Fuji behind, Japan',
         'gat-story' => 'A woman in a kimono with an umbrella walking along an avenue of autumn trees in Japan',
         'gat-about-thumb' => 'A traveler in a sun hat facing a red torii gate and shrine in Japan',
         'gat-why-thumb' => 'A traveler walking through a stone gateway towards a pagoda at sunrise',

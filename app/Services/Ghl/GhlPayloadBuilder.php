@@ -104,10 +104,11 @@ class GhlPayloadBuilder
 
     public function contact(Enquiry $e): array
     {
-        $contact = [
+        // newsletter sign-ups have only an email: blank names and phone are left out so they never overwrite a contact's details
+        $contact = array_filter([
             'firstName' => $e->first_name, 'lastName' => $e->last_name, 'email' => $e->email,
             'phone' => $e->phone_e164, 'tags' => $this->tags($e), 'source' => Setting::get('brand_name').' website',
-        ];
+        ], fn ($v) => $v !== null && $v !== '');
 
         // Country follows the country picked next to the phone number (ISO code), never a fixed default.
         if ($e->country_code) {

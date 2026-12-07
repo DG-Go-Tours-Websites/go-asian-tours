@@ -87,6 +87,7 @@ Alpine.data('enquiryForm', (opts = {}) => ({
     errors: {},
     sending: false,
     success: false,
+    message: '',
     generalError: '',
 
     init() {
@@ -171,9 +172,11 @@ Alpine.data('enquiryForm', (opts = {}) => ({
             } else if (res.ok) {
                 const data = await res.json();
                 this.success = true;
+                this.message = data.message || '';
                 window.dataLayer = window.dataLayer || [];
                 window.dataLayer.push({ event: 'enquiry_submitted', form_name: opts.formName || form.elements.form_name?.value });
-                setTimeout(() => { window.location.href = data.redirect; }, 700);
+                // the newsletter answers with a message and stays on the page; every other form goes to the thank-you page
+                if (data.redirect) setTimeout(() => { window.location.href = data.redirect; }, 700);
             } else {
                 this.generalError = 'Sorry, something went wrong. Please try again or contact us directly.';
                 captcha.reset(this.$refs.captcha);
@@ -219,10 +222,12 @@ Alpine.data('heroQuiz', (steps) => ({
 }));
 
 /* ------------------------------------------------------------------
- | Mobile carousels: any [data-carousel] row gets prev/next arrows and
- | dots under it so people can tell it swipes. data-carousel="md" = the
- | breakpoint where the row stops being a carousel; data-carousel-light
- | for dark backgrounds.
+ | Carousels, styled as on goasiantours.com: any [data-carousel] row gets
+ | square prev/next arrows (dimmed at either end) and thin bars under it.
+ | data-carousel="md|sm|all" = the breakpoint where the row stops being a
+ | carousel; data-carousel-light for dark backgrounds;
+ | data-carousel-arrows="#id" puts the arrows in that element (e.g. top
+ | right of the section, as the source does) instead of next to the bars.
  * ------------------------------------------------------------------ */
 function initCarousels() {
     document.querySelectorAll('[data-carousel]').forEach((track) => {
@@ -231,34 +236,36 @@ function initCarousels() {
         const bp = track.dataset.carousel || 'md';
         const light = track.hasAttribute('data-carousel-light');
         const hide = bp === 'all' ? '' : bp === 'sm' ? 'sm:hidden' : 'md:hidden';
-        const arrow = (dir) => `<button type="button" data-dir="${dir}" aria-label="${dir < 0 ? 'Previous' : 'Next'}" class="grid size-10 place-items-center rounded-full border-2 transition ${light ? 'border-white text-white hover:bg-white hover:text-brand-pine' : 'border-brand-pine text-brand-pine hover:bg-brand-pine hover:text-white'}"><svg viewBox="0 0 24 24" class="size-4 ${dir < 0 ? 'rotate-180' : ''}" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>`;
+        const slot = track.dataset.carouselArrows ? document.querySelector(track.dataset.carouselArrows) : null;
+        const arrow = (dir) => `<button type="button" data-dir="${dir}" aria-label="${dir < 0 ? 'Previous' : 'Next'}" class="grid size-12 place-items-center bg-brand-pine text-white transition hover:bg-brand-copper disabled:cursor-default disabled:bg-brand-pine/35 disabled:hover:bg-brand-pine/35 ${light ? 'ring-1 ring-white/25' : ''}"><svg viewBox="0 0 24 24" class="size-5 ${dir < 0 ? 'rotate-180' : ''}" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>`;
         const nav = document.createElement('div');
-        nav.className = `mt-4 flex items-center justify-center gap-4 ${hide}`;
+        nav.className = `mt-6 flex items-center justify-center gap-4 ${hide}`;
         track.after(nav);
+        const arrows = slot || nav;
+        if (slot) slot.classList.add('flex', 'gap-2', ...(hide ? [hide] : []));
         // One "position" per card step; when several cards are visible (desktop) there are fewer positions than cards.
         const step = () => (items[1].offsetLeft - items[0].offsetLeft) || items[0].offsetWidth || 1;
         const positions = () => Math.max(1, items.length - Math.max(1, Math.round((track.clientWidth + 20) / step())) + 1);
-        let dots = [], cur = 0, count = 0;
+        let bars = [], buttons = [], cur = 0, count = 0;
+        const off = light ? 'bg-white/30' : 'bg-brand-copper/20';
+        const on = light ? 'bg-brand-clay' : 'bg-brand-copper';
         const build = () => {
             count = positions();
-            nav.innerHTML = arrow(-1)
-                + `<div class="flex items-center gap-2" aria-hidden="true">${Array.from({ length: count }, () => `<span class="h-2 w-2 rounded-full transition-all ${light ? 'bg-white/40' : 'bg-brand-pine/25'}"></span>`).join('')}</div>`
-                + arrow(1);
-            dots = [...nav.querySelectorAll('span')];
+            const barHtml = `<div class="flex items-center gap-2 sm:gap-4" aria-hidden="true">${Array.from({ length: count }, () => `<span class="h-[3px] w-10 transition-colors sm:w-20 ${off}"></span>`).join('')}</div>`;
+            if (slot) { slot.innerHTML = arrow(-1) + arrow(1); nav.innerHTML = barHtml; } else nav.innerHTML = arrow(-1) + barHtml + arrow(1);
+            bars = [...nav.querySelectorAll('span')];
+            buttons = [...arrows.querySelectorAll('button')];
+            nav.classList.toggle('hidden', count < 2 && !!slot);
             paint();
         };
         const paint = () => {
             cur = Math.min(count - 1, Math.max(0, Math.round(track.scrollLeft / step())));
             if (track.scrollLeft + track.clientWidth >= track.scrollWidth - 4) cur = count - 1;
-            dots.forEach((d, i) => {
-                d.classList.toggle('w-6', i === cur);
-                d.classList.toggle('w-2', i !== cur);
-                d.classList.toggle(light ? 'bg-brand-gold' : 'bg-brand-copper', i === cur);
-                d.classList.toggle(light ? 'bg-white/40' : 'bg-brand-pine/25', i !== cur);
-            });
+            bars.forEach((d, i) => { d.classList.toggle(on, i === cur); d.classList.toggle(off, i !== cur); });
+            if (buttons.length) { buttons[0].disabled = cur === 0; buttons[1].disabled = cur >= count - 1; }
         };
-        nav.addEventListener('click', (e) => {
-            const b = e.target.closest('button');
+        arrows.addEventListener('click', (e) => {
+            const b = e.target.closest('button[data-dir]');
             if (!b) return;
             const to = Math.max(0, Math.min(count - 1, cur + Number(b.dataset.dir)));
             const max = track.scrollWidth - track.clientWidth;

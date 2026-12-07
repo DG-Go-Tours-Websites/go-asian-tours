@@ -28,7 +28,8 @@ class EnquiryController extends Controller
         $validator->after(function ($v) use ($request, $captcha) {
             // Phone length must fit the chosen country (too short / too long).
             $iso = (string) $request->input('phone_country');
-            if (! $v->errors()->has('phone') && ! $v->errors()->has('phone_country') && ($problem = \App\Support\Countries::problem($iso, (string) $request->input('phone')))) {
+            // (the newsletter sign-up has no phone field)
+            if (! ($request->input('form_name') === 'newsletter' && blank($request->input('phone'))) && ! $v->errors()->has('phone') &&! $v->errors()->has('phone_country') && ($problem = \App\Support\Countries::problem($iso, (string) $request->input('phone')))) {
                 $v->errors()->add('phone', $problem);
             }
             if ($v->errors()->isEmpty() && ! $captcha->verify($request->input('g-recaptcha-response'), $request->ip())) {
@@ -64,6 +65,17 @@ class EnquiryController extends Controller
             'id' => $enquiry?->id, 'form' => $enquiry?->form_name ?? $request->input('form_name'),
             'package' => $enquiry?->package_name,
         ]);
+
+        // a newsletter sign-up is not a quote request: it gets a thank-you line on the same page, never the thank-you page
+        // (whose enquiry_thank_you event is the Google Ads conversion)
+        if ($request->input('form_name') === 'newsletter') {
+            $request->session()->forget('enquiry_done');
+            $message = 'Thank you for subscribing! Our special offers will reach you soon.';
+
+            return $request->expectsJson()
+                ? response()->json(['ok' => true, 'redirect' => null, 'message' => $message])
+                : redirect(url()->previous().'#newsletter')->with('newsletter_done', $message);
+        }
 
         return $request->expectsJson()
             ? response()->json(['ok' => true, 'redirect' => route('thank-you')])

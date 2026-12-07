@@ -6,10 +6,10 @@
 @font-face { font-family: 'Satoshi'; font-style: normal; font-display: swap; font-weight: 400; src: url('../fonts/Satoshi-Regular.woff2') format('woff2'); }
 @font-face { font-family: 'Satoshi'; font-style: normal; font-display: swap; font-weight: 500; src: url('../fonts/Satoshi-Medium.woff2') format('woff2'); }
 @font-face { font-family: 'Satoshi'; font-style: normal; font-display: swap; font-weight: 700; src: url('../fonts/Satoshi-Bold.woff2') format('woff2'); }
-@font-face { font-family: 'Mansory'; font-style: normal; font-display: swap; font-weight: 400; src: url('../fonts/Mansory.woff') format('woff'); }
-@font-face { font-family: 'Mansory'; font-style: normal; font-display: swap; font-weight: 500; src: url('../fonts/Mansory-Medium.woff') format('woff'); }
-@font-face { font-family: 'Mansory'; font-style: normal; font-display: swap; font-weight: 600; src: url('../fonts/Mansory-Semi-Bold.woff') format('woff'); }
-@font-face { font-family: 'Mansory'; font-style: normal; font-display: swap; font-weight: 700; src: url('../fonts/Mansory-Bold.woff') format('woff'); }
+/* Weights as on goasiantours.com: 300/400 = Regular, 500/700 = Medium, 900 = Bold */
+@font-face { font-family: 'Mansory'; font-style: normal; font-display: swap; font-weight: 300 400; src: url('../fonts/Mansory.woff') format('woff'); }
+@font-face { font-family: 'Mansory'; font-style: normal; font-display: swap; font-weight: 500 700; src: url('../fonts/Mansory-Medium.woff') format('woff'); }
+@font-face { font-family: 'Mansory'; font-style: normal; font-display: swap; font-weight: 800 900; src: url('../fonts/Mansory-Bold.woff') format('woff'); }
 
 @source '../../storage/framework/views/*.php';
 @source '../**/*.blade.php';
@@ -41,8 +41,8 @@
     --color-brand-sand: #f7ede9;
     --color-brand-frost: #ebf1f1;
     --color-brand-mist: #f1f1f1;
-    --color-ink: #263e41;
-    --color-ink-soft: #5b5b5b;
+    --color-ink: #3a3a3a;      /* the source's text colour, headings and copy */
+    --color-ink-soft: #3a3a3a;
 
     --breakpoint-xs: 30rem;
 
@@ -65,7 +65,7 @@
         line-height: 1.6;
         overflow-x: hidden;
     }
-    h1, h2, h3, h4 { font-family: var(--font-display); line-height: 1.15; letter-spacing: .01em; font-weight: 400;
+    h1, h2, h3, h4 { font-family: var(--font-display); line-height: 1.2; letter-spacing: 0; font-weight: 500;
         /* even line lengths: never one word alone on the last line (e.g. "Chauffeur Driven / Tours Packages") */
         text-wrap: balance; }
     p { text-wrap: pretty; }
@@ -84,7 +84,7 @@
 }
 
 @layer components {
-    .container-x { width: 100%; max-width: 1390px; margin-inline: auto; padding-inline: 1rem; }
+    .container-x { width: 100%; max-width: 1368px; margin-inline: auto; padding-inline: 1rem; } /* 1320px of content, as on goasiantours.com */
     @media (min-width: 40rem) { .container-x { padding-inline: 1.5rem; } }
 
     .prose-ggt { max-width: 65ch; }
@@ -113,8 +113,8 @@
        for the views copied from goasiantours.com. Hover: darker fill + 2px lift + soft shadow (no lift with reduced motion). */
     .btn, .btn-pill, .btn-box {
         display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
-        min-height: 2.75rem; padding: .8rem 1.75rem; border: 1px solid transparent; border-radius: 0;
-        font-family: var(--font-display); font-size: .95rem; font-weight: 400; letter-spacing: .03em; text-transform: uppercase; line-height: 1.2; text-align: center;
+        min-height: 3.25rem; padding: .85rem 2rem; border: 1px solid transparent; border-radius: 0;
+        font-family: var(--font-display); font-size: 1.25rem; font-weight: 300; letter-spacing: 0; text-transform: uppercase; line-height: 1.2; text-align: center;
         cursor: pointer; transition: background-color .2s, color .2s, border-color .2s, box-shadow .2s, transform .2s;
     }
     :is(.btn, .btn-pill, .btn-box):hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 12px 24px -12px rgb(1 26 29 / .5); }
@@ -135,8 +135,8 @@
     .btn-outline-light, .btn-box.ghost { border-color: rgb(255 255 255 / .85); color: #fff; background: transparent; }
     :is(.btn-outline-light, .btn-box.ghost):hover { background: #fff; color: var(--color-brand-pine); }
 
-    .btn-sm, .btn-box { min-height: 2.25rem; padding: .5rem 1.1rem; font-size: .82rem; }
-    .btn-lg { min-height: 3.25rem; padding: .95rem 2.5rem; font-size: 1.1rem; }
+    .btn-sm, .btn-box { min-height: 3rem; padding: .7rem 1.5rem; font-size: 1rem; }
+    .btn-lg { min-height: 3.6rem; padding: 1rem 2.75rem; font-size: 1.5rem; }
 
     .field-label { display: block; font-weight: 700; font-size: .875rem; margin-bottom: .25rem; }
     .field-input {
@@ -214,9 +214,11 @@
     .gat-eyebrow { display: inline-flex; align-items: center; gap: .6rem; font-size: .8rem; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--color-brand-teal); }
     .gat-eyebrow > .dot { display: none; }
     .gat-eyebrow.on-dark { color: #fff; }
-    .gat-h2 { font-family: var(--font-display); font-size: 2rem; line-height: 1.15; font-weight: 400; text-transform: uppercase; color: var(--color-ink); }
-    @media (min-width: 64rem) { .gat-h2 { font-size: 2.6rem; } }
-    .gat-h2 .gat-lead { display: block; font-size: .62em; letter-spacing: .04em; }
+    /* section titles: Mansory Medium 40px; the lead line above it Regular 30px (goasiantours.com) */
+    .gat-h2 { font-family: var(--font-display); font-size: 2rem; line-height: 1.2; font-weight: 500; letter-spacing: 0; text-transform: uppercase; color: var(--color-ink); }
+    @media (min-width: 64rem) { .gat-h2 { font-size: 2.5rem; } }
+    .gat-h2 .gat-lead { display: block; font-size: .75em; font-weight: 300; letter-spacing: 0; }
+    @media (min-width: 64rem) { .gat-h2.xl { font-size: 3rem; } .gat-h2 .gat-lead { font-size: 1.875rem; } }
     .gat-accent { font-style: normal; color: inherit; }
     .gat-accent.on-dark { color: #fff; }
     .gat-ornament { display: block; margin-inline: auto; height: auto; }

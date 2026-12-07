@@ -13,7 +13,7 @@ class DestinationController extends TaxonomyController
 
     protected string $label = 'Destination';
 
-    protected array $extra = ['tagline', 'places'];
+    protected array $extra = ['tagline', 'overview', 'places'];
 
     protected ?string $packagePicker = 'featured';
 

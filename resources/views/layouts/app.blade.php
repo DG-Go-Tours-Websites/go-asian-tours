@@ -71,6 +71,7 @@
 </main>
 
 @include('partials.footer')
+@include('partials.gat.consult-strip')
 @include('partials.mobile-cta')
 @include('partials.modal')
 

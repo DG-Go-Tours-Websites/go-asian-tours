@@ -30,23 +30,23 @@
     $phoneDisplay = $site['phone_display'] ?: $phone;
 @endphp
 <header class="{{ $solid ? 'sticky' : 'fixed inset-x-0' }} top-0 z-40 transition-colors duration-300"
-        x-data="{ mobile: false, menu: null, scrolled: {{ $solid ? 'true' : 'false' }},
+        x-data="{ mobile: false, menu: null, scrolled: {{ $solid ? 'true' : 'false' }}, shrink: false,
                   hover(name) { if (window.matchMedia('(hover: hover)').matches) this.menu = name } }"
         @keydown.escape="mobile = false; menu = null" @click.outside="menu = null"
-        @if(! $solid) x-init="scrolled = window.scrollY > 24" @scroll.window.passive="scrolled = window.scrollY > 24" @endif
+        x-init="shrink = window.scrollY > 24{{ $solid ? '' : '; scrolled = shrink' }}" @scroll.window.passive="shrink = window.scrollY > 24{{ $solid ? '' : '; scrolled = shrink' }}"
         :class="scrolled || mobile ? 'bg-brand-pine/95 backdrop-blur shadow-lg' : 'bg-transparent'">
-    <div class="container-x flex items-center justify-between gap-4 text-white transition-[padding] duration-300" :class="scrolled || mobile ? 'py-2.5' : 'py-4 lg:py-5'">
+    <div class="flex items-center justify-between gap-4 px-4 text-white transition-[padding] duration-300 sm:px-6 lg:px-[4.7rem]" :class="shrink || mobile ? 'py-2.5' : 'py-4 lg:py-[0.94rem]'">
         <a href="{{ route('home') }}" class="shrink-0" aria-label="{{ $site['brand_name'] }}">
-            <img src="{{ $logoSrc }}" alt="{{ $site['brand_name'] }}" width="245" height="79" class="h-11 w-auto lg:h-14">
+            <img src="{{ $logoSrc }}" alt="{{ $site['brand_name'] }}" width="245" height="79" class="h-11 w-auto transition-[height] duration-300" :class="shrink ? 'lg:h-14' : 'lg:h-[4.94rem]'">
         </a>
 
-        <nav class="hidden lg:flex items-center gap-1 whitespace-nowrap font-display text-[0.92rem] uppercase tracking-wide" aria-label="Main">
-            <a href="{{ route('home') }}" class="px-3 py-2 hover:text-brand-clay xl:px-4" @if(request()->routeIs('home')) aria-current="page" @endif>Home</a>
+        <nav class="hidden lg:flex items-center whitespace-nowrap font-sans text-base font-light uppercase xl:text-lg" aria-label="Main">
+            <a href="{{ route('home') }}" class="px-3 py-2 hover:text-brand-clay xl:px-[0.94rem]" @if(request()->routeIs('home')) aria-current="page" @endif>Home</a>
             @foreach($menus as $key => [$label, $href, $cards])
                 <div @mouseenter="hover('{{ $key }}')" @mouseleave="menu === '{{ $key }}' && (menu = null)">
                     <span class="inline-flex items-center" :class="menu === '{{ $key }}' && 'text-brand-clay'">
-                        <a href="{{ $href }}" class="py-2 pl-3 pr-1 hover:text-brand-clay xl:pl-4">{{ $label }}</a>
-                        <button type="button" class="py-2 pr-3 xl:pr-4" :aria-expanded="menu === '{{ $key }}'" aria-controls="mega-{{ $key }}" aria-label="Show the {{ $label }} menu"
+                        <a href="{{ $href }}" class="py-2 pl-3 pr-1 hover:text-brand-clay xl:pl-[0.94rem]">{{ $label }}</a>
+                        <button type="button" class="py-2 pr-3 xl:pr-[0.94rem]" :aria-expanded="menu === '{{ $key }}'" aria-controls="mega-{{ $key }}" aria-label="Show the {{ $label }} menu"
                                 @click="menu = menu === '{{ $key }}' ? null : '{{ $key }}'">
                             <span class="inline-flex transition" :class="menu === '{{ $key }}' && 'rotate-180'"><x-icon name="chevron-down" class="size-4"/></span>
                         </button>
@@ -82,11 +82,11 @@
                     </div>
                 </div>
             @endforeach
-            <a href="{{ route('faqs') }}" class="px-3 py-2 hover:text-brand-clay xl:px-4" @if(request()->routeIs('faqs')) aria-current="page" @endif>FAQs</a>
-            <a href="{{ route('contact') }}" class="px-3 py-2 hover:text-brand-clay xl:px-4" @if(request()->routeIs('contact')) aria-current="page" @endif>Contact Us</a>
+            <a href="{{ route('faqs') }}" class="px-3 py-2 hover:text-brand-clay xl:px-[0.94rem]" @if(request()->routeIs('faqs')) aria-current="page" @endif>FAQs</a>
+            <a href="{{ route('contact') }}" class="px-3 py-2 hover:text-brand-clay xl:px-[0.94rem]" @if(request()->routeIs('contact')) aria-current="page" @endif>Contact Us</a>
         </nav>
 
-        <button type="button" class="btn btn-outline-light hidden lg:inline-flex" @click="$store.modal.show()">Get Quote</button>
+        <button type="button" class="btn btn-outline-light btn-sm hidden min-w-[11rem] font-sans text-xl font-normal tracking-[0.03em] lg:inline-flex" @click="$store.modal.show()">Get Quote</button>
 
         <button type="button" class="lg:hidden flex shrink-0 items-center gap-2 border border-white py-1.5 pl-4 pr-3 font-display text-xs uppercase tracking-[0.14em]" :aria-expanded="mobile" aria-controls="mobile-menu" @click="mobile = !mobile">
             <span x-text="mobile ? 'Close' : 'Menu'">Menu</span>

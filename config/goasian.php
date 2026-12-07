@@ -36,6 +36,7 @@ return [
         'package_quote' => 'Package quote',
         'package_question' => 'Ask a question',
         'contact' => 'Contact page',
+        'newsletter' => 'Newsletter',   // email only (package pages, "Stay connected on special offers")
     ],
 
     'statuses' => ['new' => 'New', 'contacted' => 'Contacted', 'quoted' => 'Quoted', 'won' => 'Won', 'lost' => 'Lost'],
@@ -58,8 +59,10 @@ Sunday: Closed (Available via email)",   // as on goasiantours.com/contact-us
         'youtube_url' => '',
         'notification_emails' => '',
         'gtm_id' => '',
-        'google_rating_enabled' => '0',   // OFF: goasiantours.com shows no Google rating. [CONFIRM: the real Google Business Profile rating and count] before switching it on
-        'google_rating' => '',
+        // ON with the rating goasiantours.com shows in its "Rated 4.9/5 on Google" trust badge (copied 2026-12-07; listed in
+        // CONTENT_TO_CONFIRM.md). Drives that badge on the survey heroes and package pages (partials/gat/trust-badges).
+        'google_rating_enabled' => '1',
+        'google_rating' => '4.9',
         'google_reviews_count' => '',
         'google_reviews_url' => '',
         'recaptcha_site_key' => '',

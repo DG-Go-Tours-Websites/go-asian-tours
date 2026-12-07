@@ -8,6 +8,7 @@
     'submitLabel' => 'Get My Free Quote',
     'eager' => false,            // render reCAPTCHA immediately (quiz final step, modal)
     'inNoscript' => false,       // true when this form is itself rendered inside a <noscript>
+    'newsletter' => false,       // email-only sign-up (form_name newsletter): email + Subscribe, consent and reCAPTCHA; no thank-you page
 ])
 @php
     use App\Services\EnquiryService;
@@ -50,6 +51,12 @@
         <p class="rounded-lg bg-red-50 border border-brand-copper text-brand-copper-dark font-bold p-3" role="alert">Please check the highlighted fields below.</p>
     @endif
 
+    @if($newsletter)
+        <div class="flex gap-0 max-sm:flex-col max-sm:gap-3">
+            <div class="flex-1"><x-form-field name="email" type="email" label="Email address" :form-id="$formId" :hide-label="true" :bag="$bag" required autocomplete="email" placeholder="Your email address"/></div>
+            <button type="submit" class="btn btn-primary btn-sm shrink-0 sm:!min-h-[3.25rem]" :disabled="sending || success"><span x-show="!sending">Subscribe</span><span x-show="sending" x-cloak>Sending...</span></button>
+        </div>
+    @else
     <div class="grid {{ $compact ? 'gap-3' : 'gap-4' }} sm:grid-cols-2 {{ $modal ? 'max-sm:grid-cols-2 max-sm:gap-2' : '' }}">
         <x-form-field name="first_name" label="First name" :form-id="$formId" :hide-label="$compact" :bag="$bag" required autocomplete="given-name"/>
         <x-form-field name="last_name" label="Last name" :form-id="$formId" :hide-label="$compact" :bag="$bag" required autocomplete="family-name"/>
@@ -84,6 +91,7 @@
     @else
         <x-form-field name="special_request" type="textarea" label="Special request" :form-id="$formId" :hide-label="$compact" :bag="$bag" :rows="3"
                       :x-value="$modal ? '$store.modal.prefill' : null"/>
+    @endif
     @endif
 
     {{-- Required consent: unticked by default. Wording is fixed in config/goasian.php --}}
@@ -120,10 +128,15 @@
 
     <p class="field-error" x-show="generalError" x-text="generalError" role="alert" x-cloak></p>
 
+    @if($newsletter)
+    <p x-show="success" x-cloak class="font-bold" role="status" x-text="message"></p>
+    @if(session('newsletter_done'))<p class="font-bold" role="status">{{ session('newsletter_done') }}</p>@endif
+    @else
     <button type="submit" class="btn btn-primary btn-lg w-full {{ $modal ? 'max-sm:!min-h-11 max-sm:!py-2.5' : '' }}" :disabled="sending || success">
         <span x-show="!sending && !success">{{ $submitLabel }}</span>
         <span x-show="sending" x-cloak>Sending...</span>
         <span x-show="success" x-cloak>Thank you!</span>
     </button>
     <p x-show="success" x-cloak class="text-center font-bold text-brand-pine" role="status">Thank you! Your enquiry has been sent. Taking you to the next page...</p>
+    @endif
 </form>

@@ -24,10 +24,15 @@ class PackageContentTest extends TestCase
         $this->assertSame(8, TravelStyle::count());
         $this->assertSame(116, Package::count());
 
+        // ratings, review counts and "N+ Booked" are the source's own figures, never invented
+        $source = collect(json_decode(file_get_contents(database_path('seeders/data/source/packages.json')), true))->keyBy('slug');
         foreach (Package::all() as $p) {
             $this->assertFalse((bool) $p->is_sample, $p->slug);
             $this->assertNotEmpty($p->source_url, $p->slug);
-            $this->assertNull($p->rating, 'never invent ratings');
+            $card = $source[$p->slug]['card'] ?? [];
+            $this->assertEquals(is_numeric($card['rating'] ?? null) ? (float) $card['rating'] : null, $p->rating === null ? null : (float) $p->rating, $p->slug);
+            $this->assertSame(isset($card['reviews']) ? (int) $card['reviews'] : null, $p->review_count, $p->slug);
+            $this->assertSame(($source[$p->slug]['booked'] ?? null) ?: null, $p->booked, $p->slug);
             $this->assertStringNotContainsStringIgnoringCase('scotland', $p->title);
         }
         $this->assertSame(3, Package::where('is_featured', true)->count());

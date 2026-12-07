@@ -23,11 +23,12 @@ class EnquiryService
     {
         return [
             'form_name' => ['required', Rule::in(array_keys(config('goasian.form_names')))],
-            'first_name' => ['required', 'string', 'max:60'],
-            'last_name' => ['required', 'string', 'max:60'],
+            // the newsletter sign-up asks for the email only; every other form needs name and phone
+            'first_name' => ['required_unless:form_name,newsletter', 'nullable', 'string', 'max:60'],
+            'last_name' => ['required_unless:form_name,newsletter', 'nullable', 'string', 'max:60'],
             'email' => ['required', 'email:rfc', 'max:150'],
-            'phone_country' => ['required', Rule::in(array_keys(Countries::all()))],
-            'phone' => ['required', 'string', 'max:30', 'regex:/^[0-9+\-\s().]{5,30}$/'],
+            'phone_country' => ['required_unless:form_name,newsletter', 'nullable', Rule::in(array_keys(Countries::all()))],
+            'phone' => ['required_unless:form_name,newsletter', 'nullable', 'string', 'max:30', 'regex:/^[0-9+\-\s().]{5,30}$/'],
             'travel_date' => ['nullable', 'date_format:Y-m-d', 'after_or_equal:yesterday'],
             'second_quote' => ['nullable', Rule::in(['Yes', 'No', 'Maybe'])],
             'special_request' => ['nullable', 'string', 'max:2000'],
@@ -61,10 +62,11 @@ class EnquiryService
 
     public function create(array $data, Request $request): Enquiry
     {
-        if ($problem = Countries::problem($data['phone_country'], $data['phone'])) {
+        $hasPhone = filled($data['phone'] ?? null) && filled($data['phone_country'] ?? null);
+        if ($hasPhone && ($problem = Countries::problem($data['phone_country'], $data['phone']))) {
             throw \Illuminate\Validation\ValidationException::withMessages(['phone' => $problem]);
         }
-        $e164 = Countries::e164($data['phone_country'], $data['phone']);
+        $e164 = $hasPhone ? Countries::e164($data['phone_country'], $data['phone']) : '';
 
         $package = ! empty($data['package_id']) ? Package::find($data['package_id']) : null;
         $touch = CaptureTracking::read($request);
@@ -72,11 +74,11 @@ class EnquiryService
 
         $enquiry = Enquiry::create([
             'form_name' => $data['form_name'],
-            'first_name' => $clean($data['first_name'], 60),
-            'last_name' => $clean($data['last_name'], 60),
+            'first_name' => $clean($data['first_name'] ?? null, 60) ?? '',
+            'last_name' => $clean($data['last_name'] ?? null, 60) ?? '',
             'email' => mb_strtolower(trim($data['email'])),
-            'phone_country' => Countries::dial($data['phone_country']),
-            'country_code' => $data['phone_country'], // ISO code picked next to the phone number (validated against Countries::all())
+            'phone_country' => $hasPhone ? Countries::dial($data['phone_country']) : '',
+            'country_code' => $hasPhone ? $data['phone_country'] : null, // ISO code picked next to the phone number (validated against Countries::all())
             'phone_e164' => $e164,
             'travel_date' => $clean($data['travel_date'] ?? null, 60),
             'second_quote' => $data['second_quote'] ?? null,

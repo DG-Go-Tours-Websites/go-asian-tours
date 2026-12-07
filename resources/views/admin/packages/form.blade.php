@@ -66,11 +66,13 @@
         <div class="grid grid-cols-2 gap-3">
             <x-admin.field name="rating" label="Guest rating, 0 to 5 (REAL ratings only; blank = no stars)" type="number" step="0.1" min="0" max="5" :value="$package->rating"/>
             <x-admin.field name="review_count" label="Number of reviews (optional)" type="number" :value="$package->review_count"/>
+            <x-admin.field name="booked" label="People going (optional)" :value="$package->booked" maxlength="40" help="Shown on the package page as PEOPLE GOING, for example 500+ Booked. Leave empty to hide it."/>
         </div>
         <x-admin.field name="summary" label="Short summary (shown on cards, max 500 characters)" type="textarea" :rows="2" :value="$package->summary" class="sm:col-span-2" maxlength="500"/>
         <div class="sm:col-span-2 flex flex-wrap gap-x-8 gap-y-2">
             <x-admin.field name="is_published" label="Published (visible on the site)" type="checkbox" :value="$package->is_published"/>
             <x-admin.field name="is_featured" label="Featured on the home page" type="checkbox" :value="$package->is_featured"/>
+            <x-admin.field name="is_best_seller" label="Best Seller ribbon on the card" type="checkbox" :value="$package->is_best_seller"/>
             <x-admin.field name="is_sample" label="Sample / placeholder (shows a SAMPLE badge)" type="checkbox" :value="$package->is_sample"/>
         </div>
     </section>

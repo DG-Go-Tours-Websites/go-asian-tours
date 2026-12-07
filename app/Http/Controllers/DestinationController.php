@@ -18,6 +18,7 @@ class DestinationController extends Controller
         return view('destinations.index', [
             'destinations' => $destinations,
             'tiles' => collect(HomeController::TILES)->map(fn ($s) => $destinations->firstWhere('slug', $s))->filter()->values(),
+            'testimonials' => Testimonial::forPage(),
             'seo' => Seo::make('Discover Asia One Remarkable Destination at a Time',
                 'Luxury private tours of '.$destinations->pluck('name')->join(', ', ' and ').'. Asia is a continent of contrasts, where ancient traditions meet modern luxury.', [
                     'image' => $destinations->first()?->image,

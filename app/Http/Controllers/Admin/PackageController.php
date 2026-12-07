@@ -155,6 +155,7 @@ class PackageController extends AdminController
             }],
             'rating' => ['nullable', 'numeric', 'min:0', 'max:5'],
             'review_count' => ['nullable', 'integer', 'min:0', 'max:1000000'],
+            'booked' => ['nullable', 'string', 'max:40'],
             'currency' => ['required', 'in:USD,EUR,GBP,CAD,AUD'],
             'summary' => ['nullable', 'string', 'max:500'],
             'description' => ['nullable', 'string', 'max:50000'],
@@ -188,7 +189,7 @@ class PackageController extends AdminController
             'title' => $data['title'],
             'slug' => $this->slug(Package::class, $data['slug'] ?? null, $data['title'], $package->id),
             'tour_type_id' => $data['tour_type_id'], 'destination_id' => $data['destination_id'],
-            'nights' => $data['nights'], 'price_from' => $data['price_from'] ?? null, 'price_was' => $data['price_was'] ?? null, 'rating' => $data['rating'] ?? null, 'review_count' => $data['review_count'] ?? null, 'currency' => $data['currency'],
+            'nights' => $data['nights'], 'price_from' => $data['price_from'] ?? null, 'price_was' => $data['price_was'] ?? null, 'rating' => $data['rating'] ?? null, 'review_count' => $data['review_count'] ?? null, 'booked' => $data['booked'] ?? null, 'currency' => $data['currency'],
             'summary' => $data['summary'] ?? null,
             'description' => $this->clean($data['description'] ?? null),
             'highlights' => collect($data['highlights'] ?? [])->filter(fn ($h) => filled($h['title'] ?? null))
@@ -199,7 +200,7 @@ class PackageController extends AdminController
             'itinerary' => collect($data['itinerary'] ?? [])->filter(fn ($d) => filled($d['title'] ?? null))
                 ->map(fn ($d) => array_filter(['title' => $d['title'], 'body' => $d['body'] ?? '',
                     'images' => collect($package->itinerary ?? [])->firstWhere('title', $d['title'])['images'] ?? null], fn ($v) => $v !== null))->values()->all(),
-            'is_published' => $request->boolean('is_published'), 'is_featured' => $request->boolean('is_featured'),
+            'is_published' => $request->boolean('is_published'), 'is_featured' => $request->boolean('is_featured'), 'is_best_seller' => $request->boolean('is_best_seller'),
             'is_sample' => $request->boolean('is_sample'), 'noindex' => $request->boolean('noindex'),
             'sort' => $data['sort'] ?? 0,
             'seo_title' => $data['seo_title'] ?? null, 'meta_description' => $data['meta_description'] ?? null,

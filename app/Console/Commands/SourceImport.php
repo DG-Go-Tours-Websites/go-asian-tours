@@ -30,8 +30,8 @@ use Illuminate\Support\Str;
  * in the media library; Media.original_name keeps the "src:YYYY/MM/file" reference.
  *
  * Idempotent: rows that already exist are left alone (admin edits survive) unless --refresh is given.
- * Reviews are imported switched off until the owner confirms they are real (CONTENT_TO_CONFIRM.md); package ratings,
- * review counts and "500+ Booked" are not imported for the same reason.
+ * Reviews (with the source's "4 days ago" line), package card ratings and review counts are copied as the source shows
+ * them (the owner confirmed the rights to the source content; listed in CONTENT_TO_CONFIRM.md for a check).
  */
 class SourceImport extends Command
 {
@@ -176,6 +176,9 @@ class SourceImport extends Command
                 }
             }
             $attrs = ['hero_images' => $hero ?: null, 'place_images' => $places ?: null];
+            if (! $dest->overview || $this->option('refresh')) {
+                $attrs['overview'] = $d['overview_blurb'] ?? null;
+            }
             if (! $dest->image || $this->option('refresh')) {
                 $attrs['image'] = $hero[0] ?? $dest->image;
             }
@@ -235,9 +238,12 @@ class SourceImport extends Command
                 'highlights' => $highlights, 'itinerary' => $itinerary, 'overnights' => $p['overnights'],
                 'inclusions' => $p['includes'] ?: ($p['card']['inclusions'] ?? []), 'exclusions' => [],
                 'map_image' => $p['map'] ? $this->image($p['map'], "Route map of {$title}") : null,
-                'rating' => null, 'review_count' => null,
+                'rating' => is_numeric($p['card']['rating'] ?? null) ? (float) $p['card']['rating'] : null,
+                'review_count' => isset($p['card']['reviews']) ? (int) $p['card']['reviews'] : null,
                 'is_published' => true, 'is_sample' => false, 'is_featured' => in_array($p['slug'], self::FEATURED, true),
-                'sort' => in_array($p['slug'], self::FEATURED, true) ? array_search($p['slug'], self::FEATURED, true) : 100 + $i,
+                'is_best_seller' => (bool) ($p['card']['best_seller'] ?? false), 'booked' => $p['booked'] ?: null,
+                // the source's own order (WordPress menu_order): country pages and the home page's featured three list in it
+                'sort' => (int) ($p['menu_order'] ?? 100 + $i),
                 'seo_title' => $title.' | Go Asian Tours',
                 'meta_description' => Str::limit($intro ?: $title, 155), 'source_url' => $p['url'],
             ];
@@ -316,7 +322,7 @@ class SourceImport extends Command
 
     private function testimonials(): void
     {
-        $this->info('Testimonials (imported switched off until confirmed)');
+        $this->info('Testimonials');
         $list = collect($this->json('page-content.json')['testimonials'])->unique(fn ($t) => $t['name'].'|'.$t['text'])->values();
         if (Testimonial::where('quote', $list[0]['text'] ?? '')->exists() && ! $this->option('refresh')) {
             return;
@@ -324,15 +330,17 @@ class SourceImport extends Command
         $dests = Destination::pluck('id', 'slug');
         Testimonial::where('is_placeholder', true)->update(['is_active' => false]);
         foreach ($list as $n => $t) {
-            // a review that appears on exactly one country page belongs to that country
-            $countries = collect($t['pages'])->map(fn ($p) => str_starts_with($p, 'destinations/') ? substr($p, 13) : null)->filter()->unique();
+            // the reviews on the source's home page show site-wide (general); any other review belongs to the (first) country
+            // page it appears on (two show on both Bhutan and Mongolia: they go to Bhutan)
+            $countries = in_array('home', $t['pages'], true) ? collect()
+                : collect($t['pages'])->map(fn ($p) => str_starts_with($p, 'destinations/') ? substr($p, 13) : null)->filter()->unique()->values();
             Testimonial::updateOrCreate(['name' => $t['name'], 'quote' => $t['text']], [
-                'is_placeholder' => false, 'source' => null, 'photo' => $this->image($t['photo'], $t['name']),
-                'destination_id' => $countries->count() === 1 ? ($dests[$countries->first()] ?? null) : null,
-                'sort' => $n + 1, 'is_active' => false,
+                'is_placeholder' => false, 'source' => $t['when'] ?? null, 'photo' => $this->image($t['photo'], $t['name']),
+                'destination_id' => $dests[$countries->first()] ?? null,
+                'sort' => $n + 1, 'is_active' => true,
             ]);
         }
-        $this->line('  '.$list->count().' reviews (switched off)');
+        $this->line('  '.$list->count().' reviews');
     }
 
     private function posts(): void

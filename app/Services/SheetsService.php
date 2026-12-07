@@ -29,6 +29,7 @@ class SheetsService
             'package_quote', 'header_modal' => 'Get a Quote',
             'package_question' => 'Ask a Question',
             'contact' => 'Contact',
+            'newsletter' => 'Newsletter',
             default => 'Other',
         };
     }

@@ -57,8 +57,6 @@ class PackageController extends Controller
 
         return view('packages.show', [
             'package' => $package,
-            'related' => Package::published()->where('id', '!=', $package->id)->where('destination_id', $package->destination_id)
-                ->with(['images'])->take(3)->get(),
             'testimonials' => \App\Models\Testimonial::forPage('destination_id', $package->destination_id),
             'posts' => \App\Models\Post::published()->where('category', $package->destination?->name)->take(3)->get(),
             'seo' => Seo::make($package->seo_title ?: $package->title, $package->meta_description ?: $package->summary, [

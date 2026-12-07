@@ -4,7 +4,6 @@
 @section('content')
 @include('partials.gat.survey-hero', ['image' => $styles->first()?->image, 'title' => 'Unlock the Essence of Asia',
     'text' => 'Choose how you like to travel and we will plan a private journey around it.'])
-@include('partials.gat.consult-strip')
 
 <section class="bg-white py-20 sm:py-24" aria-labelledby="styles-title">
     <div class="container-x">

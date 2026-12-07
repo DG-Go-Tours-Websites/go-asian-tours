@@ -231,4 +231,36 @@ class EnquiryFormTest extends TestCase
         $this->post('/enquiry', $this->payload());
         $this->followingRedirects()->get('/thank-you')->assertSee('enquiry_thank_you', false);
     }
+
+    public function test_newsletter_sign_up_needs_only_email_and_consent_and_never_opens_the_thank_you_page(): void
+    {
+        $this->captcha(true);
+        $data = ['form_name' => 'newsletter', 'email' => 'News@Example.com', 'consent' => '1', 'g-recaptcha-response' => 'token', 'page_url' => url('/packages/x')];
+
+        $this->postJson('/enquiry', $data)->assertOk()->assertJson(['ok' => true, 'redirect' => null])->assertJsonPath('message', fn ($m) => str_contains($m, 'subscribing'));
+        $e = Enquiry::latest('id')->firstOrFail();
+        $this->assertSame('newsletter', $e->form_name);
+        $this->assertSame('news@example.com', $e->email);
+        $this->assertTrue((bool) $e->consent_given);
+        $this->assertSame(EnquiryService::consentText(), $e->consent_text);
+        $this->assertSame('', $e->phone_e164);
+        $this->assertNull($e->country_code);
+
+        // no thank-you page (the Google Ads conversion) for a sign-up
+        $this->from('/packages/x')->post('/enquiry', ['email' => 'b@example.com'] + $data)->assertRedirect(url('/packages/x').'#newsletter')->assertSessionHas('newsletter_done');
+        $this->get('/thank-you')->assertDontSee('enquiry_thank_you', false);
+
+        config(['goasian.rate_limit_per_minute' => 20, 'goasian.rate_limit_per_hour' => 20]);
+        // consent and reCAPTCHA are still required; the other forms still need names and phone
+        $this->postJson('/enquiry', ['consent' => null] + $data)->assertStatus(422)->assertJsonValidationErrors('consent');
+        $this->postJson('/enquiry', ['form_name' => 'contact'] + $data)->assertStatus(422)->assertJsonValidationErrors(['first_name', 'last_name', 'phone']);
+
+    }
+
+    public function test_the_package_page_shows_the_newsletter_band(): void
+    {
+        $this->seedContent();
+        $this->get(Package::where('is_published', true)->firstOrFail()->url())->assertOk()
+            ->assertSee('Stay connected on special offers')->assertSee('name="form_name" value="newsletter"', false)->assertSee('id="newsletter-form-consent"', false);
+    }
 }

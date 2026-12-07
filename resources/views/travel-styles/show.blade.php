@@ -4,7 +4,6 @@
 @php $expect = $style->points(); @endphp
 @section('content')
 @include('partials.gat.survey-hero', ['image' => $style->image, 'title' => $style->name, 'text' => $style->summary])
-@include('partials.gat.consult-strip')
 
 @if($style->description || $expect)
 <section class="bg-white py-20 sm:py-24" aria-labelledby="about-title">

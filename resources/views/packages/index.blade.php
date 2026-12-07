@@ -8,7 +8,6 @@
     'title' => $dest ? $dest->name.' Tour Packages' : ($type ? $type->name.' Tour Packages' : 'Luxury Tour Packages Across Asia'),
     'text' => 'Private, tailor-made journeys designed around you: hand-picked hotels, expert local guides and seamless travel from the moment you arrive.',
 ])
-@include('partials.gat.consult-strip')
 
 <section class="gat-section-grey py-16 sm:py-20" aria-labelledby="list-title">
     <div class="container-x">
