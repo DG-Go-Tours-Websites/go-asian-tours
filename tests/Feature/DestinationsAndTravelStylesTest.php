@@ -28,6 +28,17 @@ class DestinationsAndTravelStylesTest extends TestCase
         $this->get('/destinations/nowhere')->assertNotFound();
     }
 
+    public function test_every_country_is_named_after_its_slug_and_its_intro_shows_once(): void
+    {
+        $this->seedContent();
+        foreach (Destination::all() as $d) {
+            $this->assertSame(\Illuminate\Support\Str::slug($d->name), $d->slug, "{$d->slug} is named \"{$d->name}\"");
+        }
+        // the country intro is the hero text only, never repeated under the other section titles
+        $intro = mb_substr(trim(html_entity_decode(strip_tags((string) Destination::where('slug', 'japan')->value('description')), ENT_QUOTES | ENT_HTML5, 'UTF-8')), 0, 40);
+        $this->assertSame(1, substr_count($this->get('/destinations/japan')->getContent(), e($intro)));
+    }
+
     public function test_every_country_with_packages_on_the_source_lists_them(): void
     {
         $this->seedContent();

@@ -43,7 +43,7 @@ class GhlIntegrationTest extends TestCase
     {
         $builder = new GhlPayloadBuilder();
         $cases = [
-            'Southeast Asia' => ['quiz_answers' => ['destination' => 'Thailand']],
+            'Southeast Asia' => ['quiz_answers' => ['destination' => 'Thailand'], 'page_url' => 'https://x.test/destinations/japan'], // the answer beats the page
             'East Asia' => ['quiz_answers' => [], 'special_request' => 'I would like to plan a Japan journey.', 'page_url' => 'https://x.test/'],
             'South Asia & the Himalayas' => ['quiz_answers' => [], 'page_url' => 'https://x.test/destinations/nepal?gclid=1'],
         ];

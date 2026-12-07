@@ -54,7 +54,10 @@ for (const f of readdirSync(join(dir, 'html/page')).filter((f) => /^destinations
   const m = main(h);
   const L = lines(m);
   const hi = L.findIndex((l) => /^## Experience /i.test(l));
-  const name = hi >= 0 ? L[hi].replace(/^## Experience /i, '').trim() : slug;
+  // the Thailand page's heading is split ("## Experience the" + the country on the next element): fall back to the slug
+  const titled = slug.split('-').map((w) => w[0].toUpperCase() + w.slice(1)).join(' ');
+  let name = hi >= 0 ? L[hi].replace(/^## Experience /i, '').trim() : titled;
+  if (!name || /^(the|a|an)$/i.test(name)) name = titled;
   const description = hi >= 0 ? L[hi + 1] : null;
   const summary = hi >= 0 && !L[hi + 2]?.startsWith('##') ? L[hi + 2] : null;
 

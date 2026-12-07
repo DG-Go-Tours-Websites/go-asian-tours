@@ -75,18 +75,15 @@ class GhlPayloadBuilder
             return $types[$slug] ?? null;
         }
 
-        // Leads are grouped by region (East Asia, Southeast Asia, South Asia & the Himalayas): from the country page,
-        // the survey's destination answer, or a "Plan your Japan journey" style pre-fill.
+        // Leads are grouped by region (East Asia, Southeast Asia, South Asia & the Himalayas): the survey's country answer
+        // first (what the visitor said), then the country or region page the form was on, then a country named in the
+        // pre-filled message ("Plan your Japan journey").
         $regions = \Database\Seeders\CatalogSeeder::regionForCountry();
+        $slug = $regions[\Illuminate\Support\Str::slug((string) ($e->quiz_answers['destination'] ?? ''))] ?? null;
         $path = $e->page_url ? trim((string) parse_url($e->page_url, PHP_URL_PATH), '/') : '';
-        if (preg_match('~^(?:destinations|tours)/([a-z0-9-]+)~', $path, $m)) {
+        if (! $slug && preg_match('~^(?:destinations|tours)/([a-z0-9-]+)~', $path, $m)) {
             $slug = $regions[$m[1]] ?? ($types->has($m[1]) ? $m[1] : null);
-            if ($slug) {
-                return $types[$slug] ?? null;
-            }
         }
-        $country = \Illuminate\Support\Str::slug((string) ($e->quiz_answers['destination'] ?? ''));
-        $slug = $regions[$country] ?? null;
         $slug ??= collect($regions)->first(fn ($r, $c) => preg_match('/\b'.preg_quote(str_replace('-', ' ', $c), '/').'\b/i', (string) $e->special_request) === 1);
 
         return $slug ? ($types[$slug] ?? null) : null;

@@ -6,10 +6,10 @@
 @php
     $places = $destination->placeList();
     $placeImages = $destination->place_images ?? [];
-    $intro = trim(html_entity_decode(strip_tags((string) $destination->description), ENT_QUOTES | ENT_HTML5, 'UTF-8')) ?: $destination->summary;
+    $countryIntro = trim(html_entity_decode(strip_tags((string) $destination->description), ENT_QUOTES | ENT_HTML5, 'UTF-8')) ?: $destination->summary;
 @endphp
 @section('content')
-@include('partials.gat.survey-hero', ['image' => $destination->image, 'title' => 'Experience '.$destination->name, 'text' => $intro])
+@include('partials.gat.survey-hero', ['image' => $destination->image, 'title' => 'Experience '.$destination->name, 'text' => $countryIntro])
 @include('partials.gat.consult-strip')
 
 {{-- TOP PACKAGES --}}
