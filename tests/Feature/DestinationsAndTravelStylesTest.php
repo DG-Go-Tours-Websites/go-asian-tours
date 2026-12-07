@@ -13,55 +13,51 @@ class DestinationsAndTravelStylesTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_destinations_overview_and_page_show_taglines_places_and_packages(): void
+    public function test_destinations_overview_and_country_page_show_places_and_packages(): void
     {
         $this->seedContent();
-        $d = Destination::where('slug', 'isle-of-skye')->first();
+        $japan = Destination::where('slug', 'japan')->firstOrFail();
+        $this->assertNotEmpty($japan->placeList());
+        [$place] = $japan->placeList()[0];
+        $pkg = Package::published()->listedOn($japan)->firstOrFail();
 
-        $this->get('/destinations')->assertOk()->assertSeeInOrder(['Destinations worth', 'slowing down for'])->assertSee('All our')
-            ->assertSee('Jagged peaks, sea lochs &amp; fairy pools', false)->assertSee('Explore Isle of Skye')->assertSee(route('destinations.show', 'isle-of-skye'));
-        $this->get('/destinations/isle-of-skye')->assertOk()->assertSeeInOrder(['id="hero-title"', 'Explore', 'Isle of Skye'], false)->assertSee('Trips that visit')->assertSee('Dunvegan Castle')
-            ->assertSee('More destinations to')->assertSee('Ready for')->assertSee(route('packages.index', ['destination' => 'isle-of-skye']), false)
-            ->assertSee($d->packages()->published()->first()->title);
+        $this->get('/destinations')->assertOk()->assertSee('Where Will Your Journey Begin?')->assertSee('Japan')->assertSee($place)
+            ->assertViewHas('destinations', fn ($ds) => $ds->count() === 19);
+        $this->get('/destinations/japan')->assertOk()->assertSee('Experience Japan')->assertSee('Top Packages in Japan')
+            ->assertSee($place)->assertSee($pkg->title);
+        $this->get('/destinations/nowhere')->assertNotFound();
     }
 
-    public function test_destinations_overview_shows_testimonials_between_how_it_works_and_faq(): void
+    public function test_every_country_with_packages_on_the_source_lists_them(): void
     {
         $this->seedContent();
-        \App\Models\Testimonial::forceCreate(['name' => 'Test Traveler', 'quote' => 'Test quote for the destinations page.', 'is_active' => true, 'is_placeholder' => false, 'sort' => 0]);
-
-        $this->get('/destinations')->assertOk()->assertSeeInOrder(['id="how-title"', 'id="reviews-title"', 'Test quote for the destinations page.', 'id="faq-title"'], false);
-    }
-
-    public function test_every_destination_lists_at_least_three_sample_tours(): void
-    {
-        $this->seedContent();
-        foreach (Destination::all() as $d) {
-            $this->assertGreaterThanOrEqual(3, Package::published()->listedOn($d)->count(), $d->name);
+        foreach (['japan', 'thailand', 'vietnam', 'singapore'] as $slug) {
+            $this->assertGreaterThan(0, Package::published()->listedOn(Destination::where('slug', $slug)->first())->count(), $slug);
         }
-        $this->assertTrue(Package::where('slug', 'glencoe-fort-william-and-oban-self-drive')->first()->travelStyles->pluck('slug')->contains('adventure'));
     }
 
     public function test_travel_style_pages_list_only_their_packages(): void
     {
         $this->seedContent();
-        $style = TravelStyle::where('slug', 'whisky-food')->first();
-        $in = $style->packages()->published()->first();
-        $out = Package::published()->whereDoesntHave('travelStyles', fn ($q) => $q->whereKey($style->id))->first();
+        $style = TravelStyle::whereHas('packages')->firstOrFail();
+        $mine = $style->packages()->published()->firstOrFail();
+        $other = Package::published()->whereDoesntHave('travelStyles', fn ($q) => $q->whereKey($style->id))->firstOrFail();
 
-        $this->get('/travel-styles')->assertOk()->assertSeeInOrder(['Travel styles', 'for Scotland'])->assertSee('Not sure which')->assertSee('Whisky &amp; Food', false)->assertSee('Adventure');
-        $this->get('/travel-styles/whisky-food')->assertOk()->assertSeeInOrder(['Whisky &amp; Food', 'Tours of Scotland'], false)->assertSee('Other ways to see')->assertSee('Ready for a')
-            ->assertSee($in->title)->assertDontSee('&amp;amp;', false)
-            // (the header's Tours menu lists every package, so check the page's own list rather than the HTML)
-            ->assertViewHas('packages', fn ($list) => $list->contains('id', $in->id) && ! $list->contains('id', $out->id));
-        $this->get('/travel-styles/nope')->assertNotFound();
+        $this->get('/travel-styles')->assertOk()->assertSee('Unlock the Essence of Asia')->assertSee($style->name);
+        $this->get('/travel-styles/'.$style->slug)->assertOk()->assertSee($mine->title)->assertDontSee($other->title);
     }
 
-    public function test_menu_and_sitemap_link_the_new_pages(): void
+    public function test_region_pages_list_their_countries_and_packages(): void
     {
         $this->seedContent();
-        $this->get('/destinations')->assertOk()->assertSee(route('destinations.show', 'edinburgh'));
-        $this->get('/sitemap.xml')->assertOk()->assertSee(route('destinations.index'))->assertSee(route('travel-styles.show', 'scenic'));
+        $this->get('/tours/east-asia')->assertOk()->assertSee('East Asia Tours')->assertSee('Countries in East Asia')->assertSee('Japan')
+            ->assertViewHas('countries', fn ($c) => $c->pluck('slug')->contains('japan') && ! $c->pluck('slug')->contains('thailand'));
+    }
+
+    public function test_sitemap_links_the_new_pages(): void
+    {
+        $this->seedContent();
+        $this->get('/sitemap.xml')->assertOk()->assertSee(url('/destinations/japan'))->assertSee(url('/travel-styles'))->assertSee(url('/why-us'));
     }
 
     public function test_admin_manages_travel_styles_and_ticks_packages_into_them(): void
@@ -70,7 +66,7 @@ class DestinationsAndTravelStylesTest extends TestCase
         $editor = AdminUser::create(['name' => 'E', 'email' => 'e@example.com', 'password' => 'correct-horse-battery', 'role' => 'editor']);
         $this->actingAs($editor, 'admin');
 
-        $this->get('/admin/travel-styles')->assertOk()->assertSee('Whisky &amp; Food', false);
+        $this->get('/admin/travel-styles')->assertOk()->assertSee('Culinary Experiences');
         $this->post('/admin/travel-styles', ['name' => 'Family', 'tagline' => 'All ages', 'highlights' => "Kid-friendly stops\nShorter drives", 'is_active' => '1'])
             ->assertRedirect('/admin/travel-styles');
         $family = TravelStyle::where('slug', 'family')->first();
@@ -123,7 +119,7 @@ class DestinationsAndTravelStylesTest extends TestCase
         $this->actingAs($admin, 'admin');
 
         // travel style: the ticks are exactly its packages
-        $style = TravelStyle::where('slug', 'adventure')->first();
+        $style = TravelStyle::where('slug', 'jungle-encounters')->first();
         [$a, $b] = Package::orderBy('id')->take(2)->get()->all();
         $this->get("/admin/travel-styles/{$style->id}/edit")->assertOk()->assertSee('Packages on this travel style')->assertSee($a->title);
         $this->put("/admin/travel-styles/{$style->id}", ['name' => $style->name, 'is_active' => '1', 'package_picker' => '1', 'package_ids' => [$a->id, $b->id]])->assertSessionHasNoErrors();
@@ -132,12 +128,12 @@ class DestinationsAndTravelStylesTest extends TestCase
         $this->assertCount(0, $style->fresh()->packages);
 
         // destination: own packages are always listed; only extra ones are stored as featured
-        $dest = Destination::where('slug', 'isle-of-skye')->first();
+        $dest = Destination::where('slug', 'japan')->first();
         $own = Package::where('destination_id', $dest->id)->first();
         $extra = Package::where('destination_id', '!=', $dest->id)->first();
         $this->get("/admin/destinations/{$dest->id}/edit")->assertOk()->assertSee('(main destination)');
         $this->put("/admin/destinations/{$dest->id}", ['name' => $dest->name, 'is_active' => '1', 'package_picker' => '1', 'package_ids' => [$own->id, $extra->id]])->assertSessionHasNoErrors();
         $this->assertSame([$extra->id], $dest->fresh()->featuredPackages->pluck('id')->all());
-        $this->get('/destinations/isle-of-skye')->assertViewHas('packages', fn ($l) => $l->contains('id', $extra->id) && $l->contains('id', $own->id));
+        $this->get('/destinations/japan')->assertViewHas('packages', fn ($l) => $l->contains('id', $extra->id) && $l->contains('id', $own->id));
     }
 }

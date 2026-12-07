@@ -1,67 +1,64 @@
 @extends('layouts.app')
 
-{{-- One travel style, laid out like gobelgiumtrips.com/travel-styles/{style}: quiz hero, "Scotland for X" text + what to expect,
-     the trips in this style, other styles, and a "Ready for X?" closing band. --}}
+{{-- One travel style: survey hero, what to expect, its packages, other styles, testimonials and FAQs (own ones only). --}}
+@php $expect = $style->points(); @endphp
 @section('content')
-@include('partials.collection-hero', [
-    'heroImage' => $style->image, 'eyebrow' => $style->tagline ?: $style->name.' travel',
-    'title' => $style->name, 'accent' => 'Tours of Scotland', 'lead' => $style->summary,
-])
-@php $points = $style->points(); @endphp
+@include('partials.gat.survey-hero', ['image' => $style->image, 'title' => $style->name, 'text' => $style->summary])
+@include('partials.gat.consult-strip')
 
-{{-- ABOUT --}}
-<section class="bg-white py-16 sm:py-24" aria-labelledby="about-style">
+@if($style->description || $expect)
+<section class="bg-white py-20 sm:py-24" aria-labelledby="about-title">
     <div class="container-x max-w-3xl text-center">
-        <p class="eyebrow centered text-brand-copper-dark">{{ $style->name }} travel</p>
-        <h2 id="about-style" class="mt-4">Scotland for <em class="font-medium italic text-brand-copper">{{ strtolower($style->name) }}</em> travelers</h2>
-        <span class="flag-rule centered" aria-hidden="true"></span>
-        @if($style->description)<div class="prose-ggt mx-auto mt-6 text-left sm:text-center">{!! $style->description !!}</div>
-        @elseif($style->summary)<p class="mt-6 text-lg text-ink-soft">{{ $style->summary }}</p>@endif
-        @if($points)
-            <ul class="mt-8 flex flex-wrap justify-center gap-2" aria-label="What to expect">
-                @foreach($points as $pt)
-                    <li class="inline-flex items-center gap-1.5 rounded-full border border-brand-sand bg-brand-frost px-3.5 py-1.5 text-sm font-semibold text-brand-pine">
-                        <x-icon name="check" class="size-4 text-brand-copper"/>{{ $pt }}</li>
-                @endforeach
+        @include('partials.gat.title', ['id' => 'about-title', 'title' => $style->name.' in Asia'])
+        @if($style->description)<div class="prose-ggt mt-8 text-left">{!! $style->description !!}</div>@endif
+        @if($expect)
+            <ul class="mt-8 flex flex-wrap justify-center gap-2">
+                @foreach($expect as $e)<li class="border border-brand-copper/40 px-4 py-2 text-sm">{{ $e }}</li>@endforeach
             </ul>
         @endif
-        <x-button class="mt-8" data-title="Get a quote: {{ $style->name }} trip" data-prefill="Interested in: a {{ strtolower($style->name) }} trip."
-                  @click="$store.modal.show({form:'package_quote', ...$el.dataset})">Get a free quote <x-icon name="arrow-right" class="w-5 h-5"/></x-button>
-    </div>
-</section>
-
-{{-- TRIPS --}}
-<section class="bg-brand-mist py-16 sm:py-24" aria-labelledby="style-pkgs">
-    <div class="container-x">
-        <div class="mb-10 flex flex-wrap items-end justify-between gap-6">
-            <div class="max-w-2xl">
-                <h2 id="style-pkgs">{{ $style->name }} <em class="font-medium italic text-brand-copper">trips</em></h2>
-                <span class="flag-rule" aria-hidden="true"></span>
-                <p class="mt-5 text-base text-ink-soft sm:text-lg">{{ $packages->count() }} {{ Str::plural('trip', $packages->count()) }} to start from. Every one can be changed to fit your dates, pace and budget.</p>
-            </div>
-            <x-button :href="route('packages.index')" variant="outline" size="sm">All packages <x-icon name="arrow-right" class="h-4 w-4"/></x-button>
-        </div>
-        @if($packages->isEmpty())<p class="text-ink-soft">No packages listed for this style yet. Ask us for a tailored trip.</p>
-        @else<div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">@foreach($packages as $p)<x-package-card :package="$p"/>@endforeach</div>@endif
-    </div>
-</section>
-
-{{-- OTHER STYLES --}}
-@if($others->isNotEmpty())
-<section class="bg-white py-16 sm:py-24" aria-labelledby="style-more">
-    <div class="container-x">
-        <h2 id="style-more">Other ways to see <em class="font-medium italic text-brand-copper">Scotland</em></h2>
-        <span class="flag-rule" aria-hidden="true"></span>
-        <div class="mt-10">@include('partials.collection-tiles', ['items' => $others, 'itemRoute' => 'travel-styles.show'])</div>
     </div>
 </section>
 @endif
 
-{{-- REVIEWS: this style's own (Admin > Testimonials "About"), else the general ones --}}
-@include('partials.sections.reviews', ['reviewsTitle' => $testimonials->first()?->travel_style_id === $style->id ? 'What '.strtolower($style->name).' travelers say' : null])
+<section class="gat-section-grey py-20 sm:py-24" aria-labelledby="pk-title">
+    <div class="container-x">
+        @include('partials.gat.title', ['id' => 'pk-title', 'ornament' => 'diamond', 'title' => $style->name.' Packages'])
+        @if($packages->isNotEmpty())
+            <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                @foreach($packages as $p)<x-gat-package-card :package="$p"/>@endforeach
+            </div>
+        @else
+            <p class="mt-8 text-center"><button type="button" class="btn btn-primary" @click="$store.modal.show()">Get Quote</button></p>
+        @endif
+    </div>
+</section>
 
-{{-- FAQ: this style's own (Admin > FAQs "Shows on"), else the general ones --}}
-@include('partials.sections.faq', ['faqTitle' => $ownFaqs ? 'Questions about '.strtolower($style->name).' trips' : null])
+@if($others->isNotEmpty())
+<section class="bg-white py-20 sm:py-24" aria-labelledby="others-title">
+    <div class="container-x">
+        @include('partials.gat.title', ['id' => 'others-title', 'title' => 'Other Ways to See Asia'])
+        <div class="mt-12 grid grid-cols-2 gap-2 lg:grid-cols-4">
+            @foreach($others->take(8) as $s)
+                <a href="{{ route('travel-styles.show', $s->slug) }}" class="gat-tile h-56 bg-brand-pine">
+                    @if($s->image)<x-picture :path="$s->image" alt="" sizes="(min-width: 1024px) 25vw, 50vw" class="h-full w-full object-cover"/>@endif
+                    <span class="absolute bottom-4 left-4 z-10 font-display text-lg uppercase">{{ $s->name }}</span>
+                </a>
+            @endforeach
+        </div>
+    </div>
+</section>
+@endif
 
-@include('partials.ready-band', ['eyebrow' => $style->name, 'before' => 'Ready for a', 'emphasis' => strtolower($style->name).' trip?', 'subject' => 'a '.strtolower($style->name).' trip'])
+@include('partials.gat.testimonials', ['testimonials' => $testimonials])
+@if($ownFaqs && $faqs->isNotEmpty())
+<section class="gat-section-grey py-20" aria-labelledby="faq-title">
+    <div class="container-x max-w-3xl">
+        @include('partials.gat.title', ['id' => 'faq-title', 'title' => 'Questions about '.$style->name])
+        <div class="mt-10 space-y-3">@foreach($faqs as $f)<x-faq-item :question="$f->question">{!! $f->answer !!}</x-faq-item>@endforeach</div>
+    </div>
+</section>
+@endif
+@include('partials.gat.request-quote')
 @endsection
+
+@section('flush_footer', '1')

@@ -1,11 +1,10 @@
 {{-- Meet The Team, laid out like goasiantours.com/travel-agents: consultant cards (photo, name, intro) with a
      "See More" profile pop-up. People: Admin > Team; intro text: Admin > Pages > Meet Our Team. --}}
-@extends('layouts.inner', ['sidebar' => false])
+@extends('layouts.inner', ['heroTitle' => 'Meet The Team', 'wide' => true])
 
 @section('main')
     <div class="text-center">
-        <h1 class="text-3xl font-extrabold text-brand-teal sm:text-4xl">Travel Agents</h1>
-        <p class="mt-2 text-lg text-ink-soft">Always near you</p>
+        <h2 class="gat-h2">Our Travel Consultants</h2>
         @if(trim(strip_tags($content)) !== '' && ! str_contains($content, '[PLACEHOLDER'))<div class="gat-prose mx-auto mt-5 max-w-3xl">{!! $content !!}</div>@endif
     </div>
     @if($members->isNotEmpty())
@@ -13,12 +12,12 @@
             <ul class="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
                 @foreach($members as $m)
                     <li class="flex flex-col overflow-hidden bg-white text-center shadow-[0_6px_18px_-8px_rgb(0_0_0/0.3)]">
-                        <div class="aspect-[3/4] overflow-hidden bg-brand-sand">
+                        <div class="aspect-[3/4] overflow-hidden bg-brand-frost">
                             @if($m->image)<x-picture :path="$m->image" sizes="(min-width: 1024px) 18rem, (min-width: 640px) 45vw, 92vw" class="h-full w-full object-cover object-top"/>
-                            @else<span class="grid h-full w-full place-items-center text-brand-teal/60" aria-hidden="true"><x-icon name="users" class="h-20 w-20"/></span>@endif
+                            @else<span class="grid h-full w-full place-items-center text-brand-pine/60" aria-hidden="true"><x-icon name="users" class="h-20 w-20"/></span>@endif
                         </div>
                         <div class="flex flex-1 flex-col p-5">
-                            <h2 class="text-xl font-bold text-brand-teal">{{ $m->name }}</h2>
+                            <h2 class="text-xl font-bold text-brand-pine">{{ $m->name }}</h2>
                             @if($m->role)<p class="mt-1 text-[0.7rem] font-bold uppercase tracking-[0.14em] text-ink-soft">{{ $m->role }}</p>@endif
                             @if($m->bio)<p class="mt-3 line-clamp-4 text-[0.88rem] text-ink-soft">{{ $m->bio }}</p>@endif
                             <p class="mt-auto pt-5"><button type="button" class="btn btn-primary btn-sm" @click="open = {{ $m->id }}" aria-haspopup="dialog">See More <span class="sr-only">about {{ $m->name }}</span></button></p>
@@ -39,9 +38,9 @@
                      role="dialog" aria-modal="true" aria-labelledby="member-{{ $m->id }}-name">
                     <div class="relative grid max-h-[90vh] w-full max-w-3xl overflow-y-auto bg-white shadow-2xl sm:grid-cols-[0.8fr_1.2fr]" @click.stop>
                         <button type="button" class="absolute right-3 top-3 z-10 grid size-10 place-items-center rounded-full bg-white/90 text-brand-pine shadow hover:bg-brand-gold" @click="open = null" aria-label="Close profile"><x-icon name="x" class="h-5 w-5"/></button>
-                        <div class="relative min-h-56 bg-brand-sand sm:min-h-full">@if($m->image)<x-picture :path="$m->image" sizes="(min-width: 640px) 20rem, 92vw" class="absolute inset-0 h-full w-full object-cover object-top"/>@endif</div>
+                        <div class="relative min-h-56 bg-brand-frost sm:min-h-full">@if($m->image)<x-picture :path="$m->image" sizes="(min-width: 640px) 20rem, 92vw" class="absolute inset-0 h-full w-full object-cover object-top"/>@endif</div>
                         <div class="p-6 sm:p-8">
-                            <h3 id="member-{{ $m->id }}-name" class="text-2xl font-bold text-brand-teal sm:text-3xl">{{ $fullName }}</h3>
+                            <h3 id="member-{{ $m->id }}-name" class="text-2xl font-bold text-brand-pine sm:text-3xl">{{ $fullName }}</h3>
                             @if($m->role)<p class="mt-1 text-xs font-bold uppercase tracking-[0.16em] text-ink-soft">{{ $m->role }}</p>@endif
                             <div class="gat-prose mt-5 text-[0.95rem]">
                                 @if($profile !== '' && str_contains($profile, '<')){!! \App\Support\Html::clean($profile) !!}

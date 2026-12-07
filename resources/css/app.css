@@ -94,19 +94,7 @@
     .prose-ggt ul { list-style: disc; padding-left: 1.25rem; }
     .prose-ggt ol { list-style: decimal; padding-left: 1.25rem; }
     .prose-ggt a { color: var(--color-brand-copper-dark); text-decoration: underline; }
-    /* Rich text copied from goasiantours.com inner pages: full column width, blue headings, inline photos */
-    /* Endless photo strip (partials/gat/marquee): the track holds two copies of the set and slides by one set */
-    .gat-marquee { overflow: hidden;
-        -webkit-mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
-        mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent); }
-    .gat-marquee-track { display: flex; width: max-content; animation: gat-marquee var(--marquee-duration, 45s) linear infinite; }
-    .gat-marquee:hover .gat-marquee-track, .gat-marquee:focus-within .gat-marquee-track { animation-play-state: paused; }
-    @keyframes gat-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-    @media (prefers-reduced-motion: reduce) {
-        .gat-marquee { overflow-x: auto; }
-        .gat-marquee-track { animation: none !important; }
-        .gat-marquee-track > [aria-hidden="true"] { display: none; }
-    }
+    /* Rich text copied from goasiantours.com (pages, articles): full column width, inline photos */
 
     .gat-prose { color: var(--color-ink); font-size: 1rem; line-height: 1.7; }
     .gat-prose > * + * { margin-top: 1rem; }
@@ -168,9 +156,6 @@
     .eyebrow::before { content: ''; width: 1.75rem; height: 1px; background: currentColor; }
     .eyebrow.centered::after { content: ''; width: 1.75rem; height: 1px; background: currentColor; }
 
-    /* Accent rule under section headings: a thin clay line */
-    .flag-rule { display: block; width: 3.5rem; height: 2px; margin-top: 1.25rem; background: var(--color-brand-clay); }
-    .flag-rule.centered { margin-inline: auto; }
 
     /* Large step numerals (01, 02, 03) */
     .step-num { font-family: var(--font-display); font-weight: 500; font-size: 3.5rem; line-height: 1; color: var(--color-brand-copper); }
@@ -246,12 +231,6 @@
     @media (min-width: 48rem) { .gat-timeline::before { content: ''; position: absolute; left: 4.75rem; top: 0; bottom: 0; width: 2px; background: var(--color-brand-clay); } }
 }
 
-/* Dark footer: app.js (initFooterTone) adds .is-dark when the section above the footer is light */
-/* unlayered on purpose: it must beat the footer's bg-white / text / hover utilities */
-.site-footer.is-dark { background-color: var(--color-brand-pine); color: #fff; }
-.site-footer.is-dark .footer-icon { color: var(--color-brand-clay); }
-.site-footer.is-dark a:hover { color: var(--color-brand-clay); }
-.site-footer.is-dark > div:last-child { background-color: var(--color-brand-pine-dark); border-top: 1px solid rgb(255 255 255 / .08); }
 
 /* Centre a text block on phones/tablets and keep it left-aligned on desktop (two-column) layouts.
    .mobile-center: below lg (1024px); .mobile-center-md: below md (768px), for blocks that sit beside a button from md. */
@@ -266,8 +245,6 @@
     .mobile-center-md .flex, .mobile-center-md .gat-eyebrow { justify-content: center; }
     .mobile-center-md > p { margin-inline: auto; }
 }
-.site-footer.is-dark .footer-logo { display: none; }
-.site-footer.is-dark .footer-logo-white { display: block; }
 
 /* Eyebrows are always one line. Phones: smaller, tighter tracking, shorter rule; app.js (fitEyebrows) shrinks any that still overflow. */
 .gat-eyebrow { white-space: nowrap; max-width: 100%; }

@@ -1,51 +1,53 @@
 @extends('layouts.app')
 
+{{-- /packages: every published package, filtered by region (?type=) and country (?destination=). Survey hero, then a
+     filter bar and the package cards in the goasiantours.com card style. --}}
 @section('content')
-@php $heroImg = ($type?->image) ?: $types->first(fn ($t) => $t->image)?->image; @endphp
 @include('partials.gat.survey-hero', [
-    'image' => $heroImg, 'eyebrow' => null, 'title' => 'Scotland', 'accent' => 'Tour Packages', 'titleAfter' => null,
-    'text' => e('Self drive, chauffeur driven and coach tours. Filter by tour type or destination, then ask for a quote.'), 'trust' => null, 'h1' => true,
+    'image' => $dest?->image ?? $type?->image,
+    'title' => $dest ? $dest->name.' Tour Packages' : ($type ? $type->name.' Tour Packages' : 'Luxury Tour Packages Across Asia'),
+    'text' => 'Private, tailor-made journeys designed around you: hand-picked hotels, expert local guides and seamless travel from the moment you arrive.',
 ])
+@include('partials.gat.consult-strip')
 
-<div class="container-x py-10">
-    <form method="GET" action="{{ route('packages.index') }}" class="card p-4 sm:p-5 grid gap-4 sm:grid-cols-[1fr_1fr_auto] items-end" aria-label="Filter packages">
-        <div>
-            <label for="f-type" class="field-label">Tour type</label>
-            <select id="f-type" name="type" class="field-input">
-                <option value="">All tour types</option>
-                @foreach($types as $t)<option value="{{ $t->slug }}" @selected($type?->id === $t->id)>{{ $t->name }}</option>@endforeach
-            </select>
-        </div>
-        <div>
-            <label for="f-dest" class="field-label">Destination</label>
-            <select id="f-dest" name="destination" class="field-input">
-                <option value="">All destinations</option>
-                @foreach($destinations as $d)<option value="{{ $d->slug }}" @selected($dest?->id === $d->id)>{{ $d->name }}</option>@endforeach
-            </select>
-        </div>
-        <div class="flex gap-2">
-            <button class="btn btn-primary" type="submit">Filter</button>
-            @if($type || $dest)<a class="btn btn-outline" href="{{ route('packages.index') }}">Reset</a>@endif
-        </div>
-    </form>
+<section class="gat-section-grey py-16 sm:py-20" aria-labelledby="list-title">
+    <div class="container-x">
+        @include('partials.gat.title', ['id' => 'list-title', 'ornament' => 'diamond', 'title' => 'Explore Our Packages'])
 
-    <p class="mt-6 text-ink-soft" role="status">{{ $packages->count() }} {{ \Illuminate\Support\Str::plural('package', $packages->count()) }} found</p>
+        <form method="get" action="{{ route('packages.index') }}" class="mx-auto mt-10 flex max-w-3xl flex-wrap items-end justify-center gap-3">
+            <label class="flex min-w-[12rem] flex-1 flex-col text-sm font-bold">Region
+                <select name="type" class="mt-1 border border-ink/20 bg-white px-3 py-2.5 font-normal" onchange="this.form.submit()">
+                    <option value="">All regions</option>
+                    @foreach($types as $t)<option value="{{ $t->slug }}" @selected($type?->id === $t->id)>{{ $t->name }}</option>@endforeach
+                </select>
+            </label>
+            <label class="flex min-w-[12rem] flex-1 flex-col text-sm font-bold">Country
+                <select name="destination" class="mt-1 border border-ink/20 bg-white px-3 py-2.5 font-normal" onchange="this.form.submit()">
+                    <option value="">All countries</option>
+                    @foreach($destinations as $d)<option value="{{ $d->slug }}" @selected($dest?->id === $d->id)>{{ $d->name }}</option>@endforeach
+                </select>
+            </label>
+            <noscript><button class="btn btn-teal">Filter</button></noscript>
+            @if($type || $dest)<a href="{{ route('packages.index') }}" class="btn btn-outline btn-sm">Clear</a>@endif
+        </form>
 
-    @if($packages->isEmpty())
-        <div class="mt-6 card p-8 text-center">
-            <p class="text-lg font-bold">No packages match those filters yet.</p>
-            <p class="mt-2 text-ink-soft">We build trips to order, so tell us what you have in mind.</p>
-            <x-button class="mt-5" @click="$store.modal.show()">Ask for a custom quote</x-button>
-        </div>
-    @else
-        <div class="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            @foreach($packages as $package)<x-package-card :package="$package" :level="2"/>@endforeach
-        </div>
-    @endif
-</div>
-@include('partials.sections.banner')
-@include('partials.sections.why')
-@include('partials.sections.how')
-@include('partials.sections.reviews')
-@include('partials.sections.faq')
+        <p class="mt-8 text-center text-sm text-ink-soft" aria-live="polite">{{ $packages->count() }} {{ \Illuminate\Support\Str::plural('package', $packages->count()) }}</p>
+
+        @if($packages->isNotEmpty())
+            <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                @foreach($packages as $p)<x-gat-package-card :package="$p"/>@endforeach
+            </div>
+        @else
+            <p class="mx-auto mt-8 max-w-xl text-center text-ink-soft">No packages match this filter yet. Tell us where you would like to go and we will design a private journey around you.</p>
+            <p class="mt-6 text-center"><button type="button" class="btn btn-primary" @click="$store.modal.show()">Get Quote</button></p>
+        @endif
+    </div>
+</section>
+
+@include('partials.gat.offer-band')
+@include('partials.gat.standard')
+@include('partials.gat.testimonials', ['testimonials' => $testimonials])
+@include('partials.gat.request-quote')
 @endsection
+
+@section('flush_footer', '1')

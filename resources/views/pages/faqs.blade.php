@@ -1,13 +1,8 @@
 {{-- FAQs, laid out like goasiantours.com/frequently-asked-questions: intro, numbered questions in an accordion.
      Questions: Admin > FAQs ("Shows on" = General). --}}
-@extends('layouts.inner', ['testimonialsOn' => false])
+@extends('layouts.inner', ['heroTitle' => 'Frequently Asked Questions', 'testimonialsOn' => false])
 
 @section('main')
-    <h1 class="text-3xl font-extrabold text-brand-teal sm:text-4xl">Frequently Asked Questions (FAQs)</h1>
-    <div class="gat-prose mt-5">
-        <p>We understand that planning a trip can raise a lot of questions, so we’ve compiled a list of answers to some of the most common inquiries from our travelers.</p>
-        <p>Whether you’re looking for details on our tours, booking process, or inclusions, you’ll find everything you need here. If you can’t find what you’re looking for, feel free to reach out to us directly – we’re happy to help!</p>
-    </div>
     @if($faqs->isEmpty())
         <p class="mt-8 text-ink-soft">Our FAQs are on their way. In the meantime, ask us anything and we will reply personally.</p>
     @else

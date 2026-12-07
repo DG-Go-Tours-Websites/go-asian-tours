@@ -5,7 +5,7 @@ namespace Tests\Feature;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
-/** The header copies goasiantours.com: top bar, then Home, Self Drive, Chauffeur Driven, Coach Tours, About (mega menus of photo cards). */
+/** The header copies goasiantours.com: Home, Destinations and About Us mega menus, FAQs, Contact Us, Get Quote. */
 class MainMenuTest extends TestCase
 {
     use RefreshDatabase;
@@ -14,22 +14,18 @@ class MainMenuTest extends TestCase
     {
         $this->seedContent();
         $html = $this->get('/about')->assertOk()->getContent();
-
-        $desktop = substr($html, strpos($html, 'aria-label="Main"'), 20000);
-        $order = array_map(fn ($l) => strpos($desktop, $l), ['>Home</a>', '>Self Drive</a>', '>Chauffeur Driven</a>', '>Coach Tours</a>', '>About</a>']);
+        $desktop = substr($html, strpos($html, 'aria-label="Main"'), 30000);
+        $order = array_map(fn ($l) => strpos($desktop, $l), ['>Home</a>', '>Destinations', '>About Us', '>FAQs</a>', '>Contact Us</a>']);
         $this->assertSame($order, array_values(array_filter($order, 'is_int')), 'every item is there');
-        $sorted = $order; sort($sorted);
+        $sorted = $order;
+        sort($sorted);
         $this->assertSame($sorted, $order, 'in the source order');
-
-        foreach (['mega-self', 'mega-chauffeur', 'mega-coach', 'mega-about'] as $id) {
+        foreach (['mega-destinations', 'mega-about'] as $id) {
             $this->assertStringContainsString('id="'.$id.'"', $html);
         }
-        foreach (['Scotland Tours', 'England Tours', 'Wales Tours', 'Private Escorted Tours', 'Scotland and Ireland Tours', 'Meet The Team', 'Terms and Conditions'] as $card) {
-            $this->assertStringContainsString($card, $html);
+        foreach (['Japan', 'Thailand', 'Vietnam', 'Singapore', 'Who We Are', 'Meet Our Team', 'Terms and Conditions', 'Get Quote'] as $item) {
+            $this->assertStringContainsString($item, $html);
         }
-        // top bar: contact details from Site settings and the two call-to-actions
-        $this->assertStringContainsString('Get $1,000 Off', $html);
-        $this->assertStringContainsString('Start Your Adventure', $html);
         $this->assertMatchesRegularExpression('#id="mobile-menu".*?>Home</a>#s', $html);
     }
 }

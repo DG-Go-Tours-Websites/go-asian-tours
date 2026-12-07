@@ -10,93 +10,69 @@ use App\Support\Html;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
-/** Pages copied from goasiantours.com: landing pages (typed sections), content pages, source URL redirects. */
+/** Content copied from goasiantours.com: content pages, the Why Us page and the source URL redirects. */
 class SourcePagesTest extends TestCase
 {
     use RefreshDatabase;
-
-    private function landing(string $key, ?string $slug, array $sections): Page
-    {
-        return Page::create(['key' => $key, 'slug' => $slug, 'template' => 'landing', 'title' => 'Test landing', 'seo_title' => 'Test landing', 'meta_description' => 'Test', 'data' => ['sections' => $sections]]);
-    }
-
-    public function test_landing_page_renders_its_sections_and_packages_in_order(): void
-    {
-        $this->seedContent();
-        [$a, $b] = Package::published()->take(2)->get()->all();
-        $this->landing('landing-honeymoon', 'honeymoon', [
-            ['type' => 'hero', 'title' => 'Find the best value', 'accent' => 'Scotland Honeymoon Tours.', 'text' => 'Extraordinary experiences.', 'trust' => ['5.0 · 246+ reviews']],
-            ['type' => 'packages', 'title' => 'Hand-Picked Journeys for', 'accent' => 'the Two of You.', 'packages' => [$b->slug, $a->slug, 'no-such-package']],
-            ['type' => 'faq', 'items' => [['Can you make our honeymoon extra special?', 'That’s our favorite thing to do.']]],
-            ['type' => 'steps', 'title' => 'Three steps to', 'accent' => 'your dream honeymoon.', 'items' => [['Share Your Vision', 'x'], ['Perfect Your Itinerary', 'y'], ['Arrive & Celebrate', 'z']]],
-            ['type' => 'no-such-section'],
-        ]);
-
-        $this->get('/honeymoon')->assertOk()
-            ->assertSee('<h1 id="hero-title"', false)->assertSee('Scotland Honeymoon Tours.')->assertSee('Would you like to visit')
-            ->assertSeeInOrder([$b->title, $a->title])
-            ->assertSee('Can you make our honeymoon extra special?')->assertSee('"@type":"FAQPage"', false)
-            ->assertSee('Step 01/03')->assertSee('Arrive &amp; Celebrate', false);
-    }
-
-    public function test_tour_type_page_uses_its_copied_landing_page(): void
-    {
-        $this->seedContent();
-        $this->get('/tours/self-drive')->assertOk()->assertDontSee('The Open Road,');
-        $this->landing('tour-self-drive', null, [['type' => 'hero', 'title' => 'The Open Road,', 'accent' => 'on a Self-Drive Tour.']]);
-        $this->get('/tours/self-drive')->assertOk()->assertSee('The Open Road,')->assertSee('on a Self-Drive Tour.');
-    }
 
     public function test_content_page_shows_its_text_headline_and_listed_packages(): void
     {
         $this->seedContent();
         $p = Package::published()->first();
-        Page::create(['key' => 'src-england', 'slug' => 'england', 'template' => 'content', 'title' => 'England Tours | Packages',
-            'content' => '<h2>Self-Drive England Vacations</h2><p>Discover the timeless beauty of England.</p>',
-            'data' => ['hero' => ['Find the best value vacation', 'Trip To England'], 'packages' => [$p->slug]]]);
+        Page::create(['key' => 'src-test', 'slug' => 'bespoke-travel', 'template' => 'content', 'title' => 'Bespoke Travel',
+            'content' => '<h2>Bespoke Journeys Across Asia</h2><p>Every journey is designed with intention.</p>',
+            'data' => ['packages' => [$p->slug]]]);
 
-        $this->get('/england')->assertOk()
-            ->assertSee('Trip To England')->assertSee('<h1 class="text-3xl font-extrabold leading-tight text-brand-teal sm:text-4xl">Self-Drive England Vacations</h1>', false)
-            ->assertSee('Discover the timeless beauty of England.')->assertSee($p->title)->assertSee('More reasons to choose us')->assertSee('Contact Us');
+        $this->get('/bespoke-travel')->assertOk()->assertSee('<h1 id="page-title"', false)->assertSee('Bespoke Journeys Across Asia')
+            ->assertSee('Every journey is designed with intention.')->assertSee($p->title);
         $this->get('/no-such-page')->assertNotFound();
-        $this->get('/sitemap.xml')->assertOk()->assertSee(url('/england'));
+        $this->get('/sitemap.xml')->assertOk()->assertSee(url('/bespoke-travel'));
+    }
+
+    public function test_why_us_page_has_the_five_steps(): void
+    {
+        $this->seedContent();
+        $this->get('/why-us')->assertOk()->assertSee('A seamless 5-step process')->assertSee('Explore &amp; Get Inspired', false)
+            ->assertSee('Travel in Style &amp; Comfort', false)->assertSee('Our seamless process');
     }
 
     public function test_source_urls_redirect_to_the_copied_pages(): void
     {
         $this->seedContent();
         $p = Package::published()->first();
-        $post = Post::published()->first();
+        $post = Post::create(['title' => 'A Guide', 'slug' => 'a-guide', 'body' => '<p>Text</p>', 'is_published' => true, 'published_at' => now()->subDay()]);
 
         $this->get('/about-us')->assertRedirect(route('about'))->assertStatus(301);
         $this->get('/contact-us')->assertRedirect(route('contact'));
-        $this->get('/frequently-asked-questions')->assertRedirect(route('faqs'));
-        $this->get('/travel-agents')->assertRedirect(route('team'));
-        $this->get('/blogs')->assertRedirect(route('blog.index'));
-        $this->get('/selfdrive')->assertRedirect(route('tours.show', 'self-drive'));
-        $this->get('/coach-tours')->assertRedirect(route('tours.show', 'coach-tours'));
+        $this->get('/testimonial')->assertRedirect(route('testimonials'));
+        $this->get('/meet-the-team')->assertRedirect(route('team'));
+        $this->get('/articles')->assertRedirect(route('blog.index'));
+        $this->get('/blog')->assertRedirect(route('blog.index'));
+        $this->get('/japan')->assertRedirect(route('destinations.show', 'japan'));
+        $this->get('/philippines')->assertRedirect(route('destinations.show', 'philippines'));
         $this->get('/package/'.$p->slug)->assertRedirect(route('packages.show', $p->slug));
-        $this->get('/2026/02/05/'.$post->slug)->assertRedirect(route('blog.show', $post->slug));
+        $this->get('/'.$post->slug)->assertRedirect(route('blog.show', $post->slug))->assertStatus(301);
+        $this->get('/2025/08/05')->assertRedirect(route('blog.index'));
         $this->get('/admin')->assertRedirect(); // the /{slug} page route never shadows the admin
     }
 
-    public function test_package_outside_scotland_renders_without_a_destination(): void
+    public function test_package_without_a_country_still_renders(): void
     {
         $this->seedContent();
-        $pkg = Package::create(['tour_type_id' => TourType::first()->id, 'destination_id' => null, 'region' => 'england', 'title' => 'Icons of England (6 Days)',
-            'slug' => 'icons-of-england', 'nights' => 5, 'is_published' => true, 'description' => '<p>London and southern England.</p>',
-            'itinerary' => [['title' => 'HISTORIC LONDON', 'body' => 'Tower of London.', 'images' => []]],
-            'overnights' => [['place' => 'London', 'nights' => 5]], 'inclusions' => ['Daily Breakfast'], 'highlights' => ['See the Crown Jewels.']]);
+        $pkg = Package::create(['tour_type_id' => TourType::first()->id, 'destination_id' => null, 'title' => 'Grand Asia Journey',
+            'slug' => 'grand-asia-journey', 'nights' => 5, 'is_published' => true, 'description' => '<p>Several countries.</p>',
+            'itinerary' => [['title' => 'ARRIVAL', 'body' => 'Welcome.', 'images' => []]],
+            'overnights' => [['place' => 'Bangkok', 'nights' => 5]], 'inclusions' => ['Daily Breakfast']]);
 
-        $this->get($pkg->url())->assertOk()->assertSee('Icons of England (6 Days)')->assertSee('Day 1: HISTORIC LONDON')
-            ->assertSee('London – 5 Nights')->assertSee('Daily Breakfast')->assertSee('See the Crown Jewels.')->assertSee('Get a quote for this trip');
-        $this->get('/packages')->assertOk()->assertSee('Icons of England');
+        $this->get($pkg->url())->assertOk()->assertSee('Grand Asia Journey')->assertSee('ARRIVAL')
+            ->assertSee('Bangkok')->assertSee('Daily Breakfast');
+        $this->get('/packages')->assertOk()->assertSee('Grand Asia Journey');
     }
 
     public function test_sanitiser_keeps_site_hosted_images_only(): void
     {
-        $html = Html::clean('<figure><img src="/storage/media/x-1280.webp" alt="A loch" width="1280" height="720" onerror="alert(1)"></figure><img src="https://evil.example/x.png">');
-        $this->assertStringContainsString('<img src="/storage/media/x-1280.webp" alt="A loch" width="1280" height="720">', $html);
+        $html = Html::clean('<figure><img src="/storage/media/x-1280.webp" alt="A temple" width="1280" height="720" onerror="alert(1)"></figure><img src="https://evil.example/x.png">');
+        $this->assertStringContainsString('<img src="/storage/media/x-1280.webp" alt="A temple" width="1280" height="720">', $html);
         $this->assertStringNotContainsString('evil.example', $html);
         $this->assertStringNotContainsString('onerror', $html);
     }

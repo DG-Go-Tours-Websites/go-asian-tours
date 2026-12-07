@@ -55,7 +55,7 @@ class GhlPayloadBuilder
         return array_filter($v, fn ($x) => $x !== null && $x !== '');
     }
 
-    /** Which form on which page, e.g. "Hero quiz (/)" or "Package enquiry (/packages/isle-of-skye-chauffeur)". */
+    /** Which form on which page, e.g. "Hero quiz (/)" or "Package enquiry (/package/spirits-meets-skyline)". */
     public function formSource(Enquiry $e): string
     {
         $path = $e->page_url ? (parse_url($e->page_url, PHP_URL_PATH) ?: '/') : null;
@@ -75,22 +75,19 @@ class GhlPayloadBuilder
             return $types[$slug] ?? null;
         }
 
-        $answer = mb_strtolower($e->quiz_answers['travel_style'] ?? '');
+        // Leads are grouped by region (East Asia, Southeast Asia, South Asia & the Himalayas): from the country page,
+        // the survey's destination answer, or a "Plan your Japan journey" style pre-fill.
+        $regions = \Database\Seeders\CatalogSeeder::regionForCountry();
         $path = $e->page_url ? trim((string) parse_url($e->page_url, PHP_URL_PATH), '/') : '';
-        $slug = match (true) {
-            str_contains($answer, 'driving yourself') => 'self-drive',
-            str_contains($answer, 'guide driving') => 'chauffeur-driven',
-            str_contains($answer, 'coach') => 'coach-tours',
-            default => null,
-        };
-        // the tour card buttons pre-fill "Interested in: Self Drive." / "Question about Self Drive: "
-        $slug ??= $types->search(fn ($name) => preg_match('/^(Interested in|Question about):? '.preg_quote($name, '/').'\b/i', (string) $e->special_request) === 1) ?: null;
-        $slug ??= match ($path) {
-            'tours/self-drive', 'selfdrive' => 'self-drive',
-            'tours/chauffeur-driven', 'chauffeur-driven' => 'chauffeur-driven',
-            'tours/coach-tours', 'coach-tours', 'scotland-coach-tours' => 'coach-tours',
-            default => null,
-        };
+        if (preg_match('~^(?:destinations|tours)/([a-z0-9-]+)~', $path, $m)) {
+            $slug = $regions[$m[1]] ?? ($types->has($m[1]) ? $m[1] : null);
+            if ($slug) {
+                return $types[$slug] ?? null;
+            }
+        }
+        $country = \Illuminate\Support\Str::slug((string) ($e->quiz_answers['destination'] ?? ''));
+        $slug = $regions[$country] ?? null;
+        $slug ??= collect($regions)->first(fn ($r, $c) => preg_match('/\b'.preg_quote(str_replace('-', ' ', $c), '/').'\b/i', (string) $e->special_request) === 1);
 
         return $slug ? ($types[$slug] ?? null) : null;
     }

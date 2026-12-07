@@ -14,7 +14,7 @@
     <meta name="description" content="{{ $seo['description'] }}">
     <link rel="canonical" href="{{ $seo['canonical'] }}">
     @if($seo['noindex'])<meta name="robots" content="noindex, follow">@else<meta name="robots" content="index, follow, max-image-preview:large">@endif
-    <meta name="theme-color" content="#072F47">
+    <meta name="theme-color" content="#263E41">
 
     <meta property="og:site_name" content="{{ $site['brand_name'] }}">
     <meta property="og:type" content="{{ $seo['type'] }}">
@@ -30,13 +30,13 @@
     @if($faviconMedia)
         <link rel="icon" href="{{ $faviconMedia->url(min($faviconMedia->widths)) }}" type="image/webp">
     @else
-        {{-- the goasiantours.com favicon (saltire shield), copied 2026-11-30 --}}
+        {{-- the goasiantours.com favicon, copied 2026-12-07 --}}
         <link rel="icon" href="{{ asset('images/site/favicon.png') }}" type="image/png">
         <link rel="apple-touch-icon" href="{{ asset('images/site/favicon.png') }}">
     @endif
 
     @foreach(\App\Support\Seo::fontPreloads() as $font)
-        <link rel="preload" href="{{ $font }}" as="font" type="font/woff2" crossorigin>
+        <link rel="preload" href="{{ $font }}" as="font" type="font/{{ str_ends_with($font, '.woff2') ? 'woff2' : 'woff' }}" crossorigin>
     @endforeach
     @stack('head')
     @php $inlineCss = \App\Support\Assets::inlineCss(); @endphp

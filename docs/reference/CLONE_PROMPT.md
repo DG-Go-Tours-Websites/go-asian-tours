@@ -108,11 +108,11 @@ You are building **<<BRAND NAME, e.g. Go Greece Tours>>**, a Google Ads landing-
 
 - Rename `config/goasian.php` and every `goasian.` reference to the new brand; brand name, legal company name, domain; `.env` (`APP_NAME`, `APP_URL`, new database, new `APP_KEY` via `php artisan key:generate`).
 - Logo mark and wordmark, favicon, colours and fonts in `resources/css/app.css` (and the font preload list in `Seo::fontPreloads()`).
-- The decorative country map component (`scotland-map` here): new outline and route for the new country.
+- Section ornaments, partner logos and the icon sets in `public/images/site` (here copied from goasiantours.com).
 - Seeders, migrations that add data, and seed images: tour types, destinations, packages, posts, FAQs, quiz options (budget currency), team, partners, how-it-works, reasons-why, `credits.json`, `ImageSeeder::ALT`.
-- Hero and band photos/videos in `public/videos/` and `database/seed-images/`.
-- All copy and SEO titles: `grep -ri "scotland\|scottish\|skye\|edinburgh\|highland\|whisky"` in `resources/`, `database/`, `app/`, `tests/`.
-- Most country content lives in one file, `database/seeders/data/scotland.php` (plus `data/page-faqs.php`, `ContentSeeder`, `PagesSeeder`, `TourTypeFaqSeeder`): replace those for the new country.
+- Hero and band photos in `database/seed-images/` (`gat-*` stems here).
+- All copy and SEO titles: `grep -ri "asia\|asian\|japan\|thailand\|vietnam\|singapore"` (the previous brand's words) in `resources/`, `database/`, `app/`, `tests/`.
+- The catalogue lives in `database/seeders/data/asia.php` (regions, countries, travel styles), the copied content in `database/seeders/data/source/*.json` (loaded by `php artisan source:import`), plus `PagesSeeder`, `QuizSeeder` and the copy in `resources/views/partials/gat/*` and `home.blade.php`: replace those for the new brand.
 - Terms, Privacy and the consent wording: legal review for the new company and country; bump the terms version.
 - New GHL sub-account/location, new Google Sheet and Apps Script (new token), new reCAPTCHA keys for the new domain, new GTM container and Google Ads conversion, new notification email.
 - New hosting details in `.deploy.env` and `DEPLOYMENT.md`.

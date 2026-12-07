@@ -1,8 +1,10 @@
-{{-- Full-width photo hero with the red-framed survey, as on every goasiantours.com page (home, landing and inner pages).
-     Vars: $image (media path), $eyebrow, $title, $accent, $titleAfter, $text, $trust (array), $h1 (bool, default true) --}}
+{{-- Photo hero with the survey, as on the goasiantours.com country pages: centred uppercase headline, the intro text, a copper
+     "Complete the survey" box and the white survey card. Used by the country, package list, region and travel style pages.
+     Vars: $image (media path), $title (the page h1), $text (plain text, optional), $h1 (bool, default true).
+     The source's trust badges (10,000+ travelers, since 2010) are not shown until confirmed; the Google rating shows only when
+     switched on with the real rating in Admin > Site settings. --}}
 @php
-    $heroMedia = \App\Models\Media::forPath($image ?? null) ?? \App\Models\Media::byStem('gat-hero');
-    $trust = $trust ?? ['4.9 · 207+ Reviews', 'Fully Protected', 'Local Scottish Experts'];
+    $heroMedia = \App\Models\Media::forPath($image ?? null) ?? \App\Models\Media::byStem('gat-hero-1');
     $tag = ($h1 ?? true) ? 'h1' : 'h2';
 @endphp
 @if($heroMedia)
@@ -11,25 +13,14 @@
     @endpush
 @endif
 {{-- Phones: content starts right under the header, the long text is hidden and the title is smaller, so the survey shows without scrolling --}}
-<section class="relative isolate flex overflow-hidden pb-10 pt-[5.25rem] text-center text-white sm:min-h-[44rem] sm:items-center sm:pb-14 sm:pt-36 lg:pt-40" aria-labelledby="hero-title">
+<section class="relative isolate overflow-hidden pb-10 pt-[5.25rem] text-center text-white sm:pb-14 sm:pt-32 lg:pt-36" aria-labelledby="hero-title">
     @if($heroMedia)<x-picture :path="$heroMedia->path" priority hires sizes="100vw" class="absolute inset-0 -z-20 h-full w-full object-cover"/>@endif
-    <div class="absolute inset-0 -z-10 bg-[#0b2438]/60" aria-hidden="true"></div>
-    <div class="container-x max-w-6xl">
-        @if(! empty($eyebrow))<p class="gat-eyebrow on-dark justify-center"><span class="dot"></span>{{ $eyebrow }}</p>@endif
-        <{{ $tag }} id="hero-title" class="mt-3 text-[1.6rem] font-extrabold leading-[1.1] tracking-tight sm:mt-5 sm:text-5xl lg:text-[3.4rem]">
-            {{ $title }}
-            @if(! empty($accent))<span class="mt-1 block font-normal italic"><span class="underline decoration-brand-copper decoration-2 underline-offset-[0.2em]">{{ $accent }}</span></span>@endif
-            @if(! empty($titleAfter))<span class="mt-1 block">{{ $titleAfter }}</span>@endif
-        </{{ $tag }}>
-        @if(! empty($text))<p class="mx-auto mt-6 hidden max-w-2xl text-base leading-relaxed text-white/95 sm:block sm:text-lg">{!! $text !!}</p>@endif
-        <p class="mx-auto mt-3 max-w-xs text-[0.9rem] font-extrabold italic leading-snug sm:mt-6 sm:max-w-none sm:text-xl">Complete The Survey Below For Exclusive Access To Our Top Package Deals</p>
-        <div class="mx-auto mt-4 max-w-2xl text-left sm:mt-5"><x-hero-survey/></div>
-        @if($trust)
-            <ul class="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-[0.72rem] sm:mt-8 font-bold uppercase tracking-wide max-sm:grid max-sm:grid-cols-3 max-sm:items-start max-sm:gap-x-2 max-sm:text-[0.6rem] max-sm:tracking-normal max-sm:[&>li]:flex-col max-sm:[&>li]:gap-1">
-                @foreach($trust as $n => $t)
-                    <li class="inline-flex items-center gap-1.5 {{ $n ? 'sm:border-l sm:border-white/30 sm:pl-6' : '' }}"><x-icon :name="['star', 'shield', 'pin'][$n % 3]" class="size-4 text-brand-copper"/> {{ $t }}</li>
-                @endforeach
-            </ul>
-        @endif
+    <div class="absolute inset-0 -z-10 bg-brand-pine-dark/55" aria-hidden="true"></div>
+    <div class="container-x max-w-4xl">
+        <{{ $tag }} id="hero-title" class="uppercase text-white text-[1.9rem] leading-tight sm:text-5xl">{{ $title }}</{{ $tag }}>
+        @if(! empty($text))<p class="mx-auto mt-4 hidden max-w-3xl text-[0.95rem] leading-relaxed text-white/95 sm:block">{{ $text }}</p>@endif
+        <p class="mx-auto mt-4 max-w-md bg-brand-copper px-5 py-3 font-bold uppercase leading-snug tracking-wide sm:mt-7 sm:text-[0.95rem]">Complete the survey below for exclusive access to our top package deals</p>
+        <div class="mx-auto mt-5 max-w-xl text-left"><x-hero-survey/></div>
+        <x-google-rating class="mt-6"/>
     </div>
 </section>

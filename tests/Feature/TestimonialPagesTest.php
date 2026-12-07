@@ -24,58 +24,57 @@ class TestimonialPagesTest extends TestCase
     {
         $this->seedContent();
         Testimonial::query()->delete();
-        $skye = Destination::where('slug', 'isle-of-skye')->firstOrFail();
+        $japan = Destination::where('slug', 'japan')->firstOrFail();
         $type = TourType::where('is_active', true)->firstOrFail();
         $style = TravelStyle::where('is_active', true)->firstOrFail();
 
         $this->review('General review text.');
-        $this->review('Isle of Skye review text.', ['destination_id' => $skye->id]);
+        $this->review('Japan review text.', ['destination_id' => $japan->id]);
         $this->review('Tour type review text.', ['tour_type_id' => $type->id]);
         $this->review('Style review text.', ['travel_style_id' => $style->id]);
 
-        $this->get('/destinations/isle-of-skye')->assertOk()->assertSee('Isle of Skye review text.')->assertSee('What travelers say about Isle of Skye')
+        $this->get('/destinations/japan')->assertOk()->assertSee('Japan review text.')
             ->assertDontSee('General review text.')->assertDontSee('Style review text.');
-        $this->get(route('tours.show', $type->slug))->assertOk()->assertSee('Tour type review text.')->assertDontSee('General review text.')->assertDontSee('Isle of Skye review text.');
+        $this->get(route('tours.show', $type->slug))->assertOk()->assertSee('Tour type review text.')->assertDontSee('General review text.')->assertDontSee('Japan review text.');
         $this->get(route('travel-styles.show', $style->slug))->assertOk()->assertSee('Style review text.')->assertDontSee('General review text.');
 
-        foreach (['/', '/packages', '/destinations'] as $url) {
-            $this->get($url)->assertOk()->assertSee('General review text.')->assertDontSee('Isle of Skye review text.')->assertDontSee('Style review text.');
+        foreach (['/', '/packages'] as $url) {
+            $this->get($url)->assertOk()->assertSee('General review text.')->assertDontSee('Japan review text.')->assertDontSee('Style review text.');
         }
 
         // A destination with no reviews of its own falls back to the general ones, with the normal heading.
-        $other = Destination::where('is_active', true)->where('id', '!=', $skye->id)->firstOrFail();
-        $this->get(route('destinations.show', $other->slug))->assertOk()->assertSee('General review text.')->assertDontSee('Isle of Skye review text.')
-            ->assertDontSee('What travelers say about '.$other->name);
+        $other = Destination::where('is_active', true)->where('id', '!=', $japan->id)->firstOrFail();
+        $this->get(route('destinations.show', $other->slug))->assertOk()->assertSee('General review text.')->assertDontSee('Japan review text.');
     }
 
     public function test_general_pages_show_every_review_when_none_are_general(): void
     {
         $this->seedContent();
         Testimonial::query()->delete();
-        $this->review('Only a Isle of Skye review.', ['destination_id' => Destination::where('slug', 'isle-of-skye')->value('id')]);
+        $this->review('Only a Japan review.', ['destination_id' => Destination::where('slug', 'japan')->value('id')]);
 
-        $this->get('/')->assertOk()->assertSee('Only a Isle of Skye review.');
+        $this->get('/')->assertOk()->assertSee('Only a Japan review.');
     }
 
     public function test_admin_can_tie_a_review_to_a_destination_tour_type_and_style(): void
     {
         $this->seedContent();
         $admin = AdminUser::create(['name' => 'A', 'email' => 'a@example.com', 'password' => 'correct-horse-battery']);
-        $skye = Destination::where('slug', 'isle-of-skye')->firstOrFail();
+        $japan = Destination::where('slug', 'japan')->firstOrFail();
 
-        $this->actingAs($admin, 'admin')->get('/admin/testimonials/create')->assertOk()->assertSee('What is this review about?')->assertSee($skye->name);
+        $this->actingAs($admin, 'admin')->get('/admin/testimonials/create')->assertOk()->assertSee('What is this review about?')->assertSee($japan->name);
 
         $this->actingAs($admin, 'admin')->post('/admin/testimonials', [
-            'name' => 'Real Guest', 'quote' => 'Loved Isle of Skye.', 'destination_id' => $skye->id, 'tour_type_id' => '', 'travel_style_id' => '', 'is_active' => '1',
+            'name' => 'Real Guest', 'quote' => 'Loved Japan.', 'destination_id' => $japan->id, 'tour_type_id' => '', 'travel_style_id' => '', 'is_active' => '1',
         ])->assertRedirect('/admin/testimonials');
 
         $t = Testimonial::where('name', 'Real Guest')->firstOrFail();
-        $this->assertSame($skye->id, $t->destination_id);
+        $this->assertSame($japan->id, $t->destination_id);
         $this->assertNull($t->tour_type_id);
-        $this->actingAs($admin, 'admin')->get('/admin/testimonials')->assertOk()->assertSee($skye->name);
+        $this->actingAs($admin, 'admin')->get('/admin/testimonials')->assertOk()->assertSee($japan->name);
 
         // Clearing the dropdown makes it general again.
-        $this->actingAs($admin, 'admin')->put("/admin/testimonials/{$t->id}", ['name' => 'Real Guest', 'quote' => 'Loved Isle of Skye.', 'destination_id' => '', 'is_active' => '1'])->assertRedirect();
+        $this->actingAs($admin, 'admin')->put("/admin/testimonials/{$t->id}", ['name' => 'Real Guest', 'quote' => 'Loved Japan.', 'destination_id' => '', 'is_active' => '1'])->assertRedirect();
         $this->assertNull($t->fresh()->destination_id);
 
         $this->actingAs($admin, 'admin')->post('/admin/testimonials', ['name' => 'X', 'quote' => 'Y', 'destination_id' => 99999])->assertSessionHasErrors('destination_id');

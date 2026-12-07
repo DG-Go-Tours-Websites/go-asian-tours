@@ -1,241 +1,232 @@
 # Content sources (goasiantours.com)
 
-Content mode 2 (copy an existing website). Source: https://goasiantours.com/ (WordPress + Elementor), read through its public REST API and pages on 2026-11-30. Text is copied as written (only HTML entities, whitespace and page-builder markup were normalised). Photos are reused with the owner's confirmation (2026-11-30: the company holds the rights). Extracted data: `database/seeders/data/source/{packages,posts,pages}.json`; scripts: `scripts/source-import/*.mjs`.
+Content mode 2 (copy an existing website). Source: https://goasiantours.com/ (WordPress + Elementor), read on 2026-12-07 through its public pages and REST API by `scripts/source-import/*`. Text is copied as written (only HTML entities, whitespace and page-builder markup were normalised). Photos are the company's own; the owner confirmed the rights to the text and images (2026-12-07).
 
-Decisions (owner, 2026-11-30): copy all 46 packages (incl. Ireland, England, Wales, Britain), all 94 blog posts, skip the 151 `pmt_package` custom client itineraries. Then (same day): copy the design and content of all internal pages too.
+Mapping (approved by the owner, 2026-12-07): the three regions are the tour types, the 19 countries are destinations, the theme categories are travel styles, all 116 packages keep their slugs, the 56 articles become travel guides. Skipped: `/test/`, `/coming-soon/`, `/refined-japan/` (an old page with no content of its own). Not copied: tracking codes, analytics IDs, chat widget, newsletter form, third-party account details.
 
-## How the internal pages were copied (2026-11-30)
-The header and footer stay the new goasiantours.com home-page design on every page (the source's older inner pages still use its previous header/footer). Page bodies were rebuilt in this codebase in three templates:
-- **Landing pages** (the source's new design: hero + survey, stats band, intro, package grid, "Want a fully customized...", dark "Why travellers choose...", With us vs Doing it yourself, FAQ, reviews, features, three journeys, how it works, organizer discount, early-bird): `selfdrive`, `chauffeur-driven`, `coach-tours` (shown at `/tours/{type}`, page keys `tour-*`) and `/honeymoon`, `/luxury-tours`, `/private-tours`, `/escorted-tours`, `/group-tours`, `/small-group-tours`, `/scotland-coach-tours`, `/scotland-and-ireland-tours`. The copy was transcribed section by section into `database/seeders/data/source/landings/{slug}.php` (one typed section per block; photos as `src:YYYY/MM/file`). View: `landing/show.blade.php` + `landing/sections/{type}.blade.php`.
-- **Content pages** (the source's older layout: survey hero "Find the best value vacation / Trip to Scotland", text column + "More reasons to choose us" sidebar, packages, testimonials, Contact Us Today): England, Wales, England/Wales chauffeur driven, Private Escorted, Large/Small Group, Discover Scotland, the older itinerary pages (Signature Scotland, Scottish Dream ...), Solo / Senior / Women tours, the two $1,000-off deal pages, the Ireland golf/guide pages. Extracted with `php scripts/source-import/extract-page-content.php` into `page-content.json` (main column only; hero, sidebar, testimonial carousels, Google widget, "Contact Us Today" and buttons are dropped because the site renders them) and served at `/{slug}` by `pages/content.blade.php` (layout `layouts/inner.blade.php`).
-- **Own pages restyled to the source layout**: About (text from /about-us), Contact (/contact-us), FAQs (the 15 questions from /frequently-asked-questions), Testimonials (/testimonial: Google reviews + cards), Meet Our Team (/travel-agents: 12 consultants with their "See more" bios), Terms, Privacy, Blog index (/blogs) and posts, package pages (/package/*: day accordion with two photos per day, Highlights / Overnights / Package Includes tabs; day photos re-read per day by `extract-day-images.mjs`).
-- Source URLs redirect (301) here: `/about-us`, `/contact-us`, `/frequently-asked-questions`, `/testimonial`, `/guest-reviews-ratings`, `/travel-agents`, `/blogs`, `/selfdrive`, `/chauffeur-driven`, `/coach-tours`, `/package/{slug}`, `/YYYY/MM/DD/{post}`.
-- `php artisan source:import` loads all of it (and downloads the photos once into `storage/app/source-cache`). Not copied: the Elementor pop-ups (quote forms are our own), test/old/thank-you pages, the "N people booked this month" counters, the per-package "5.0 · N customer reviews" lines, the Google Maps iframe (a link instead).
+## Files and commands
+- Extracted data: `database/seeders/data/source/destinations.json` (16 country pages), `packages.json` (116), `posts.json` (56), `page-content.json` (Terms, Privacy, 16 FAQs, 8 team members, 92 reviews).
+- Scripts: `extract-asia-destinations.mjs`, `extract-asia-packages.mjs` (+ `-lib`), `extract-asia-pages.mjs`, `extract-posts.mjs`, `fetch-design-images.php` (the 29 design photos `gat-*` into `database/seed-images`).
+- Load: `php artisan source:import` (idempotent; `--refresh` overwrites, `--only=...`, `--no-images`). Photos are downloaded once into Media (`media.original_name` = `src:YYYY/MM/file`).
+- Home, About, Why Us and the shared sections (consult strip, the GoAsianTours difference, the GoAsianTours Standard, offer band, Our Story, gallery, partners, request a quote) were transcribed into the Blade views and `PagesSeeder`.
 
-## Packages (47)
-| Package | Source | Tour type | Days | Price (was / from) |
+## Pages
+| Page here | Source |
+|---|---|
+| `/` | https://goasiantours.com/ |
+| `/about` | https://goasiantours.com/about-us/ |
+| `/why-us` | https://goasiantours.com/why-us/ |
+| `/meet-our-team` | https://goasiantours.com/meet-the-team/ |
+| `/testimonials` | https://goasiantours.com/testimonial/ |
+| `/faqs` | https://goasiantours.com/faqs/ |
+| `/contact` | https://goasiantours.com/contact-us/ |
+| `/destinations` | https://goasiantours.com/destinations/ |
+| `/guides` | https://goasiantours.com/articles/ |
+| `/terms-and-conditions` | https://goasiantours.com/terms-and-conditions/ |
+| `/privacy-policy` | https://goasiantours.com/privacy-policy/ |
+
+## Redirects (301, `routes/web.php`)
+/about-us -> /about, /contact-us -> /contact, /testimonial -> /testimonials, /meet-the-team -> /meet-our-team, /articles and /blog -> /guides, /japan and /philippines (older single-country pages) -> /destinations/{country}, /package/{slug} -> /packages/{slug}, /YYYY/MM/DD -> /guides, /{article-slug} -> /guides/{article-slug} (`PageController@show`).
+
+## Countries (19)
+| Country | Source |
+|---|---|
+| Japan | https://goasiantours.com/destinations/japan/ |
+| China | https://goasiantours.com/destinations/china/ |
+| South Korea | no country page on the source (listed in its menus/packages only) |
+| Taiwan | no country page on the source (listed in its menus/packages only) |
+| Mongolia | https://goasiantours.com/destinations/mongolia/ |
+| Tibet | no country page on the source (listed in its menus/packages only) |
+| the | https://goasiantours.com/destinations/thailand/ |
+| Vietnam | https://goasiantours.com/destinations/vietnam/ |
+| Singapore | https://goasiantours.com/destinations/singapore/ |
+| Malaysia | https://goasiantours.com/destinations/malaysia/ |
+| Indonesia | https://goasiantours.com/destinations/indonesia/ |
+| Philippines | https://goasiantours.com/destinations/philippines/ |
+| Laos | https://goasiantours.com/destinations/laos/ |
+| Cambodia | https://goasiantours.com/destinations/cambodia/ |
+| India | https://goasiantours.com/destinations/india/ |
+| Sri Lanka | https://goasiantours.com/destinations/sri-lanka/ |
+| nepal | https://goasiantours.com/destinations/nepal/ |
+| Bhutan | https://goasiantours.com/destinations/bhutan/ |
+| Maldives | https://goasiantours.com/destinations/maldives/ |
+
+## Packages (116)
+| Package | Source | Countries | Duration | From |
 |---|---|---|---|---|
-| Icons of England | https://goasiantours.com/package/icons-of-england/ | coach-tours, england, wales | 6 | none on source |
-| A Grand British Journey | https://goasiantours.com/package/a-grand-british-journey/ | coach-tours, england, wales | 13 | none on source |
-| Royal England | https://goasiantours.com/package/royal-england/ | coach-tours, england, wales | 8 | none on source |
-| Timeless England | https://goasiantours.com/package/timeless-england-3/ | coach-tours, england, wales | 9 | none on source |
-| An Immersive English Escape | https://goasiantours.com/package/an-immersive-english-escape/ | coach-tours, england, wales | 14 | none on source |
-| Timeless Britain | https://goasiantours.com/package/timeless-britain/ | coach-tours, england, wales | 10 | none on source |
-| Grand Tour of Britain & Ireland | https://goasiantours.com/package/grand-tour-of-britain-ireland/ | coach-tours, england, wales | 14 | none on source |
-| Scenic Britain: Castles, Countryside & Culture | https://goasiantours.com/package/scenic-britain-castles-countryside-culture/ | coach-tours, england, wales | 7 | none on source |
-| A Journey Through Britain | https://goasiantours.com/package/a-journey-through-britain/ | coach-tours, england, wales | 9 | none on source |
-| Scottish Explorer | https://goasiantours.com/package/scottish-explorer/ | coach-tours, scotland-tours | 5 | none on source |
-| Scottish Dreamscape | https://goasiantours.com/package/scottish-dreamscape/ | coach-tours, scotland-tours | 8 | none on source |
-| Isles & Glens of Scotland | https://goasiantours.com/package/isles-glens-of-scotland/ | coach-tours, scotland-tours | 12 | none on source |
-| Scotland Day Tours | https://goasiantours.com/package/scotland-day-tours/ | coach-tours, scotland-tours | 6 | none on source |
-| Journey through Scotland & Ireland | https://goasiantours.com/package/journey-through-scotland-ireland/ | coach-tours, scotland-and-ireland-tours | 11 | none on source |
-| Scotland & Ireland Highlights | https://goasiantours.com/package/scotland-ireland-highlights/ | coach-tours, scotland-and-ireland-tours | 10 | none on source |
-| Scottish & Irish Treasures | https://goasiantours.com/package/scottish-irish-treasures/ | coach-tours, scotland-and-ireland-tours | 15 | none on source |
-| Scotland & Ireland Explorer | https://goasiantours.com/package/scotland-ireland-explorer/ | coach-tours, scotland-and-ireland-tours | 7 | none on source |
-| Legends of Scotland & Ireland | https://goasiantours.com/package/legends-of-scotland-ireland/ | coach-tours, scotland-and-ireland-tours | 13 | none on source |
-| The Emerald & Highland Experience (added 2026-12-04) | https://goasiantours.com/package/the-emerald-highland-experience/ | coach-tours, scotland-and-ireland-tours | 13 | none on source |
-| Wales Uncovered (5 Days) | https://goasiantours.com/package/wales-uncovered/ | self-drive, wales | 5 | none on source |
-| Chauffeured Tour through the Heart of Wales (5 Days) | https://goasiantours.com/package/chauffeured-tour-through-the-heart-of-wales/ | chauffeur-driven, wales-chauffeur-driven, wales | 5 | none on source |
-| Wonders of Wales: A Chauffeured Journey (10 Days) | https://goasiantours.com/package/wonders-of-wales-a-chauffeured-journey/ | chauffeur-driven, wales, wales-chauffeur-driven | 10 | none on source |
-| Chauffeured Charm: Oxford, Cotswolds and Bath (9 Days) | https://goasiantours.com/package/chauffeured-charm-oxford-cotswolds-and-bath/ | chauffeur-driven, england, england-chauffeur-driven | 9 | none on source |
-| Majestic North: Chauffeured Landscapes of Yorkshire & the Lakes (11 Days) | https://goasiantours.com/package/majestic-north-chauffeured-landscapes-of-yorkshire-the-lakes/ | chauffeur-driven, england, england-chauffeur-driven | 11 | none on source |
-| Grand Chauffeured Journey Through England, Scotland & Wales (12 Days) | https://goasiantours.com/package/grand-chauffeured-journey-through-england-scotland-wales/ | chauffeur-driven, england, england-chauffeur-driven | 12 | none on source |
-| Discover Pembrokeshire & South Wales (10 Days) | https://goasiantours.com/package/discover-pembrokeshire-south-wales/ | self-drive, wales | 10 | none on source |
-| Timeless England (9 Days) | https://goasiantours.com/package/timeless-england/ | england, self-drive | 9 | none on source |
-| Historic & Scenic England (11 Days) | https://goasiantours.com/package/historic-scenic-england/ | england, self-drive | 11 | none on source |
-| Highlights of Britain (12 Days) | https://goasiantours.com/package/highlights-of-britain/ | england, self-drive | 12 | none on source |
-| Chauffeured The Outlander Scotland (Private) (7 Days) | https://goasiantours.com/package/chauffeured-the-outlander-scotland-private/ | chauffeur-driven | 7 | none on source |
-| Chauffeured Signature Scotland & The Orkney Islands (Private) (12 Days) | https://goasiantours.com/package/chauffeured-signature-scotland-the-orkney-islands-private/ | chauffeur-driven | 12 | none on source |
-| Chauffeured Essential Scotland (Private) (7 Days) | https://goasiantours.com/package/chauffeured-essential-scotland-private/ | chauffeur-driven | 7 | none on source |
-| Chauffeured Essential Scotland – Express (Private) (5 Days) | https://goasiantours.com/package/chauffeured-essential-scotland-express-private/ | chauffeur-driven | 5 | $3293 / $2799 |
-| Chauffeured Best of Scotland (Private) (14 Days) | https://goasiantours.com/package/chauffeured-best-of-scotland-private/ | chauffeur-driven | 14 | $6234 / $5299 |
-| Chauffeured Best of Scotland at Leisure (Private) (14 Days) | https://goasiantours.com/package/chauffeured-best-of-scotland-at-leisure-private/ | chauffeur-driven | 14 | $7646 / $6499 |
-| Chauffeured Signature Scotland at Leisure (Private) (14 Days) | https://goasiantours.com/package/chauffeured-signature-scotland-at-leisure-private/ | chauffeur-driven | 14 | $5411 / $4599 |
-| Chauffeured Scottish Highlands and Skye (Private) (8 Days) | https://goasiantours.com/package/chauffeured-scottish-highlands-and-skye-private/ | chauffeur-driven | 8 | $1149 / $2799 |
-| Chauffeured Signature Scotland (Private) (10 Days) | https://goasiantours.com/package/chauffeured-signature-scotland-private/ | chauffeur-driven | 10 | $4116 / $3499 |
-| The Outlander Scotland (7 Days) | https://goasiantours.com/package/the-outlander-scotland-self-drive/ | scotland-tours, self-drive | 7 | $1149 / $999 |
-| Signature Scotland & The Orkney Islands (12 Days) | https://goasiantours.com/package/signature-scotland-the-orkney-islands-self-drive/ | scotland-tours, self-drive | 12 | $1839 / $1599 |
-| Essential Scotland (7 Days) | https://goasiantours.com/package/essential-scotland-self-drive/ | self-drive | 7 | none on source |
-| Essential Scotland – Express (5 Days) | https://goasiantours.com/package/essential-scotland-express-self-drive/ | scotland-tours, self-drive | 5 | $579 / $499 |
-| Best of Scotland (14 Days) | https://goasiantours.com/package/best-of-scotland-self-drive/ | self-drive | 14 | $2299 / $1999 |
-| Best of Scotland at Leisure (17 Days) | https://goasiantours.com/package/best-of-scotland-at-leisure-self-drive/ | self-drive | 17 | $2759 / $2399 |
-| Signature Scotland at Leisure (14 Days) | https://goasiantours.com/package/signature-scotland-at-leisure-self-drive/ | scotland-tours, self-drive | 14 | $2069 / $1799 |
-| Scottish Highlands and Skye (10 Days) | https://goasiantours.com/package/scottish-highlands-and-skye-self-drive/ | scotland-tours, self-drive | 10 | $1149 / $999 |
-| Signature Scotland (10 Days) | https://goasiantours.com/package/signature-scotland-self-drive/ | scotland-tours, self-drive | 10 | $1379 / $1199 |
+| The Art of Japanese Discovery | https://goasiantours.com/package/the-art-of-japanese-discovery/ | japan | 8 Days / 7 Nights | $6,689 |
+| Japan Privately: Tokyo, Mount Fuji, Kyoto & Osaka | https://goasiantours.com/package/japan-privately-tokyo-mount-fuji-kyoto-osaka/ | japan | 10 Days / 9 Nights | $8,679 |
+| Spirits Meets Skyline | https://goasiantours.com/package/spirits-meets-skyline/ | japan | 16 Days / 15 Nights | $16,799 |
+| Hokkaido: Northern Light & Nature | https://goasiantours.com/package/hokkaido-northern-light-nature/ | japan | 9 Days / 8 Nights | $8,749 |
+| The Kansai Heritage Collection | https://goasiantours.com/package/the-kansai-heritage-collection/ | japan | 5 Days / 4 Nights | $4,459 |
+| Akita’s Hidden Legends & Northern Landscapes | https://goasiantours.com/package/akitas-hidden-legends-northern-landscapes/ | japan | 6 Days / 5 Nights | $7,479 |
+| Kyushu’s Hidden Wonders | https://goasiantours.com/package/kyushus-hidden-wonders/ | japan | 7 Days / 6 Nights | $8,589 |
+| The Japan Heritage & Horizons Journey | https://goasiantours.com/package/the-japan-heritage-horizons-journey/ | japan | 10 Days / 9Nights | $9,859 |
+| The Japanese Alps & Cultural Capitals | https://goasiantours.com/package/the-japanese-alps-cultural-capitals/ | japan | 10 Days / 9 Nights | $9,749 |
+| Thailand’s Cultural Trails & Island Retreats | https://goasiantours.com/package/thailands-cultural-trails-island-retreats/ | thailand | 13 Days / 12 Nights | $5,979 |
+| A Love so Thai | https://goasiantours.com/package/a-love-so-thai/ | thailand | 11 Days / 10 Nights | $2,859 |
+| Elegant Thailand | https://goasiantours.com/package/elegant-thailand/ | thailand | 8 Days / 7 Nights | $1,599 |
+| Northern Gems | https://goasiantours.com/package/northern-gems/ | thailand | 4 Days / 3 Nights | $899 |
+| Golden Escape | https://goasiantours.com/package/golden-escape/ | thailand | 12 Days / 11 Nights | $5,299 |
+| Cultural Jewels | https://goasiantours.com/package/cultural-jewels/ | thailand | 10 Days / 9 Nights | $4,099 |
+| Echoes of Siam | https://goasiantours.com/package/echoes-of-siam/ | thailand | 5 Days / 4 Nights | $1,299 |
+| Wonders of Thailand | https://goasiantours.com/package/wonders-of-thailand/ | thailand | 13 Days / 12 Nights | $7,729 |
+| Thailand Trio | https://goasiantours.com/package/thailand-trio/ | thailand | 10 Days / 9 Nights | $2,129 |
+| Coastal Escape | https://goasiantours.com/package/coastal-escape/ | vietnam | 6 Days / 5 Nights | $1,349 |
+| Saigon Serenity | https://goasiantours.com/package/saigon-serenity/ | vietnam | 7 Days / 6 Nights | $929 |
+| Urban Pulse | https://goasiantours.com/package/urban-pulse/ | vietnam | 13 Days / 12 Nights | $2,349 |
+| Signature Vietnam | https://goasiantours.com/package/signature-vietnam/ | vietnam | 11 Days / 10 Nights | $1,385 |
+| Vietnam Unfolded: Capital to Island Escape | https://goasiantours.com/package/vietnam-unfolded-capital-to-island-escape/ | vietnam | 9 Days / 8 Nights | $1,149 |
+| Ha Giang Heights | https://goasiantours.com/package/ha-giang-heights/ | vietnam | 7 Days / 6 Nights | $1,185 |
+| Lanterns and Legacy | https://goasiantours.com/package/lanterns-and-legacy/ | vietnam | 7 Days / 6 Nights | $1,119 |
+| Danang Sweet Escape | https://goasiantours.com/package/danang-sweet-escape/ | vietnam | 4 Days / 3 Nights | $499 |
+| Vietnam Uncovered: Northern Valleys to Southern Rivers | https://goasiantours.com/package/vietnam-uncovered-northern-valleys-to-southern-rivers/ | vietnam | 15 Days / 14 Nights | $3,799 |
+| Singapore in Four Days: City Icons, Sentosa & Craft Gin | https://goasiantours.com/package/singapore-in-four-days-city-icons-sentosa-craft-gin/ | singapore | 4 Days / 3 Nights | $759 |
+| Urban Oasis | https://goasiantours.com/package/urban-oasis/ | singapore | 4 Days / 3 Nights | $689 |
+| Trio of Nations | https://goasiantours.com/package/trio-of-nations/ | singapore | 4 Days / 3 Nights | $759 |
+| Opulent Malaysia | https://goasiantours.com/package/opulent-malaysia/ | malaysia | 9 Days / 8 Nights | $2,188 |
+| Golden Peninsula | https://goasiantours.com/package/golden-peninsula/ | malaysia | 9 Days / 8 Nights | $1,499 |
+| Modern Mosaic | https://goasiantours.com/package/modern-mosaic/ | malaysia | 13 Days / 12 Nights | $2,699 |
+| Sabah Serenity | https://goasiantours.com/package/sabah-serenity/ | malaysia | 5 Days / 4 Nights | $689 |
+| Malaysia Uncovered: Penang Heritage, Langkawi Beaches & Kuala Lumpur | https://goasiantours.com/package/malaysia-uncovered-penang-heritage-langkawi-beaches-kuala-lumpur/ | malaysia | 13 Days / 12 Nights | $2,599 |
+| Straits of Splendor | https://goasiantours.com/package/straits-of-splendor/ | malaysia | 10 Days / 9 Nights | $3,449 |
+| Malaysia Uncovered: Rainforests, Tea Highlands & Island Retreats | https://goasiantours.com/package/malaysia-uncovered-rainforests-tea-highlands-island-retreats/ | malaysia | 12 Days / 11 Nights | $6,489 |
+| Malaysia Revealed: Kuala Lumpur, Pangkor Island & Cameron Highlands | https://goasiantours.com/package/malaysia-revealed-kuala-lumpur-pangkor-island-cameron-highlands/ | malaysia | 8 Days / 7 Nights | $1,689 |
+| Kuala Lumpur & Malacca: Modern Icons and Colonial Heritage | https://goasiantours.com/package/kuala-lumpur-malacca-modern-icons-and-colonial-heritage/ | malaysia | 6 Days / 5 Nights | $649 |
+| Bali for Two: Ubud Villa Romance & Nusa Dua Beach Escape. | https://goasiantours.com/package/bali-for-two-ubud-villa-romance-nusa-dua-beach-escape/ | indonesia | 10 Days / 9 Nights | $2,579 |
+| Ubud Wellness Escape: Yoga, Culture & Healing | https://goasiantours.com/package/ubud-wellness-escape-yoga-culture-healing/ | indonesia | 7 Days / 6 Nights | $1,879 |
+| Bali & Komodo: Ubud Wellness, East Bali Retreats and Island Adventures. | https://goasiantours.com/package/bali-komodo-ubud-wellness-east-bali-retreats-and-island-adventures/ | indonesia | 14 Days / 13 Nights | $1,898 |
+| Indonesia’s Cultural Journey: Jakarta, Yogyakarta & Bali. | https://goasiantours.com/package/indonesias-cultural-journey-jakarta-yogyakarta-bali/ | indonesia | 11 Days / 10 Nights | $2,399 |
+| Refined Horizons | https://goasiantours.com/package/refined-horizons/ | indonesia | 13 Days / 12 Nights | $2,899 |
+| Across the Archipelago | https://goasiantours.com/package/across-the-archipelago/ | indonesia | 14 Days / 13 Nights | $4,899 |
+| Mystic Isles | https://goasiantours.com/package/mystic-isles/ | indonesia | 12 Days / 11 Nights | $3,099 |
+| Java to Sumba | https://goasiantours.com/package/java-to-sumba/ | indonesia | 10 Days / 9 Nights | $3,389 |
+| Tales of Two Islands | https://goasiantours.com/package/tales-of-two-islands/ | indonesia | 8 Days / 7 Nights | $2,599 |
+| Silhouettes of India | https://goasiantours.com/package/silhouettes-of-india/ | india | 12 Days / 11 Nights | $5,725 |
+| Beyond the Taj | https://goasiantours.com/package/beyond-the-taj/ | india | 14 Days / 13 Nights | $8,078 |
+| Whispers of the Dhauladhars | https://goasiantours.com/package/whispers-of-the-dhauladhars/ | india | 11 Days / 12 Nights | $5,239 |
+| India in Grandeur | https://goasiantours.com/package/india-in-grandeur/ | india | 14 Days / 13 Nights | $9,450 |
+| North India Unveiled: Heritage & Tiger Trails | https://goasiantours.com/package/north-india-unveiled-heritage-tiger-trails/ | india | 12 Days / 11 Nights | $6,825 |
+| Fragrance & Flame | https://goasiantours.com/package/fragrance-flame/ | india | 14 Days / 13 Nights | $8,480 |
+| Wildlife Encounters: Forests, Safaris and Natural Wonders | https://goasiantours.com/package/wildlife-encounters-forests-safaris-and-natural-wonders/ | india | 13 Days / 12 Nights | $7,560 |
+| Roar of the Forest | https://goasiantours.com/package/roar-of-the-forest/ | india | 10 Days / 9 Nights | $7,875 |
+| Tracks in the Jungle | https://goasiantours.com/package/tracks-in-the-jungle/ | india | 13 Days / 12 Nights | $8,235 |
+| Serenity in Sri Lanka | https://goasiantours.com/package/serenity-in-sri-lanka/ | sri-lanka | 8 Days / 7 Nights | $3,379 |
+| Golden Triangle of Sri Lanka | https://goasiantours.com/package/golden-triangle-of-sri-lanka/ | sri-lanka | 5 Days / 4 Nights | $3,130 |
+| Mystical Lanka | https://goasiantours.com/package/mystical-lanka/ | sri-lanka | 14 Days / 13 Nights | $7,850 |
+| Echoes of Lanka | https://goasiantours.com/package/echoes-of-lanka/ | sri-lanka | 8 Days / 7 Nights | $3,995 |
+| Cultural Essence | https://goasiantours.com/package/cultural-essence/ | sri-lanka | 6 Days / 5 Nights | $3,465 |
+| Journey Through Nepal | https://goasiantours.com/package/journey-through-nepal/ | nepal | 15 Days / 14 Nights | $9,840 |
+| Elevated Realms | https://goasiantours.com/package/elevated-realms/ | nepal | 8 Days / 7 Nights | $4,725 |
+| Majestic Horizons | https://goasiantours.com/package/majestic-horizons/ | nepal | 7 Days / 6 Nights | $3,885 |
+| Nepal’s Sacred Valleys & Wild Horizons | https://goasiantours.com/package/nepals-sacred-valleys-wild-horizons/ | nepal | 11 Days / 10 Nights | $7,745 |
+| China Chronicles | https://goasiantours.com/package/china-chronicles/ | china | 10 Days / 9 Nights | $3,320 |
+| The Refined Dragon | https://goasiantours.com/package/the-refined-dragon/ | china | 10 Days / 9 Nights | $3,130 |
+| Waterways, Timeless Traditions & Shanghai’s Modern Spirit | https://goasiantours.com/package/waterways-timeless-traditions-shanghais-modern-spirit/ | china | 7 Days / 6 Nights | $2,495 |
+| Two Faces of China | https://goasiantours.com/package/two-faces-of-china/ | china | 7 Days / 6 Nights | $2,375 |
+| Zhangjiajie Peaks & Fenghuang Heritage | https://goasiantours.com/package/zhangjiajie-peaks-fenghuang-heritage/ | china | 5 Days /4 Nights | $1,960 |
+| Pandas & Paradise | https://goasiantours.com/package/pandas-paradise/ | china | 5 Days / 4 Nights | $1,970 |
+| Sichuan’s Pandas, Peaks & Ancient Valleys | https://goasiantours.com/package/sichuans-pandas-peaks-ancient-valleys/ | china | 11 Days / 10 Nights | $3,680 |
+| The Silk Road Spirit | https://goasiantours.com/package/the-silk-road-spirit/ | china | 11 Days / 10 Nights | $3,860 |
+| Love Along the Li | https://goasiantours.com/package/love-along-the-li/ | china | 4 Days / 3 Nights | $1,540 |
+| Timeless Manila | https://goasiantours.com/package/timeless-manila/ | philippines | 5 Days / 4 Nights | $1,510 |
+| Wave & Wilderness | https://goasiantours.com/package/wave-wilderness/ | philippines | 7 Days / 6 Nights | $2,835 |
+| Islands of Wonder | https://goasiantours.com/package/islands-of-wonder/ | philippines | 7 Days / 6 Nights | $2,585 |
+| Palawan Escape | https://goasiantours.com/package/palawan-escape/ | philippines | 7 Days / 6 Nights | $2,690 |
+| Northern Philippines | https://goasiantours.com/package/northern-philippines/ | philippines | 8 Days / 7 Nights | $2,450 |
+| Pearls of the Visayas | https://goasiantours.com/package/pearls-of-the-visayas/ | philippines | 10 Days / 9 Nights | $2,860 |
+| Boracay in Style | https://goasiantours.com/package/boracay-in-style/ | philippines | 7 Days / 6 Nights | $2,540 |
+| Coastal Charm of Cebu | https://goasiantours.com/package/coastal-charm-of-cebu/ | philippines | 8 Days / 7 Nights | $2,390 |
+| Tides of Elegance | https://goasiantours.com/package/tides-of-elegance/ | philippines | 12 Days / 11 Nights | $3,250 |
+| Laos Discovery | https://goasiantours.com/package/laos-discovery/ | laos | 7 Days / 6 Nights | $1,888 |
+| Treasures of Indochina | https://goasiantours.com/package/treasures-of-indochina/ | laos | 9 Days / 8 Nights | $1,875 |
+| The Laos Discovery Journey | https://goasiantours.com/package/the-laos-discovery-journey/ | laos | 9 Days / 8 Nights | $2,829 |
+| Angkor & Tonle Sap: Cambodia Uncovered | https://goasiantours.com/package/angkor-tonle-sap-cambodia-uncovered/ | cambodia | 4 Days / 3 Nights | $689 |
+| The Cambodian Crown | https://goasiantours.com/package/the-cambodian-crown/ | cambodia | 5 Days / 4 Nights | $899 |
+| Kingdom of Wonder | https://goasiantours.com/package/kingdom-of-wonder/ | cambodia | 5 Days / 4 Nights | $978 |
+| Bhutan’s Sacred Valleys | https://goasiantours.com/package/bhutans-sacred-valleys/ | bhutan | 7 Days / 6 Nights | $3,948 |
+| Majestic Tranquility | https://goasiantours.com/package/majestic-tranquility/ | bhutan | 9 Days / 8 Nights | $6,075 |
+| Sanctuary of Splendor | https://goasiantours.com/package/sanctuary-of-splendor/ | bhutan | 8 Days / 7 Nights | $4,210 |
+| Rails to the Steppes | https://goasiantours.com/package/rails-to-the-steppes/ | mongolia | 4 Days / 3 Nights | $2,175 |
+| Trans-Siberian Majesty | https://goasiantours.com/package/trans-siberian-majesty/ | mongolia | 5 Days / 4 Nights | $2,845 |
+| Tracks Through Time | https://goasiantours.com/package/tracks-through-time/ | mongolia | 6 Days / 5 Nights | $3,325 |
+| Tibet’s Sacred Valleys | https://goasiantours.com/package/tibets-sacred-valleys/ | tibet | 7 Days / 6 Nights | $2,949 |
+| Tea & Horse Trails | https://goasiantours.com/package/tea-horse-trails/ | tibet | 12 Days / 11 Nights | $5,390 |
+| Echoes of the Yarlung Zangbo | https://goasiantours.com/package/echoes-of-the-yarlung-zangbo/ | tibet | 8 Days / 7 Nights | $4,049 |
+| Honeymoon in Paradise | https://goasiantours.com/package/honeymoon-in-paradise/ | maldives | 5 Days / 4 Nights | $3,489 |
+| Tropical Tides & Family Ties | https://goasiantours.com/package/tropical-tides-family-ties/ | maldives | 4 Days 3 Nights | $3,495 |
+| Two Hearts, One Paradise | https://goasiantours.com/package/two-hearts-one-paradise/ | maldives | 4 Days / 3 Nights | $1,695 |
+| Taipei Explorer | https://goasiantours.com/package/taipei-explorer/ | taiwan | 4 Days / 3 Nights | $697 |
+| Serene Horizons | https://goasiantours.com/package/serene-horizons/ | taiwan | 5 Days / 4 Nights | $788 |
+| Luxe Formosa | https://goasiantours.com/package/luxe-formosa/ | taiwan | 5 Days / 4 Nights | $979 |
+| Pearl of the Pacific | https://goasiantours.com/package/pearl-of-the-pacific/ | taiwan | 7 Days / 6 Nights | $1,185 |
+| Island Symphony | https://goasiantours.com/package/island-symphony/ | taiwan | 8 Days / 7 Nights | $1,387 |
+| Soul of Seoul & Beyond | https://goasiantours.com/package/soul-of-seoul-beyond/ | south-korea | 5 Days / 4 Nights | $1,679 |
+| Seoul Heritage & the Korean Demilitarized Zone | https://goasiantours.com/package/seoul-heritage-the-korean-demilitarized-zone/ | south-korea | 6 Days / 5 Nights | $2,695 |
+| Korea Uncovered: Seoul, Gyeongju & Busan | https://goasiantours.com/package/korea-uncovered-seoul-gyeongju-busan/ | south-korea | 7 Days / 6 Nights | $3,175 |
+| Korea in Autumn: Seoul, Seoraksan, Busan & Jeonju | https://goasiantours.com/package/korea-in-autumn-seoul-seoraksan-busan-jeonju/ | south-korea | 10 Days / 9 Nights | $6,959 |
+| Korea’s Royal Heritage & Island Discovery | https://goasiantours.com/package/koreas-royal-heritage-island-discovery/ | south-korea | 14 Days / 13 Nights | $7,780 |
+| Seoul Pulse & Busan Breeze | https://goasiantours.com/package/seoul-pulse-busan-breeze/ | south-korea | 9 Days / 8 Nights | $5,095 |
+| Jeju Island: Volcanic Landscapes & Cultural Discovery | https://goasiantours.com/package/jeju-island-volcanic-landscapes-cultural-discovery/ | south-korea | 7 Days / 6 Nights | $3,375 |
+| South Korea Revealed: Royal Cities & Coastal Heritage | https://goasiantours.com/package/south-korea-revealed-royal-cities-coastal-heritage/ | south-korea | 13 Days / 12 Nights | $4,589 |
+| Korea’s Springtime Heritage Trail | https://goasiantours.com/package/koreas-springtime-heritage-trail/ | south-korea | 9 Days / 8 Nights | $5,320 |
 
-## Pages (68)
-| Page | Source | Words | Copy? |
-|---|---|---|---|
-| About Us | https://goasiantours.com/about-us/ | 723 | yes |
-| Best of Scotland at Leisure – chauffeur driven | https://goasiantours.com/best-of-scotland-at-leisure-chauffeur-driven/ | 2501 | yes |
-| Best of Scotland – chauffeur driven | https://goasiantours.com/best-of-scotland-chauffeur-driven/ | 1900 | yes |
-| Blogs | https://goasiantours.com/blogs/ | 577 | yes |
-| Chauffeur Driven | https://goasiantours.com/chauffeur-driven/ | 1873 | yes |
-| Coach Tours | https://goasiantours.com/coach-tours/ | 1118 | yes |
-| Coach Tours | https://goasiantours.com/coach-tours-old/ | 1196 | no (test, old, thank-you or internal page) |
-| Contact Us | https://goasiantours.com/contact-us/ | 423 | yes |
-| Directory | https://goasiantours.com/directory/ | 1 | no (test, old, thank-you or internal page) |
-| Discover Scotland | https://goasiantours.com/discover-scotland/ | 2435 | yes |
-| England | https://goasiantours.com/england/ | 801 | yes |
-| England – Chauffeur Driven | https://goasiantours.com/england-chauffeur-driven/ | 773 | yes |
-| Escorted Tours | https://goasiantours.com/escorted-tours/ | 1743 | yes |
-| Escorted Tours Old | https://goasiantours.com/escorted-tours-old/ | 1570 | no (test, old, thank-you or internal page) |
-| Frequently Asked Questions | https://goasiantours.com/frequently-asked-questions/ | 1028 | yes |
-| Go Irish Golf | https://goasiantours.com/go-irish-golf/ | 1133 | yes |
-| Golf Courses | https://goasiantours.com/golf-courses/ | 304 | yes |
-| Group Payment | https://goasiantours.com/group-payment/ | 897 | no (test, old, thank-you or internal page) |
-| Group Tours | https://goasiantours.com/group-tours/ | 1991 | yes |
-| Group Trips | https://goasiantours.com/group-trips/ | 1053 | yes |
-| Guest Reviews &amp; Ratings | https://goasiantours.com/guest-reviews-ratings/ | 202 | yes |
-| Signature Scotland – Selfdrive | https://goasiantours.com/haunted-ireland-chauffuer-driven/ | 1248 | yes |
-| Home | https://goasiantours.com/home-old/ | 1907 | no (test, old, thank-you or internal page) |
-| Home | https://goasiantours.com/ | 1799 | no (test, old, thank-you or internal page) |
-| Honeymoon | https://goasiantours.com/honeymoon/ | 2066 | yes |
-| Large Group | https://goasiantours.com/large-group/ | 2994 | yes |
-| Luxury Tours | https://goasiantours.com/luxury-tours/ | 1819 | yes |
-| PMT Packages | https://goasiantours.com/pmt-packages/ | 801 | no (test, old, thank-you or internal page) |
-| Privacy Policy | https://goasiantours.com/privacy-policy/ | 883 | yes |
-| Chauffeur Driven | https://goasiantours.com/private-escorted/ | 1575 | yes |
-| Private Tours | https://goasiantours.com/private-tours/ | 1869 | yes |
-| sample itinerary Landing Page | https://goasiantours.com/sample-itinerary-landing-page/ | 3632 | no (test, old, thank-you or internal page) |
-| Scotland and Ireland Tours | https://goasiantours.com/scotland-and-ireland-tours/ | 2001 | yes |
-| Scotland and Ireland Tours | https://goasiantours.com/scotland-and-ireland-tours-old/ | 326 | no (test, old, thank-you or internal page) |
-| Scotland Coach Tour | https://goasiantours.com/scotland-coach-tours/ | 2334 | yes |
-| Scotland Tour | https://goasiantours.com/scotland-tour-old/ | 542 | no (test, old, thank-you or internal page) |
-| Scottish Clans &amp; Castles | https://goasiantours.com/scottish-clans-castles/ | 1095 | yes |
-| Scottish Dream | https://goasiantours.com/scottish-dream/ | 996 | yes |
-| Scottish Highlands and Skye-Private – chauffeur driven | https://goasiantours.com/scottish-highlands-and-skye-private-chauffeur-driven/ | 1404 | yes |
-| Scottish Isles &amp; Glens | https://goasiantours.com/scottish-isles-glens/ | 1161 | yes |
-| Scottish Supreme | https://goasiantours.com/scottish-supreme/ | 463 | yes |
-| Self Drive | https://goasiantours.com/self-drive-old/ | 1572 | no (test, old, thank-you or internal page) |
-| Selfdrive | https://goasiantours.com/selfdrive/ | 1913 | yes |
-| Signature Scotland | https://goasiantours.com/signature-scotland/ | 1665 | yes |
-| Signature Scotland at Leisure – chauffeur driven | https://goasiantours.com/signature-scotland-at-leisure-chauffeur-driven/ | 2022 | yes |
-| Signature Scotland – chauffeur driven | https://goasiantours.com/signature-scotland-chauffeur-driven/ | 1665 | yes |
-| Signature Scotland & The Orkney Islands – chauffeur driven | https://goasiantours.com/signature-scotland-the-orkney-islands/ | 1095 | yes |
-| Simple itinerary | https://goasiantours.com/simple-itinerary/ | 1284 | no (test, old, thank-you or internal page) |
-| Small Group | https://goasiantours.com/small-group/ | 196 | yes |
-| Small Group Tours | https://goasiantours.com/small-group-tours/ | 1915 | yes |
-| Solo Tours | https://goasiantours.com/solo-tours/ | 1808 | yes |
-| Terms and Conditions | https://goasiantours.com/terms-and-conditions/ | 1393 | yes |
-| Test | https://goasiantours.com/test/ | 253 | no (test, old, thank-you or internal page) |
-| Test | https://goasiantours.com/test-3/ | 1 | no (test, old, thank-you or internal page) |
-| Test Page | https://goasiantours.com/test-page/ | 344 | no (test, old, thank-you or internal page) |
-| Testimonial | https://goasiantours.com/testimonial/ | 1065 | yes |
-| Thank you | https://goasiantours.com/thank-you/ | 181 | no (test, old, thank-you or internal page) |
-| Thank you – checklist | https://goasiantours.com/thank-you-checklist/ | 194 | no (test, old, thank-you or internal page) |
-| Thank you for magazine copy | https://goasiantours.com/thank-you-for-magazine-copy/ | 238 | no (test, old, thank-you or internal page) |
-| The Best All-Inclusive Scotland Deals – Unbeatable Value, Zero Hassle | https://goasiantours.com/the-best-all-inclusive-scotland-deals-unbeatable-value-zero-hassle/ | 1958 | yes |
-| The Outlander Scotland – chauffeur driven | https://goasiantours.com/the-outlander-scotland/ | 1169 | yes |
-| The Ultimate Scotland Group Adventure – Limited Spots Available! | https://goasiantours.com/the-ultimate-scotland-group-adventure-limited-spots-available/ | 2457 | yes |
-| Things to do | https://goasiantours.com/things-to-do/ | 1236 | yes |
-| Tours for Senior | https://goasiantours.com/tours-for-senior/ | 2037 | yes |
-| Tours for Women | https://goasiantours.com/tours-for-women/ | 1955 | yes |
-| Travel Agents | https://goasiantours.com/travel-agents/ | 1265 | yes |
-| Wales | https://goasiantours.com/wales/ | 580 | yes |
-| Wales – Chauffeur Driven | https://goasiantours.com/wales-chauffeur-driven/ | 676 | yes |
-
-## Blog posts (94)
-| Post | Source | Date | Category |
-|---|---|---|---|
-| What to Expect on a Small-Group Scotland Tour | https://goasiantours.com/2026/02/05/what-to-expect-on-a-small-group-scotland-tour/ | 2026-02-05 | Escorted/Private Tours |
-| Why Escorted Tours Make Scotland Easier | https://goasiantours.com/2026/02/05/why-escorted-tours-make-scotland-easier/ | 2026-02-05 | Escorted/Private Tours |
-| Top 5 Tour Styles for Women Traveling in Scotland | https://goasiantours.com/2025/05/27/top-5-tour-styles-for-women-traveling-in-scotland/ | 2025-05-27 | Tours for Women |
-| Why Scotland Is the Ultimate Destination for Women Travelers | https://goasiantours.com/2025/05/27/why-scotland-is-the-ultimate-destination-for-women-travelers/ | 2025-05-27 | Tours for Women |
-| Top 5 Solo Tour Styles in Scotland: Which One Fits You Best? | https://goasiantours.com/2025/05/26/top-5-solo-tour-styles-in-scotland-which-one-fits-you-best/ | 2025-05-26 | Solo Tours |
-| Why Scotland Is the Perfect Destination for Solo Travelers | https://goasiantours.com/2025/05/26/why-scotland-is-the-perfect-destination-for-solo-travelers/ | 2025-05-26 | Solo Tours |
-| Top 5 Tour Styles for Seniors Traveling in Scotland | https://goasiantours.com/2025/05/23/top-5-tour-styles-for-seniors-traveling-in-scotland/ | 2025-05-23 | Tours for Senior |
-| Why Scotland Is the Ultimate Destination for Senior Travelers | https://goasiantours.com/2025/05/23/why-scotland-is-the-ultimate-destination-for-senior-travelers/ | 2025-05-23 | Tours for Senior |
-| How Irish Bachelor Parties are Celebrated: A Guide from GoIrishTours | https://goasiantours.com/2024/03/15/irish-bachelor-parties/ | 2024-03-15 | BLOG |
-| Ireland Stag Party planner | https://goasiantours.com/2023/07/13/ireland-stag-party-planner/ | 2023-07-13 | Uncategorized |
-| The Ultimate Guide to Planning an Unforgettable Bachelor Party in Ireland | https://goasiantours.com/2023/04/27/bachelors-party-in-ireland/ | 2023-04-27 | Uncategorized |
-| 11 Day Driftwood Discover Ireland Tour | https://goasiantours.com/2020/07/01/11-day-driftwood-discover-ireland-tour/ | 2020-07-01 | Coach - Small Group Tours |
-| Scenery and Photo Opportunities | https://goasiantours.com/2019/04/01/scenery-photo-opportunities/ | 2019-04-01 | Uncategorized |
-| National Parks and Nature | https://goasiantours.com/2019/04/01/national-parks-nature/ | 2019-04-01 | BLOG |
-| Culture, Arts and Music | https://goasiantours.com/2019/04/01/culture-arts-music/ | 2019-04-01 | BLOG |
-| Castles and Gardens | https://goasiantours.com/2019/04/01/castles-and-gardens/ | 2019-04-01 | BLOG |
-| Spiritual and Religious Sites | https://goasiantours.com/2019/03/29/spiritual-religious-sites/ | 2019-03-29 | BLOG |
-| History & Folklore | https://goasiantours.com/2019/03/29/history-folklore/ | 2019-03-29 | BLOG |
-| Hidden Gems and Curios | https://goasiantours.com/2019/03/29/hidden-gems-curios/ | 2019-03-29 | BLOG |
-| Haunted Hotspots | https://goasiantours.com/2019/03/29/haunted-hotspots/ | 2019-03-29 | BLOG |
-| Food & Drink | https://goasiantours.com/2019/03/12/food-drink/ | 2019-03-12 | BLOG |
-| Best of Britain 9 to 10 Days | https://goasiantours.com/2018/05/31/best-britain-9-10-days/ | 2018-05-31 | Coach - Britain Tour |
-| Scenic Britain 11 Days Tour | https://goasiantours.com/2018/05/31/scenic-britain-11-days-tour/ | 2018-05-31 | COACH |
-| Taste of Wales 9 Days Tour | https://goasiantours.com/2018/05/31/taste-wales-9-days-tour/ | 2018-05-31 | Coach - Britain Tour |
-| Great British Cities 9 Days Tour | https://goasiantours.com/2018/05/31/great-british-cities-9-days-tour/ | 2018-05-31 | Coach - Britain Tour |
-| Rockin' Britain 8 Days Tour | https://goasiantours.com/2018/05/31/rockin-britain-8-days-tour/ | 2018-05-31 | Coach - Britain Tour |
-| English Knights and Wizards 8 Days Tour | https://goasiantours.com/2018/05/31/english-knights-wizards-8-days-tour/ | 2018-05-31 | Coach - Britain Tour |
-| British and Irish Grandeur 14 Days Tour | https://goasiantours.com/2018/05/30/british-irish-grandeur-14-15-days-tour/ | 2018-05-30 | Coach – Ireland and Britain |
-| Grand Tour of Britain & Ireland 23 Days Tour | https://goasiantours.com/2018/05/30/grand-tour-britain-ireland/ | 2018-05-30 | Coach – Ireland and Britain |
-| Essence of Britain and Ireland 11 Days | https://goasiantours.com/2018/05/30/essence-britain-ireland-10-11-days/ | 2018-05-30 | Coach – Ireland and Britain |
-| Taste of Britain & Ireland 14 Days Tour | https://goasiantours.com/2018/05/30/taste-britain-irland-14-days-tour/ | 2018-05-30 | Coach – Ireland and Britain |
-| Scottish Isles and Glens 12 Days | https://goasiantours.com/2018/05/28/scottish-isles-glens-12-13-days/ | 2018-05-28 | COACH |
-| Scottish Clans and Castles- 10 to 11 Days | https://goasiantours.com/2018/05/28/scottish-clans-castles-2/ | 2018-05-28 | COACH |
-| Wild Irish Rover – 8 Days Tour Package (Clockwise) | https://goasiantours.com/2018/05/25/wild-irish-rover-8-days-tour-package-clockwise-2/ | 2018-05-25 | Coach - Small Group Tours |
-| Wild Irish Rover – 8 Days Tour Package (Anti-Clockwise) | https://goasiantours.com/2018/05/24/wild-irish-rover-8-days-tour-package-anti-clockwise/ | 2018-05-24 | Coach - Small Group Tours |
-| 6 Day Driftwood Ancient Ireland Tour | https://goasiantours.com/2018/05/24/ancient-ireland-6-days/ | 2018-05-24 | Coach - Small Group Tours |
-| The Outer Hebrides: Scotland’s Gaelic West – 11 Days | https://goasiantours.com/2018/05/23/outer-hebrides-scotlands-gaelic-west/ | 2018-05-23 | COACH |
-| Scottish Dream 8 Days | https://goasiantours.com/2018/05/23/scottish-dream-8-days/ | 2018-05-23 | COACH |
-| Scottish Supreme 8 Days | https://goasiantours.com/2018/05/22/scottish-supreme-8-days/ | 2018-05-22 | COACH |
-| Taste of Scotland 5 Days | https://goasiantours.com/2018/05/22/taste-scotland-5-6-days/ | 2018-05-22 | COACH |
-| Scottish and Irish Dream 13 to 14 Days | https://goasiantours.com/2018/05/22/scottish-irish-dream-13-14-days/ | 2018-05-22 | COACH |
-| The Scots Irish Tour 11 Days | https://goasiantours.com/2018/05/21/scots-irish-tour-11-days/ | 2018-05-21 | COACH |
-| Taste of Scotland and Ireland 10 to 11 Days | https://goasiantours.com/2018/05/18/taste-scotland-ireland-10-11-days/ | 2018-05-18 | COACH |
-| Irish and Scottish Sampler 8 to 9 Days | https://goasiantours.com/2018/05/18/irish-scottish-sampler-8-9-days/ | 2018-05-18 | COACH |
-| Scottish and Irish Gold 15 to 16 Days | https://goasiantours.com/2018/05/17/scottish-irish-gold-14-16-days/ | 2018-05-17 | COACH |
-| Irish Classic 2018 | https://goasiantours.com/2017/07/05/irish-classic-2018/ | 2017-07-05 | COACH |
-| Jewels Of Ireland (14 – 15 Days Tour Package) | https://goasiantours.com/2017/06/26/jewels-of-ireland/ | 2017-06-26 | COACH |
-| Irish Odyssey (12 Days Tour Package) | https://goasiantours.com/2017/06/26/irish-odyssey/ | 2017-06-26 | COACH |
-| Elegant Ireland (10 Days Tour Package) | https://goasiantours.com/2017/06/26/elegant-ireland/ | 2017-06-26 | COACH |
-| Irish Supreme (9 Days Tour Package) | https://goasiantours.com/2017/06/23/irish-supreme/ | 2017-06-23 | COACH |
-| Irish Gold (8 – 9 Days Tour Package) | https://goasiantours.com/2017/06/23/irish-gold/ | 2017-06-23 | COACH |
-| The Irish Pub Tour (8 – 9 Days Tour Package) | https://goasiantours.com/2017/06/23/the-irish-pub-tour/ | 2017-06-23 | COACH |
-| Irish Adventure (8 – 9 Days Tour Package) | https://goasiantours.com/2017/06/19/irish-adventure/ | 2017-06-19 | COACH |
-| Mystical Ireland (8 Days Tour Package) | https://goasiantours.com/2017/06/19/mystical-ireland/ | 2017-06-19 | COACH |
-| Irish Heritage and Dromoland Castle (7 – 8 Days Package Tour) | https://goasiantours.com/2017/06/15/irish-heritage-dromoland-castle/ | 2017-06-15 | COACH |
-| Best of Ireland South (6 – 7 Days Tour Package) | https://goasiantours.com/2017/06/15/best-of-ireland-south/ | 2017-06-15 | COACH |
-| The Scots Irish Tour (14 Nights) | https://goasiantours.com/2016/12/12/scots-irish-tour/ | 2016-12-12 | COACH |
-| Taste of Scotland & Ireland (10 Nights) | https://goasiantours.com/2016/12/09/taste-scotland-ireland/ | 2016-12-09 | COACH |
-| Scottish & Irish Gold (14 Nights) | https://goasiantours.com/2016/12/09/scottish-irish-gold/ | 2016-12-09 | COACH |
-| Scottish & Irish Dream (12 Nights) | https://goasiantours.com/2016/12/08/scottish-irish-dream/ | 2016-12-08 | COACH |
-| Irish and Scottish Sample (8 Nights) | https://goasiantours.com/2016/12/08/irish-and-scottish-sample/ | 2016-12-08 | COACH |
-| More Reason To Choose Us | https://goasiantours.com/2016/07/11/reason-choose-us/ | 2016-07-11 | Uncategorized |
-| Irish Legends Tour (10 Days Tour Package) | https://goasiantours.com/2016/06/21/coach-irish-legends-tour/ | 2016-06-21 | COACH |
-| Taste of Ireland (5 – 7 Days Package Tour) | https://goasiantours.com/2016/06/21/coach-taste-of-ireland/ | 2016-06-21 | COACH |
-| Live in Luxury Chauffeur (10 Nights) | https://goasiantours.com/2016/06/17/chauffeur-driven-live-in-luxury/ | 2016-06-17 | ESCORTED |
-| The Top 5 Historical Places in Ireland | https://goasiantours.com/2016/06/07/historical-places-in-ireland-3/ | 2016-06-07 | BLOG |
-| Touring Ireland: Our Six National Parks | https://goasiantours.com/2016/06/07/touring-ireland-six-national-parks-3/ | 2016-06-07 | activities |
-| The Nine Best Castle Tours In Ireland | https://goasiantours.com/2016/06/03/nine-best-castle-tours-in-ireland/ | 2016-06-03 | activities |
-| Your Family Trip To Ireland: 5 Fun Days Out | https://goasiantours.com/2016/06/03/family-trip-to-ireland-5-fun-days-1/ | 2016-06-03 | activities |
-| Contact | https://goasiantours.com/2016/03/09/contact/ | 2016-03-09 | Uncategorized |
-| Why Should You Chose Ireland Chapter 1 | https://goasiantours.com/2015/12/15/why-should-you-chose-ireland-chapter-1sssss/ | 2015-12-15 | weddings |
-| Southern Gem – 6 Nights | https://goasiantours.com/2015/11/26/coach-southern-gem/ | 2015-11-26 | COACH |
-| Irish Spirit Tour (8 – 9 Days Tour Package) | https://goasiantours.com/2015/11/26/coach-irish-spirit-tour/ | 2015-11-26 | COACH |
-| Northern Welcome Tour (9 Days Tour Package) | https://goasiantours.com/2015/11/26/coach-northern-welcome-tour/ | 2015-11-26 | COACH |
-| Irish Explorer Tour (9 – 10 Days Tour Package) | https://goasiantours.com/2015/11/26/coach-irish-explorer-tour/ | 2015-11-26 | COACH |
-| 11 Night Historical Ireland | https://goasiantours.com/2015/11/26/chauffeur-driven-historical-ireland/ | 2015-11-26 | ESCORTED |
-| Wild Atlantic Way (12 Night) | https://goasiantours.com/2015/11/26/chauffeur-driven-wild-atlantic-way/ | 2015-11-26 | ESCORTED |
-| The Full Circle Chauffeur (14 nights) | https://goasiantours.com/2015/11/26/chauffeur-driven-the-full-circle/ | 2015-11-26 | ESCORTED |
-| 9 NIGHT RELAXED PACED | https://goasiantours.com/2015/11/26/chauffeur-driven-relaxed-pace-tour/ | 2015-11-26 | ESCORTED |
-| 7 Night Southern Loop | https://goasiantours.com/2015/11/25/chauffeur-driven-southern-loop/ | 2015-11-25 | ESCORTED |
-| 6 Night Honeymoon | https://goasiantours.com/2015/11/25/chauffeur-driven-honeymoon/ | 2015-11-25 | ESCORTED |
-| 5 Night Chauffeur Short Break Away | https://goasiantours.com/2015/11/25/chauffeur-driven-short-break-away/ | 2015-11-25 | ESCORTED |
-| Haunted Ireland 8 Day Tour | https://goasiantours.com/2015/11/24/chauffeur-driven-haunted-ireland/ | 2015-11-24 | ESCORTED |
-| Haunted Ireland (8 Days Tour) | https://goasiantours.com/2015/10/06/self-drive-haunted-ireland/ | 2015-10-06 | SELFDRIVE |
-| Wild Atlantic Way (13 Days Tour Package) | https://goasiantours.com/2014/11/25/coach-wild-atlantic-way/ | 2014-11-25 | COACH |
-| Irish Classic Tour (13 Days) | https://goasiantours.com/2014/11/25/coach-irish-classic-tour/ | 2014-11-25 | COACH |
-| Live in Luxury Self Drive (10 Nights) | https://goasiantours.com/2014/10/31/self-drive-live-in-luxury/ | 2014-10-31 | SELFDRIVE |
-| WILD ATLANTIC WAY (12 NIGHT) | https://goasiantours.com/2014/10/31/self-drive-wild-atlantic-way/ | 2014-10-31 | SELFDRIVE |
-| 11 NIGHT HISTORICAL IRELAND | https://goasiantours.com/2014/10/31/self-drive-historical-ireland/ | 2014-10-31 | SELFDRIVE |
-| The Full Circle Self Drive (14 nights) | https://goasiantours.com/2014/10/31/self-drive-the-full-circle/ | 2014-10-31 | SELFDRIVE |
-| 9 NIGHT RELAXED PACE TOUR | https://goasiantours.com/2014/10/31/self-drive-relaxed-pace-tour/ | 2014-10-31 | SELFDRIVE |
-| 6 NIGHTS HONEYMOON | https://goasiantours.com/2014/10/31/self-drive-honeymoon/ | 2014-10-31 | SELFDRIVE |
-| 5 Night Self Drive Short Break Away | https://goasiantours.com/2014/10/31/self-drive-short-break-away/ | 2014-10-31 | SELFDRIVE |
-| 7 NIGHT SOUTHERN LOOP | https://goasiantours.com/2014/10/13/self-drive-southern-loop/ | 2014-10-13 | SELFDRIVE |
-
-## Source data issues to check (copied as they are)
-- Every package page ends with a "Contact Us Today" block that talks about **Go Irish Tours** and Ireland: not copied.
-- `Chauffeured Scottish Highlands and Skye (Private) (8 Days)`: listing shows "From $1149 $2799" (sale price above the old price).
-- `Scottish Highlands and Skye (8 Days)` (self drive): the page lists a 10-day itinerary; corrected here to "(10 Days)", 9 nights (owner, 2026-12-02, migration `2026_12_02_000001`).
-- Claims on the source that need confirming before ads: "5.0 · 1,200+ reviews", per-package "5.0 · N customer reviews", "Fully protected", "Financial Protection", "Price Guarantee", "Over 12 Years Experience", "Get $1,000 OFF".
-- Blog posts `contact` and `why-should-you-chose-ireland-chapter-1sssss` are near-empty test posts on the source.
+## Articles (56, at `/guides/{slug}`)
+| Article | Source | Category |
+|---|---|---|
+| Trekking in Tibet: Best Trails, Views, and Cultural Experiences | https://goasiantours.com/trekking-in-tibet-best-trails-views-and-cultural-experiences/ | Tibet |
+| A Spiritual Journey Through Tibet: Exploring Temples, Monasteries, and Sacred Sites | https://goasiantours.com/a-spiritual-journey-through-tibet-exploring-temples-monasteries-and-sacred-sites/ | Tibet |
+| Top 10 Must-See Destinations in Tibet: From Sacred Monasteries to Majestic Mountains | https://goasiantours.com/top-10-must-see-destinations-in-tibet-from-sacred-monasteries-to-majestic-mountains/ | Tibet |
+| Hiking and Trekking in Mongolia: The Best Trails and Adventure Spots | https://goasiantours.com/hiking-and-trekking-in-mongolia-the-best-trails-and-adventure-spots/ | Mongolia |
+| A Journey Through Mongolia’s Nomadic Culture: Explore Life on the Steppe | https://goasiantours.com/a-journey-through-mongolias-nomadic-culture-explore-life-on-the-steppe/ | Mongolia |
+| Top 10 Must-See Destinations in Mongolia: From the Gobi Desert to the Altai Mountains | https://goasiantours.com/top-10-must-see-destinations-in-mongolia-from-the-gobi-desert-to-the-altai-mountains/ | Mongolia |
+| Hiking in Bhutan: The Best Trails and Trekking Routes | https://goasiantours.com/hiking-in-bhutan-the-best-trails-and-trekking-routes/ | Bhutan |
+| A Spiritual Journey Through Bhutan: Exploring Temples, Monasteries, and Sacred Sites | https://goasiantours.com/a-spiritual-journey-through-bhutan-exploring-temples-monasteries-and-sacred-sites/ | Bhutan |
+| Top 10 Must-Visit Destinations in Bhutan: A Cultural and Natural Paradise | https://goasiantours.com/top-10-must-visit-destinations-in-bhutan-a-cultural-and-natural-paradise/ | Bhutan |
+| Off the Beaten Path in Cambodia: Hidden Gems and Lesser-Known Destinations | https://goasiantours.com/off-the-beaten-path-in-cambodia-hidden-gems-and-lesser-known-destinations/ | Cambodia |
+| A Cultural Journey Through Cambodia: Exploring the Kingdom’s Rich Heritage | https://goasiantours.com/a-cultural-journey-through-cambodia-exploring-the-kingdoms-rich-heritage/ | Cambodia |
+| Top 10 Must-See Temples in Cambodia: A Guide to Angkor and Beyond | https://goasiantours.com/top-10-must-see-temples-in-cambodia-a-guide-to-angkor-and-beyond/ | Cambodia |
+| Adventure Awaits in Laos: Trekking, Caving, and Outdoor Fun | https://goasiantours.com/adventure-awaits-in-laos-trekking-caving-and-outdoor-fun/ | Laos |
+| A Journey Through Laos: Exploring the Culture, History, and Nature | https://goasiantours.com/a-journey-through-laos-exploring-the-culture-history-and-nature/ | Laos |
+| The Ultimate Guide to Laos: Top Destinations and Hidden Gems | https://goasiantours.com/the-ultimate-guide-to-laos-top-destinations-and-hidden-gems/ | Laos |
+| Explore the Rich Culture and History of the Philippines: A Travel Guide | https://goasiantours.com/explore-the-rich-culture-and-history-of-the-philippines-a-travel-guide/ | Philippines |
+| The Ultimate Guide to the Best Beaches in the Philippines | https://goasiantours.com/the-ultimate-guide-to-the-best-beaches-in-the-philippines/ | Philippines |
+| Top 10 Hidden Gems in the Philippines for Off-the-Beaten-Path Adventures | https://goasiantours.com/top-10-hidden-gems-in-the-philippines-for-off-the-beaten-path-adventures/ | Philippines |
+| Adventuring in China: Top Trekking Routes and Outdoor Activities | https://goasiantours.com/adventuring-in-china-top-trekking-routes-and-outdoor-activities/ | China |
+| The Ultimate Guide to Exploring China’s Ancient History and Culture | https://goasiantours.com/the-ultimate-guide-to-exploring-chinas-ancient-history-and-culture/ | China |
+| Top 10 Must-Visit Destinations in China for First-Time Travelers | https://goasiantours.com/top-10-must-visit-destinations-in-china-for-first-time-travelers/ | China |
+| Family-Friendly Activities in the Maldives: A Perfect Destination for All Ages | https://goasiantours.com/family-friendly-activities-in-the-maldives-a-perfect-destination-for-all-ages/ | Maldives |
+| Honeymoon in the Maldives: The Ultimate Guide to a Romantic Getaway | https://goasiantours.com/honeymoon-in-the-maldives-the-ultimate-guide-to-a-romantic-getaway/ | Maldives |
+| Top 10 Dreamy Maldives Resorts for an Unforgettable Luxury Vacation | https://goasiantours.com/top-10-dreamy-maldives-resorts-for-an-unforgettable-luxury-vacation/ | Maldives |
+| Exploring Nepal’s Spiritual Heritage: Temples, Monasteries, and Sacred Sites | https://goasiantours.com/exploring-nepals-spiritual-heritage-temples-monasteries-and-sacred-sites/ | Nepal |
+| A Guide to Trekking in Nepal: The Best Trails for Every Level | https://goasiantours.com/a-guide-to-trekking-in-nepal-the-best-trails-for-every-level/ | Nepal |
+| Top 10 Must-Visit Destinations in Nepal for Adventurers and Culture Seekers | https://goasiantours.com/top-10-must-visit-destinations-in-nepal-for-adventurers-and-culture-seekers/ | Nepal |
+| The Ultimate Beach Getaway: Discover the Best Beaches in Sri Lanka | https://goasiantours.com/the-ultimate-beach-getaway-discover-the-best-beaches-in-sri-lanka/ | Sri Lanka |
+| A Guide to Experiencing Sri Lanka’s Rich Culture and Heritage | https://goasiantours.com/a-guide-to-experiencing-sri-lankas-rich-culture-and-heritage/ | Sri Lanka |
+| Top 10 Must-Visit Places in Sri Lanka for an Unforgettable Adventure | https://goasiantours.com/top-10-must-visit-places-in-sri-lanka-for-an-unforgettable-adventure/ | Sri Lanka |
+| Luxury Meets Spirituality: A Soulful Journey Through India’s Holiest Destinations | https://goasiantours.com/luxury-meets-spirituality-a-soulful-journey-through-indias-holiest-destinations/ | India |
+| The Ultimate Guide to India’s Culinary Delights: A Food Lover’s Luxury Tour | https://goasiantours.com/the-ultimate-guide-to-indias-culinary-delights-a-food-lovers-luxury-tour/ | India |
+| Beyond the Taj: Discover India’s Lesser-Known Wonders in Luxury | https://goasiantours.com/beyond-the-taj-discover-indias-lesser-known-wonders-in-luxury/ | India |
+| Discover Indonesia’s Hidden Gems: Off-the-Beaten-Path Destinations | https://goasiantours.com/discover-indonesias-hidden-gems-off-the-beaten-path-destinations/ | Indonesia |
+| Ultimate Guide to Bali: The Best Luxury Experiences on the Island | https://goasiantours.com/ultimate-guide-to-bali-the-best-luxury-experiences-on-the-island/ | Indonesia |
+| Top 10 Must-See Destinations in Indonesia for Luxury Travelers | https://goasiantours.com/top-10-must-see-destinations-in-indonesia-for-luxury-travelers/ | Indonesia |
+| Exploring Malaysia: Hidden Gems, Iconic Landmarks, and Local Adventures | https://goasiantours.com/exploring-malaysia-hidden-gems-iconic-landmarks-and-local-adventures/ | Malaysia |
+| A Complete Malaysia Travel Guide: Culture, Food, and Experiences | https://goasiantours.com/a-complete-malaysia-travel-guide-culture-food-and-experiences/ | Malaysia |
+| Top 10 Must-Visit Destinations in Malaysia for First-Time Travelers | https://goasiantours.com/top-10-must-visit-destinations-in-malaysia-for-first-time-travelers/ | Malaysia |
+| Exploring Singapore: Hidden Gems, Iconic Landmarks, and Local Adventures | https://goasiantours.com/exploring-singapore-hidden-gems-iconic-landmarks-and-local-adventures/ | Singapore |
+| A Complete Singapore Travel Guide: Culture, Food, and Experiences | https://goasiantours.com/a-complete-singapore-travel-guide-culture-food-and-experiences/ | Singapore |
+| Top 10 Must-See Attractions in Singapore for First-Time Visitors | https://goasiantours.com/top-10-must-see-attractions-in-singapore-for-first-time-visitors/ | Singapore |
+| Exploring Vietnam: Uncover the Top Cultural, Historical, and Scenic Spots | https://goasiantours.com/a-complete-guide-to-vietnam-best-beaches-temples-and-hidden-gems-2/ | Vietnam |
+| A Complete Guide to Vietnam: Best Beaches, Temples, and Hidden Gems | https://goasiantours.com/a-complete-guide-to-vietnam-best-beaches-temples-and-hidden-gems/ | Vietnam |
+| Top 10 Must-Visit Destinations in Vietnam for an Unforgettable Journey | https://goasiantours.com/thailands-hidden-gems-unique-places-you-wont-want-to-miss-2/ | Vietnam |
+| Thailand’s Hidden Gems: Unique Places You Won’t Want to Miss | https://goasiantours.com/thailands-hidden-gems-unique-places-you-wont-want-to-miss/ | Thailand |
+| The Ultimate Thailand Travel Guide: Best Beaches, Temples, and Experiences | https://goasiantours.com/the-ultimate-thailand-travel-guide-best-beaches-temples-and-experiences/ | Thailand |
+| Top 10 Must-Visit Destinations in Thailand for an Unforgettable Vacation | https://goasiantours.com/top-10-must-visit-destinations-in-thailand-for-an-unforgettable-vacation/ | Thailand |
+| A Complete Japan Travel Guide: Culture, Food, and Bucket-List Experiences | https://goasiantours.com/a-complete-japan-travel-guide-culture-food-and-bucket-list-experiences/ | Japan |
+| Top 10 Must-Visit Places in Japan for First-Time Travellers | https://goasiantours.com/top-10-must-visit-places-in-japan-for-first-time-travellers/ | Japan |
+| The Best Time to Visit Japan: Seasons, Festivals, and Travel Tips | https://goasiantours.com/the-best-time-to-visit-japan-seasons-festivals-and-travel-tips/ | Japan |
+| Ultimate Guide to Food and Dining Experiences in Southeast Asia | https://goasiantours.com/ultimate-guide-to-food-and-dining-experiences-in-southeast-asia/ | Uncategorized |
+| Cultural Etiquette Tips for Traveling in Asia: What You Need to Know | https://goasiantours.com/cultural-etiquette-tips-for-traveling-in-asia-what-you-need-to-know/ | Uncategorized |
+| Best Times to Visit Southeast Asia: Weather, Festivals, and Deals | https://goasiantours.com/best-times-to-visit-southeast-asia-weather-festivals-and-deals/ | Uncategorized |
+| Top 10 Must-Visit Destinations in Asia for First-Time Travelers | https://goasiantours.com/top-10-must-visit-destinations-in-asia-for-first-time-travelers/ | Uncategorized |
+| The Ultimate Southeast Asia Travel Bucket List | https://goasiantours.com/the-ultimate-southeast-asia-travel-bucket-list/ | Uncategorized |

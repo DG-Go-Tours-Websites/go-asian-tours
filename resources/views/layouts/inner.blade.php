@@ -1,27 +1,36 @@
 @extends('layouts.app')
 
-{{-- Inner page layout copied from goasiantours.com (About, Contact, FAQ, Terms, package and blog pages ...):
-     photo hero with the survey, content column + "More reasons to choose us" sidebar, then optional extra sections,
-     testimonial cards and "Contact Us Today".
-     Data (pass with @extends): heroImage, heroEyebrow, heroTitle, heroAccent, heroText (HTML), sidebar (bool),
-     testimonialsOn (bool), contactToday (bool). Sections: main, after. --}}
+{{-- Inner page layout in the goasiantours.com style (About, Why Us, Contact, FAQs, Team, Testimonials, Terms, content pages):
+     photo banner with the page h1, the page content, optional extra sections, then testimonials (only when switched on)
+     and "Request a quote".
+     Data (pass with @extends): heroImage (media path), heroTitle (the h1, default the page title), heroText (plain text),
+     wide (bool: no narrow text column), testimonialsOn (bool), contactToday (bool). Sections: main, after. --}}
+@php
+    $banner = \App\Models\Media::forPath($heroImage ?? null) ?? \App\Models\Media::byStem('gat-hero-2') ?? \App\Models\Media::byStem('gat-hero-1');
+@endphp
+@if($banner)
+    @push('head')
+        <link rel="preload" as="image" href="{{ $banner->url(1280) }}" imagesrcset="{{ $banner->srcset() }}" imagesizes="100vw" fetchpriority="high">
+    @endpush
+@endif
 @section('content')
-    @include('partials.gat.survey-hero', [
-        'image' => $heroImage ?? null, 'eyebrow' => $heroEyebrow ?? 'Authentic Scotland Experiences',
-        'title' => $heroTitle ?? 'Find the best value vacation', 'accent' => $heroAccent ?? 'Trip To Scotland',
-        'text' => $heroText ?? 'Discover the Highlands and Islands via <strong>self-drive</strong>, <strong>chauffeur-driven</strong>, or guided <strong>coach tours</strong>, complete with expert local insights and boutique accommodations.',
-        'h1' => false,
-    ])
-    @if(View::hasSection('main') || ($sidebar ?? true))
-    <div class="container-x py-14 lg:py-20 {{ ($sidebar ?? true) ? 'grid items-start gap-12 lg:grid-cols-[minmax(0,1fr)_19rem] lg:gap-16' : '' }}">
-        <div class="min-w-0">@yield('main')</div>
-        @if($sidebar ?? true)@include('partials.gat.sidebar')@endif
-    </div>
+    <section class="relative isolate overflow-hidden pb-16 pt-32 text-center text-white sm:pb-20 sm:pt-44" aria-labelledby="page-title">
+        @if($banner)<x-picture :path="$banner->path" priority hires sizes="100vw" class="absolute inset-0 -z-20 h-full w-full object-cover"/>@endif
+        <div class="absolute inset-0 -z-10 bg-brand-pine-dark/60" aria-hidden="true"></div>
+        <div class="container-x max-w-3xl">
+            <h1 id="page-title" class="uppercase text-white text-[2rem] leading-tight sm:text-5xl">{{ $heroTitle ?? $page->title ?? '' }}</h1>
+            @if(! empty($heroText))<p class="mx-auto mt-5 max-w-2xl text-white/90 sm:text-lg">{{ $heroText }}</p>@endif
+        </div>
+    </section>
+    @if(View::hasSection('main'))
+        <div class="bg-white py-14 lg:py-20">
+            <div class="container-x {{ ($wide ?? false) ? '' : 'max-w-3xl' }}">@yield('main')</div>
+        </div>
     @endif
     @yield('after')
     @if($testimonialsOn ?? true)
-        @include('partials.gat.testimonial-cards', ['testimonials' => $testimonials ?? \App\Models\Testimonial::forPage(), 'title' => 'See <span class="text-brand-teal">what people are saying</span> about this trip'])
+        @include('partials.gat.testimonials', ['testimonials' => $testimonials ?? \App\Models\Testimonial::active()->get()])
     @endif
-    @if($contactToday ?? true)@include('partials.gat.contact-today')@endif
+    @if($contactToday ?? true)@include('partials.gat.request-quote')@endif
 @endsection
 @section('flush_footer', '1')

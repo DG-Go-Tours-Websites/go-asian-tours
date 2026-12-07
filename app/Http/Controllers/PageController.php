@@ -45,7 +45,7 @@ class PageController extends Controller
     {
         return view('pages.testimonials', [
             'testimonials' => Testimonial::active()->get(),
-            'seo' => Seo::make('Traveler Testimonials', 'What travelers say about planning their Scotland vacation with us.', [
+            'seo' => Seo::make('Traveler Testimonials', 'What travelers say about their journeys across Asia with Go Asian Tours.', [
                 'canonical' => route('testimonials'),
                 'breadcrumbs' => [['name' => 'Home', 'url' => url('/')], ['name' => 'Testimonials', 'url' => route('testimonials')]],
             ]),
@@ -58,7 +58,7 @@ class PageController extends Controller
 
         return view('pages.faqs', [
             'faqs' => $faqs,
-            'seo' => Seo::make('Frequently Asked Questions', 'Answers about our self drive, chauffeur driven and coach tours of Scotland, quotes and planning.', [
+            'seo' => Seo::make('Frequently Asked Questions', 'Answers about our bespoke luxury tours of Asia: experiences, planning, bookings, guides, accommodation and travel advice.', [
                 'canonical' => route('faqs'), 'schema' => [Seo::faqSchema($faqs)],
                 'breadcrumbs' => [['name' => 'Home', 'url' => url('/')], ['name' => 'FAQs', 'url' => route('faqs')]],
             ]),
@@ -81,10 +81,10 @@ class PageController extends Controller
         ]);
     }
 
-    /** /{slug}: a landing page or content page copied from goasiantours.com (pages.slug). */
+    /** /{slug}: a content page (pages.slug, Admin > Pages), or an old goasiantours.com article address. */
     public function show(string $slug)
     {
-        $page = Page::where('slug', $slug)->whereIn('template', ['landing', 'content'])->first();
+        $page = Page::where('slug', $slug)->where('template', 'content')->first();
         if (! $page) {
             // goasiantours.com articles lived at /{slug}/
             abort_unless(\App\Models\Post::where('slug', $slug)->where('is_published', true)->exists(), 404);
@@ -92,10 +92,6 @@ class PageController extends Controller
             return redirect()->route('blog.show', $slug, 301);
         }
         $crumbs = [['name' => 'Home', 'url' => url('/')], ['name' => $page->title, 'url' => url($slug)]];
-
-        if ($page->template === 'landing') {
-            return self::landing($page, $crumbs);
-        }
 
         $slugs = $page->data['packages'] ?? [];
         $packages = Package::published()->whereIn('slug', $slugs)->with(['tourType', 'images'])->get()
@@ -112,23 +108,6 @@ class PageController extends Controller
         return view('pages.content', [
             'page' => $page, 'content' => $content, 'h1' => $h1, 'hero' => $page->data['hero'] ?? [], 'packages' => $packages,
             'seo' => Seo::make($page->seo_title ?: $page->title, $page->meta_description, ['image' => $page->og_image, 'noindex' => $page->noindex, 'breadcrumbs' => $crumbs]),
-        ]);
-    }
-
-    /** Render a landing page (typed sections in pages.data.sections). Also used for the tour type pages. */
-    public static function landing(Page $page, array $crumbs)
-    {
-        $sections = $page->data['sections'] ?? [];
-        $slugs = collect($sections)->flatMap(fn ($s) => array_merge($s['packages'] ?? [], collect($s['groups'] ?? [])->flatMap(fn ($g) => $g[1])->all()))->unique()->all();
-        $faqs = collect($sections)->where('type', 'faq')->flatMap(fn ($s) => $s['items'] ?? [])->map(fn ($f) => (object) ['question' => $f[0], 'answer' => $f[1]]);
-
-        return view('landing.show', [
-            'page' => $page, 'sections' => $sections, 'testimonials' => Testimonial::forPage(),
-            'packagesBySlug' => Package::published()->whereIn('slug', $slugs)->with(['tourType', 'images'])->get()->keyBy('slug'),
-            'seo' => Seo::make($page->seo_title ?: $page->title, $page->meta_description, [
-                'image' => $page->og_image ?: (collect($sections)->firstWhere('type', 'hero')['image'] ?? null),
-                'noindex' => $page->noindex, 'breadcrumbs' => $crumbs, 'schema' => array_values(array_filter([Seo::faqSchema($faqs)])),
-            ]),
         ]);
     }
 }

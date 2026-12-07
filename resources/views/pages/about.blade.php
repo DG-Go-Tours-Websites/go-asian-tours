@@ -1,8 +1,13 @@
-{{-- About Us, laid out like goasiantours.com/about-us: survey hero, text + sidebar, testimonials, Contact Us Today.
-     Text: Admin > Pages > About (copied from the source by `php artisan source:import`). --}}
-@extends('layouts.inner')
+{{-- About Us, copied from goasiantours.com/about-us/: Bespoke Journeys, Our Story, What Sets Us Apart (Admin > Pages > About),
+     then the GoAsianTours Standard and partners. --}}
+@extends('layouts.inner', ['heroImage' => \App\Models\Media::byStem('gat-about-thumb')?->path])
 
 @section('main')
-    <h1 class="text-center text-3xl font-extrabold uppercase sm:text-4xl">About <span class="text-brand-copper">Us</span></h1>
-    <div class="gat-prose mt-6">{!! $content !!}</div>
+    <div class="gat-prose">{!! $content !!}</div>
+    <p class="mt-10 text-center"><button type="button" class="btn btn-primary" @click="$store.modal.show()">Get Quote</button></p>
+@endsection
+
+@section('after')
+    @include('partials.gat.standard')
+    @include('partials.gat.partners')
 @endsection

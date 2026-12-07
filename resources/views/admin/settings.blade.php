@@ -23,8 +23,10 @@
         <x-admin.field name="phone_display" label="Phone as shown on the page" :value="$site['phone_display']" help="e.g. +1 (555) 123-4567"/>
         <x-admin.field name="email" label="Public email" type="email" :value="$site['email']"/>
         <x-admin.field name="address" label="Address" :value="$site['address']"/>
+        <x-admin.field name="opening_hours" label="Opening hours (one line per day range)" type="textarea" :value="$site['opening_hours'] ?? ''"/>
         <x-admin.field name="facebook_url" label="Facebook URL" :value="$site['facebook_url']"/>
         <x-admin.field name="instagram_url" label="Instagram URL" :value="$site['instagram_url']"/>
+        <x-admin.field name="tiktok_url" label="TikTok URL" :value="$site['tiktok_url']"/>
         <x-admin.field name="youtube_url" label="YouTube URL" :value="$site['youtube_url']"/>
         <x-admin.field name="footer_text" label="Footer text" :value="$site['footer_text']"/>
     </section>

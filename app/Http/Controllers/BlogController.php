@@ -11,7 +11,7 @@ class BlogController extends Controller
     {
         return view('blog.index', [
             'posts' => Post::published()->paginate(17),
-            'seo' => Seo::make('Scotland Travel Blog', 'Travel guides, itineraries and ideas for planning a Scotland vacation: castles, glens, whisky and island escapes.', [
+            'seo' => Seo::make('Our Articles: Asia Travel Guides', 'Travel guides, itineraries and ideas for planning a luxury journey across Japan, Thailand, Vietnam, Singapore and the rest of Asia.', [
                 'canonical' => route('blog.index'),
                 'breadcrumbs' => [['name' => 'Home', 'url' => url('/')], ['name' => 'Travel guides', 'url' => route('blog.index')]],
             ]),
@@ -24,6 +24,7 @@ class BlogController extends Controller
 
         return view('blog.show', [
             'post' => $post,
+            'related' => Post::published()->where('id', '!=', $post->id)->when($post->category, fn ($q) => $q->where('category', $post->category))->take(3)->get(),
             'seo' => Seo::make($post->seo_title ?: $post->title, $post->meta_description ?: $post->excerpt, [
                 'image' => $post->image, 'noindex' => $post->noindex, 'type' => 'article',
                 'breadcrumbs' => [['name' => 'Home', 'url' => url('/')], ['name' => 'Travel guides', 'url' => route('blog.index')], ['name' => $post->title, 'url' => route('blog.show', $post->slug)]],

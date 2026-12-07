@@ -1,10 +1,10 @@
-{{-- Home hero survey, styled like goasiantours.com: white card with a thick red border, centred question, bordered tiles
+{{-- Hero survey, styled like goasiantours.com: white card with a thick copper bottom border, question, bordered tiles
      (flag images when the option icon is an image path). Same Alpine logic (heroQuiz) and the same <x-enquiry-form> as
      <x-hero-quiz>, so every answer still posts to POST /enquiry. --}}
 @php $steps = \App\Models\QuizStep::forQuiz(); $first = $steps[0] ?? null; @endphp
-<section id="quote" aria-labelledby="quiz-title" class="scroll-mt-28 border-4 sm:border-[6px] border-brand-copper bg-white text-brand-pine shadow-2xl"
+<section id="quote" aria-labelledby="quiz-title" class="scroll-mt-28 border-b-8 border-brand-copper-dark bg-white text-ink shadow-2xl"
          x-data="heroQuiz(@js($steps))" x-ref="card">
-    <h2 id="quiz-title" class="sr-only">Find your Scotland vacation: quick survey</h2>
+    <h2 id="quiz-title" class="sr-only">Plan your Asia journey: quick survey</h2>
     <div class="px-4 py-4 sm:px-8 sm:py-5">
         <noscript>
             <p class="text-center text-sm font-bold">Tell us about your trip and we will send a quote.</p>

@@ -33,7 +33,7 @@ class ImageSeeder extends Seeder
         'gat-essence-cultural' => 'A woman in a kimono with a red umbrella on stone steps in an autumn garden in Japan',
         'gat-essence-village' => 'Thatched farmhouses in autumn colours below snow-capped Mount Fuji',
         // destination tiles
-        'gat-dest-japan' => 'A traveler looking through a red torii gate towards a shrine in Japan',
+        'gat-dest-japan' => 'A five-storey pagoda among autumn trees at sunset in Japan',
         'gat-dest-vietnam' => 'Boats with sun umbrellas below a pagoda among limestone peaks in Ninh Binh, Vietnam',
         'gat-dest-thailand' => 'A woman on a beach seen through a sea cave, with limestone islands offshore in Thailand',
         'gat-dest-singapore' => 'The Merlion statue facing the Marina Bay Sands towers in Singapore',

@@ -14,15 +14,12 @@ class TourTypeController extends Controller
     {
         $type = TourType::where('slug', $slug)->where('is_active', true)->firstOrFail();
 
-        // Tour type pages copied from goasiantours.com (/selfdrive, /chauffeur-driven, /coach-tours): Admin > Pages "tour-{slug}"
-        if ($landing = Page::where('key', "tour-{$type->slug}")->where('template', 'landing')->first()) {
-            return PageController::landing($landing, [['name' => 'Home', 'url' => url('/')], ['name' => $type->name, 'url' => route('tours.show', $type->slug)]]);
-        }
         $packages = $type->packages()->published()->with(['tourType', 'destination', 'images'])->get();
 
         [$faqs, $ownFaqs] = Faq::forPage('tour_type_id', $type->id);
 
         return view('tours.show', [
+            'countries' => \App\Models\Destination::active()->whereIn('slug', array_keys(array_filter(\Database\Seeders\CatalogSeeder::regionForCountry(), fn ($r) => $r === $type->slug)))->get(),
             'page' => Page::byKey('home'), 'testimonials' => Testimonial::forPage('tour_type_id', $type->id), 'faqs' => $faqs, 'ownFaqs' => $ownFaqs,
             'type' => $type, 'packages' => $packages, 'others' => TourType::active()->where('id', '!=', $type->id)->get(),
             'seo' => Seo::make($type->seo_title ?: "{$type->name} Tours", $type->meta_description ?: $type->summary, [

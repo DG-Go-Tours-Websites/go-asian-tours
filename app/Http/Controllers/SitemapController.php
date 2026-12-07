@@ -14,7 +14,7 @@ class SitemapController extends Controller
     {
         $urls = [['loc' => url('/'), 'mod' => Page::where('key', 'home')->value('updated_at'), 'pri' => '1.0']];
 
-        foreach (['about' => 'about', 'team' => 'team', 'contact' => 'contact', 'terms' => 'terms', 'privacy' => 'privacy'] as $key => $route) {
+        foreach (['about' => 'about', 'why' => 'why', 'team' => 'team', 'contact' => 'contact', 'terms' => 'terms', 'privacy' => 'privacy'] as $key => $route) {
             $page = Page::where('key', $key)->first();
             if ($page && ! $page->noindex) {
                 $urls[] = ['loc' => route($route), 'mod' => $page->updated_at, 'pri' => in_array($key, ['terms', 'privacy']) ? '0.3' : '0.6'];
@@ -36,9 +36,9 @@ class SitemapController extends Controller
         foreach (Destination::active()->get() as $d) {
             $urls[] = ['loc' => route('destinations.show', $d->slug), 'mod' => $d->updated_at, 'pri' => '0.8'];
         }
-        // landing and content pages copied from goasiantours.com (/{slug})
-        foreach (Page::whereNotNull('slug')->whereIn('template', ['landing', 'content'])->where('noindex', false)->get() as $page) {
-            $urls[] = ['loc' => route('pages.show', $page->slug), 'mod' => $page->updated_at, 'pri' => $page->template === 'landing' ? '0.8' : '0.6'];
+        // content pages made in Admin > Pages (/{slug})
+        foreach (Page::whereNotNull('slug')->where('template', 'content')->where('noindex', false)->get() as $page) {
+            $urls[] = ['loc' => route('pages.show', $page->slug), 'mod' => $page->updated_at, 'pri' => '0.6'];
         }
         foreach (Package::published()->where('noindex', false)->get() as $p) {
             $urls[] = ['loc' => $p->url(), 'mod' => $p->updated_at, 'pri' => '0.7'];

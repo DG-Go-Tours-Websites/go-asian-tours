@@ -6,22 +6,30 @@ use App\Models\QuizOption;
 use App\Models\QuizStep;
 use Illuminate\Database\Seeder;
 
-/** Hero quiz steps (the final contact step is built into the form, not stored). */
+/**
+ * Hero survey steps, copied from the goasiantours.com survey (the Ninja Forms survey in the hero of each country page,
+ * copied 2026-12-07). The final contact step is built into the form, not stored. The "Where are you going?" step is
+ * added from the source's quote form ("Preferred Destination(s)", which lists Japan, Thailand, Singapore and Vietnam)
+ * with all 19 countries.
+ */
 class QuizSeeder extends Seeder
 {
     public function run(): void
     {
+        $countries = ['Japan', 'Thailand', 'Vietnam', 'Singapore', 'Malaysia', 'Indonesia', 'India', 'Sri Lanka', 'Nepal', 'Maldives',
+            'China', 'Philippines', 'Laos', 'Cambodia', 'Bhutan', 'Mongolia', 'Tibet', 'Taiwan', 'South Korea', 'Not sure yet'];
         $steps = [
-            ['destination', 'Would you like to visit?', 'tiles', [['Scotland', '/images/site/flag-scotland.png'], ['England', '/images/site/flag-england.png'], ['Wales', '/images/site/flag-wales.png']]],   // goasiantours.com first question
             ['time_of_year', 'What time of year do you want to travel?', 'tiles', [['Spring', '🌸'], ['Summer', '☀️'], ['Autumn', '🍂'], ['Winter', '❄️']]],
+            ['destination', 'Where are you going?', 'dropdown', array_map(fn ($c) => [$c, null], $countries)],
             ['travel_style', 'What is your favourite way to see a new country?', 'tiles', [
-                ['By coach with other travellers', '🚌'], ['Driving yourself', '🚗'], ['With a tour guide driving', '🧭'], ["Don't know", '❓']]],
-            ['group_size', 'How many people are in your group?', 'dropdown', array_map(fn ($n) => [(string) $n, null], [1, 2, 3, 4, 5, 6, 7, 8, '9 or more'])],
-            ['nights', 'How many nights?', 'dropdown', array_map(fn ($n) => [(string) $n, null], [...range(1, 20), '21+'])],
-            ['flights_booked', 'Have you booked flights?', 'tiles', [['Yes', '✈️'], ['No', '🛫']]],
-            ['budget', 'Have you a budget in mind for your trip?', 'tiles', [['$1K per person', '💵'], ['$2K per person', '💵'], ['$3K per person', '💰'], ['$4K+ per person', '💰']]],
-            ['likelihood', 'How likely are you to come?', 'tiles', [
-                ["I'm 100% sure I'm going", '✅'], ["I'm 80% sure", '👍'], ['50/50', '🤔'], ["Unsure, just researching", '🔎']]],
+                ['Driving yourself', '🚗'], ['With a tour guide driving', '🧭'], ["Don't know", '❓']]],
+            ['group_size', 'How many people are in your group?', 'dropdown', array_map(fn ($n) => [(string) $n, null], [...range(1, 20), '21+'])],
+            ['days', 'How many days do you want to stay for?', 'dropdown', array_map(fn ($n) => [(string) $n, null], [...range(1, 20), '21+'])],
+            ['flights_booked', 'Have you booked your flights?', 'tiles', [['Yes', '✈️'], ['No', '🛫']]],
+            ['budget', 'Do you have a budget in mind for your trip?', 'tiles', [['$2K per person', '💵'], ['$4K per person', '💰'], ['$6K per person', '💰']]],
+            ['likelihood', 'How likely are you to visit?', 'tiles', [
+                ["I'm 80% sure I'm going", '👍'], ["I'm 50/50", '🤔'], ['Unsure, just researching', '🔎']]],
+            ['age_range', 'What is your age range?', 'tiles', [['Under 30', null], ['30-40', null], ['40-50', null], ['50-60+', null]]],
         ];
 
         foreach ($steps as $i => [$key, $question, $type, $options]) {

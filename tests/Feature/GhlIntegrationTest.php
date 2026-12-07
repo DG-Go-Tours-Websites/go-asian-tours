@@ -43,9 +43,9 @@ class GhlIntegrationTest extends TestCase
     {
         $builder = new GhlPayloadBuilder();
         $cases = [
-            'Self Drive' => ['quiz_answers' => ['travel_style' => 'Driving yourself']],
-            'Chauffeur Driven' => ['quiz_answers' => [], 'special_request' => 'Interested in: Chauffeur Driven.', 'page_url' => 'https://x.test/'],
-            'Coach Tours' => ['quiz_answers' => [], 'page_url' => 'https://x.test/scotland-coach-tours?gclid=1'],
+            'Southeast Asia' => ['quiz_answers' => ['destination' => 'Thailand']],
+            'East Asia' => ['quiz_answers' => [], 'special_request' => 'I would like to plan a Japan journey.', 'page_url' => 'https://x.test/'],
+            'South Asia & the Himalayas' => ['quiz_answers' => [], 'page_url' => 'https://x.test/destinations/nepal?gclid=1'],
         ];
         foreach ($cases as $type => $data) {
             $e = $this->enquiry('hero_quiz', $data);
@@ -53,7 +53,7 @@ class GhlIntegrationTest extends TestCase
             $this->assertContains("tour type: {$type}", $builder->tags($e));
         }
 
-        $unclear = $this->enquiry('hero_quiz', ['quiz_answers' => ['travel_style' => "Don't know"], 'page_url' => 'https://x.test/']);
+        $unclear = $this->enquiry('hero_quiz', ['quiz_answers' => ['destination' => 'Not sure yet'], 'page_url' => 'https://x.test/']);
         $this->assertArrayNotHasKey(GhlFields::TOUR_TYPE, $builder->fieldValues($unclear));
     }
 

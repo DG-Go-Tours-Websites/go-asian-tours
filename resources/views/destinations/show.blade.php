@@ -1,67 +1,60 @@
 @extends('layouts.app')
 
-{{-- One destination, laid out like gobelgiumtrips.com/destinations/bruges: quiz hero, "Discover X", the trips that visit it,
-     more destinations, and a "Ready for X?" closing band. --}}
+{{-- One country, laid out like goasiantours.com/destinations/{country}/ (copied 2026-12-07): survey hero "Experience X", consult
+     strip, Top Packages in X, Best Places to Visit in X, Exclusive Offers, testimonials (only when switched on), partners,
+     articles, request a quote. --}}
+@php
+    $places = $destination->placeList();
+    $placeImages = $destination->place_images ?? [];
+    $intro = trim(html_entity_decode(strip_tags((string) $destination->description), ENT_QUOTES | ENT_HTML5, 'UTF-8')) ?: $destination->summary;
+@endphp
 @section('content')
-@include('partials.collection-hero', [
-    'heroImage' => $destination->image, 'eyebrow' => $destination->tagline ?: 'Discover '.$destination->name,
-    'title' => 'Explore', 'accent' => $destination->name, 'lead' => $destination->summary,
-])
-@php $places = $destination->placeList(); @endphp
+@include('partials.gat.survey-hero', ['image' => $destination->image, 'title' => 'Experience '.$destination->name, 'text' => $intro])
+@include('partials.gat.consult-strip')
 
-{{-- ABOUT --}}
-<section class="bg-white py-16 sm:py-24" aria-labelledby="about-dest">
-    <div class="container-x max-w-3xl text-center">
-        <p class="eyebrow centered text-brand-copper-dark">About {{ $destination->name }}</p>
-        <h2 id="about-dest" class="mt-4">Discover <em class="font-medium italic text-brand-copper">{{ $destination->name }}</em></h2>
-        <span class="flag-rule centered" aria-hidden="true"></span>
-        @if($destination->description)<div class="prose-ggt mx-auto mt-6 text-left sm:text-center">{!! $destination->description !!}</div>
-        @elseif($destination->summary)<p class="mt-6 text-lg text-ink-soft">{{ $destination->summary }}</p>@endif
-        @if($places)
-            <ul class="mt-8 flex flex-wrap justify-center gap-2" aria-label="Highlights of the region">
-                @foreach($places as [$name, $note])
-                    <li class="inline-flex items-center gap-1.5 rounded-full border border-brand-sand bg-brand-frost px-3.5 py-1.5 text-sm font-semibold text-brand-pine" @if($note) title="{{ $note }}" @endif>
-                        <x-icon name="pin" class="size-4 text-brand-copper"/>{{ $name }}</li>
-                @endforeach
-            </ul>
-        @endif
-        <x-button class="mt-8" data-title="Get a quote: {{ $destination->name }}" data-prefill="Interested in: {{ $destination->name }}."
-                  @click="$store.modal.show({form:'package_quote', ...$el.dataset})">Get a free quote <x-icon name="arrow-right" class="w-5 h-5"/></x-button>
-    </div>
-</section>
-
-{{-- TRIPS --}}
-<section class="bg-brand-mist py-16 sm:py-24" aria-labelledby="dest-pkgs">
+{{-- TOP PACKAGES --}}
+<section class="gat-section-grey py-20 sm:py-24" aria-labelledby="pk-title">
     <div class="container-x">
-        <div class="mb-10 flex flex-wrap items-end justify-between gap-6">
-            <div class="max-w-2xl">
-                <h2 id="dest-pkgs">Trips that visit <em class="font-medium italic text-brand-copper">{{ $destination->name }}</em></h2>
-                <span class="flag-rule" aria-hidden="true"></span>
-                <p class="mt-5 text-base text-ink-soft sm:text-lg">Sample trips to start from. Every one can be changed to fit your dates, pace and budget.</p>
+        @include('partials.gat.title', ['id' => 'pk-title', 'ornament' => 'diamond', 'title' => 'Top Packages in '.$destination->name])
+        @if($packages->isNotEmpty())
+            <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                @foreach($packages as $p)<x-gat-package-card :package="$p"/>@endforeach
             </div>
-            <x-button :href="route('packages.index', ['destination' => $destination->slug])" variant="outline" size="sm">Filter all packages <x-icon name="arrow-right" class="h-4 w-4"/></x-button>
-        </div>
-        @if($packages->isEmpty())<p class="text-ink-soft">No packages listed here yet. Ask us for a tailored trip.</p>
-        @else<div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">@foreach($packages as $p)<x-package-card :package="$p"/>@endforeach</div>@endif
+        @else
+            <p class="mx-auto mt-8 max-w-xl text-center text-ink-soft">Tell us what you would like to see in {{ $destination->name }} and we will design a private journey around you.</p>
+            <p class="mt-6 text-center"><button type="button" class="btn btn-primary" @click="$store.modal.show()">Get Quote</button></p>
+        @endif
     </div>
 </section>
 
-{{-- MORE DESTINATIONS --}}
-@if($others->isNotEmpty())
-<section class="bg-white py-16 sm:py-24" aria-labelledby="dest-more">
+{{-- BEST PLACES TO VISIT --}}
+@if($places)
+<section class="bg-white py-20 sm:py-24" aria-labelledby="places-title">
     <div class="container-x">
-        <h2 id="dest-more">More destinations to <em class="font-medium italic text-brand-copper">explore</em></h2>
-        <span class="flag-rule" aria-hidden="true"></span>
-        <div class="mt-10">@include('partials.collection-tiles', ['items' => $others, 'itemRoute' => 'destinations.show'])</div>
+        @include('partials.gat.title', ['id' => 'places-title', 'title' => $destination->places_title ?: 'Best Places to Visit in '.$destination->name, 'intro' => $destination->places_intro])
+        <div data-carousel="all" class="mt-10 flex snap-x snap-mandatory gap-2 overflow-x-auto pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+            @foreach($places as [$name, $note])
+                <figure class="flex w-[80%] shrink-0 snap-start flex-col sm:w-[calc(50%-0.25rem)] lg:w-[calc(33.333%-0.35rem)]">
+                    <div class="aspect-[4/3] overflow-hidden bg-brand-frost">
+                        @if($p = $placeImages[$name] ?? null)<x-picture :path="$p" sizes="(min-width: 1024px) 30vw, 80vw" class="h-full w-full object-cover"/>@endif
+                    </div>
+                    <figcaption class="flex-1 bg-brand-pine px-4 py-3 text-white">
+                        <span class="block font-bold">{{ $name }}, {{ $destination->name }}</span>
+                        @if($note)<span class="mt-1 block text-xs text-white/80">{{ $note }}</span>@endif
+                    </figcaption>
+                </figure>
+            @endforeach
+        </div>
+        <p class="mt-8 text-center"><button type="button" class="btn btn-primary" data-title="Plan your {{ $destination->name }} journey" @click="$store.modal.show({form:'header_modal', ...$el.dataset})">Get Quote <x-icon name="arrow-right" class="size-4"/></button></p>
     </div>
 </section>
 @endif
 
-{{-- REVIEWS: this destination's own (Admin > Testimonials "About"), else the general ones --}}
-@include('partials.sections.reviews', ['reviewsTitle' => $testimonials->first()?->destination_id === $destination->id ? 'What travelers say about '.$destination->name : null])
-
-{{-- FAQ: this destination's own (Admin > FAQs "Shows on"), else the general ones --}}
-@include('partials.sections.faq', ['faqTitle' => $ownFaqs ? 'Questions about '.$destination->name : null])
-
-@include('partials.ready-band', ['eyebrow' => $destination->name, 'before' => 'Ready for', 'emphasis' => $destination->name.'?', 'subject' => $destination->name])
+@include('partials.gat.offer-band')
+@include('partials.gat.testimonials', ['testimonials' => $testimonials])
+@include('partials.gat.partners')
+@include('partials.gat.articles', ['posts' => $posts])
+@include('partials.gat.request-quote')
 @endsection
+
+@section('flush_footer', '1')

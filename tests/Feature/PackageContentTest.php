@@ -10,38 +10,37 @@ use Database\Seeders\CatalogSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
-/** The Scotland starter catalogue (database/seeders/data/scotland.php) is complete and stays marked as SAMPLE. */
+/** The catalogue (database/seeders/data/asia.php) and the 116 packages copied from goasiantours.com by `source:import`. */
 class PackageContentTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_catalogue_has_the_tour_types_destinations_styles_and_sample_packages(): void
+    public function test_catalogue_has_the_regions_countries_styles_and_real_packages(): void
     {
         $this->seedContent();
 
-        $this->assertSame(['self-drive', 'chauffeur-driven', 'coach-tours'], TourType::orderBy('sort')->pluck('slug')->all());
-        $this->assertSame(['edinburgh', 'isle-of-skye', 'loch-ness', 'glencoe', 'st-andrews'], Destination::orderBy('sort')->pluck('slug')->all());
-        $this->assertSame(6, TravelStyle::count());
-        $this->assertGreaterThanOrEqual(9, Package::count());
+        $this->assertSame(['east-asia', 'southeast-asia', 'south-asia'], TourType::orderBy('sort')->pluck('slug')->all());
+        $this->assertSame(19, Destination::count());
+        $this->assertSame(8, TravelStyle::count());
+        $this->assertSame(116, Package::count());
 
         foreach (Package::all() as $p) {
-            $this->assertTrue($p->is_sample, "{$p->slug} must stay a SAMPLE until confirmed");
-            $this->assertCount(4, $p->highlightItems(), $p->slug);
-            $this->assertCount($p->nights + 1, $p->itinerary, "{$p->slug}: one day per night plus departure");
-            $this->assertNotEmpty($p->inclusions);
-            $this->assertNotEmpty($p->travelStyles, $p->slug);
+            $this->assertFalse((bool) $p->is_sample, $p->slug);
+            $this->assertNotEmpty($p->source_url, $p->slug);
             $this->assertNull($p->rating, 'never invent ratings');
-            $this->assertStringNotContainsStringIgnoringCase('germany', json_encode($p->toArray()));
+            $this->assertStringNotContainsStringIgnoringCase('scotland', $p->title);
         }
+        $this->assertSame(3, Package::where('is_featured', true)->count());
     }
 
-    public function test_package_page_shows_overview_highlights_itinerary_and_inclusions(): void
+    public function test_package_page_shows_duration_itinerary_and_inclusions(): void
     {
         $this->seedContent();
-        $p = Package::where('slug', 'isle-of-skye-and-west-highlands-self-drive')->firstOrFail();
+        $p = Package::where('slug', 'the-art-of-japanese-discovery')->firstOrFail();
 
-        $this->get($p->url())->assertOk()->assertSee($p->title)->assertSee('The Fairy Pools')->assertSee('Day 3: Trotternish')
-            ->assertSee('Rental car');
+        $this->get($p->url())->assertOk()->assertSee($p->title)->assertSee('8 Days / 7 Nights')
+            ->assertSee('ARRIVAL IN TOKYO')->assertSee('Private Transfers')->assertSee('Enquire Now')
+            ->assertSee('name="form_name" value="package_quote"', false);
     }
 
     public function test_reseeding_never_overwrites_admin_edits(): void
@@ -49,8 +48,12 @@ class PackageContentTest extends TestCase
         $this->seedContent();
         $p = Package::firstOrFail();
         $p->update(['title' => 'Edited in the admin']);
+        $d = Destination::firstOrFail();
+        $d->update(['tagline' => 'Edited tagline']);
 
         $this->seed(CatalogSeeder::class);
+        $this->artisan('source:import', ['--only' => 'packages', '--no-images' => true])->assertSuccessful();
         $this->assertSame('Edited in the admin', $p->fresh()->title);
+        $this->assertSame('Edited tagline', $d->fresh()->tagline);
     }
 }

@@ -17,8 +17,8 @@ class TravelStyleController extends Controller
 
         return view('travel-styles.index', $this->shared() + [
             'styles' => $styles,
-            'seo' => Seo::make('Scotland Travel Styles: Find the Trip That Suits You',
-                'Slow, scenic, luxury, whisky and food, cultural or active: choose how you like to travel and see Scotland tours planned around it.', [
+            'seo' => Seo::make('Unlock the Essence of Asia: Travel Styles',
+                'City highlights, tropical luxury, history and traditions, wellness, jungle encounters, culinary experiences, cultural trails and scenic village stays: Asia your way.', [
                     'image' => $styles->first()?->image,
                     'breadcrumbs' => [['name' => 'Home', 'url' => url('/')], ['name' => 'Travel styles', 'url' => route('travel-styles.index')]],
                 ]),
@@ -35,7 +35,7 @@ class TravelStyleController extends Controller
         return view('travel-styles.show', ['faqs' => $faqs, 'ownFaqs' => $ownFaqs] + $this->shared('travel_style_id', $style->id) + [
             'style' => $style, 'packages' => $packages,
             'others' => TravelStyle::active()->where('id', '!=', $style->id)->withCount(['packages' => fn ($q) => $q->published()])->get(),
-            'seo' => Seo::make($style->seo_title ?: "{$style->name} Tours of Scotland", $style->meta_description ?: $style->summary, [
+            'seo' => Seo::make($style->seo_title ?: "{$style->name} Tours in Asia", $style->meta_description ?: $style->summary, [
                 'image' => $style->image, 'schema' => $ownFaqs ? [Seo::faqSchema($faqs)] : [],
                 'breadcrumbs' => [['name' => 'Home', 'url' => url('/')], ['name' => 'Travel styles', 'url' => route('travel-styles.index')], ['name' => $style->name, 'url' => route('travel-styles.show', $style->slug)]],
             ]),

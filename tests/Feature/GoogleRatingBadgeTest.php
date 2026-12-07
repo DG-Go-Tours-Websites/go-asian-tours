@@ -22,26 +22,22 @@ class GoogleRatingBadgeTest extends TestCase
         return AdminUser::create(['name' => 'A', 'email' => 'a@example.com', 'password' => 'correct-horse-battery', 'role' => 'admin']);
     }
 
-    public function test_the_badge_shows_only_when_switched_on_with_a_rating(): void
+    public function test_the_badge_is_off_until_switched_on_with_the_real_rating(): void
     {
-        // default: the rating goasiantours.com shows from its Google profile (4.9, 207+ reviews)
-        $this->get('/')->assertOk()->assertSee('Excellent Rated')->assertSee('207+ verified reviews');
-
-        Setting::put('google_rating_enabled', '0'); Setting::flush();   // switched off: hidden everywhere
-        $this->get('/')->assertDontSee('Excellent Rated')->assertDontSee('Excellent reviews on Google');
+        // off by default: the source's rating is not confirmed for this brand (CONTENT_TO_CONFIRM.md)
+        $this->get('/destinations/japan')->assertOk()->assertDontSee('Traveler Rating');
     }
-
     public function test_admin_can_show_the_badge_with_their_rating_and_it_links_to_the_reviews(): void
     {
         $this->actingAs($this->admin(), 'admin')
             ->put('/admin/settings', ['google_rating_enabled' => '1', 'google_rating' => '4.8', 'google_reviews_url' => 'https://g.page/r/example'])
             ->assertRedirect('/admin/settings');
 
-        $this->get('/')->assertOk()->assertSee('4.8')->assertSee('Excellent Rated')->assertSee('Excellent reviews on Google')
+        $this->get('/destinations/japan')->assertOk()->assertSee('4.8/5')->assertSee('Traveler Rating')
             ->assertSee('href="https://g.page/r/example"', false);
 
         $this->put('/admin/settings', ['google_rating_enabled' => '0', 'google_rating' => '4.8']);
-        $this->get('/')->assertDontSee('Traveler Rating');
+        $this->get('/destinations/japan')->assertDontSee('Traveler Rating');
     }
 
     public function test_turning_it_on_without_a_rating_is_ignored_and_bad_ratings_are_rejected(): void

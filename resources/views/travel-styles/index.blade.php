@@ -1,23 +1,31 @@
 @extends('layouts.app')
 
-{{-- Travel styles overview, laid out like gobelgiumtrips.com/travel-styles: quiz hero, photo tile per style (name, tour count, Explore), closing band. --}}
+{{-- /travel-styles: "Unlock the Essence of Asia" (the source home page's theme cards), one tile per style. --}}
 @section('content')
-@include('partials.collection-hero', [
-    'heroImage' => $styles->first()?->image, 'eyebrow' => 'Travel your way',
-    'title' => 'Travel styles', 'accent' => 'for Scotland',
-    'lead' => 'Slow or active, scenic or full of culture, with a dram of single malt or a private driver. Pick a style to see the trips that fit it.',
-])
+@include('partials.gat.survey-hero', ['image' => $styles->first()?->image, 'title' => 'Unlock the Essence of Asia',
+    'text' => 'Choose how you like to travel and we will plan a private journey around it.'])
+@include('partials.gat.consult-strip')
 
-<section class="bg-white py-16 sm:py-24" aria-labelledby="styles-title">
+<section class="bg-white py-20 sm:py-24" aria-labelledby="styles-title">
     <div class="container-x">
-        <div class="mb-10 max-w-2xl">
-            <h2 id="styles-title">All our <em class="font-medium italic text-brand-copper">travel styles</em></h2>
-            <span class="flag-rule" aria-hidden="true"></span>
-            <p class="mt-5 text-base text-ink-soft sm:text-lg">Pick a style to see the trips that fit it. Every style works with self drive, a private driver or a small-group coach.</p>
+        @include('partials.gat.title', ['id' => 'styles-title', 'ornament' => 'diamond', 'title' => 'All Our Travel Styles'])
+        <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            @foreach($styles as $s)
+                <a href="{{ route('travel-styles.show', $s->slug) }}" class="group flex flex-col bg-brand-frost">
+                    <div class="aspect-[4/5] overflow-hidden">@if($s->image)<x-picture :path="$s->image" alt="" sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" class="h-full w-full object-cover transition duration-500 group-hover:scale-105"/>@endif</div>
+                    <div class="flex flex-1 flex-col p-5">
+                        <h3 class="font-display text-lg uppercase">{{ $s->name }}</h3>
+                        @if($s->summary)<p class="mt-2 flex-1 text-sm text-ink-soft">{{ $s->summary }}</p>@endif
+                        <p class="mt-3 text-xs text-ink-soft">{{ $s->packages_count }} {{ \Illuminate\Support\Str::plural('package', $s->packages_count) }}</p>
+                    </div>
+                </a>
+            @endforeach
         </div>
-        @include('partials.collection-tiles', ['items' => $styles, 'itemRoute' => 'travel-styles.show'])
     </div>
 </section>
 
-@include('partials.ready-band', ['eyebrow' => 'Your Scotland trip', 'before' => 'Not sure which', 'emphasis' => 'style suits you?', 'subject' => 'a Scotland trip'])
+@include('partials.gat.offer-band')
+@include('partials.gat.request-quote')
 @endsection
+
+@section('flush_footer', '1')

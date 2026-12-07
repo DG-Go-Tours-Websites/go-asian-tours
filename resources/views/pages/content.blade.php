@@ -1,20 +1,19 @@
-{{-- Content pages copied from goasiantours.com (England, Wales, Private Escorted, Discover Scotland, the older itinerary
-     pages ...): survey hero, the page text, then the packages the source page lists. Edit in Admin > Pages. --}}
-@extends('layouts.inner', ['heroTitle' => $hero[0] ?? 'Find the best value vacation', 'heroAccent' => $hero[1] ?? 'Trip To Scotland'])
+{{-- Content pages (Admin > Pages, template "content"), served at /{slug}: banner with the h1, the page text, then the packages
+     the page lists (data.packages). --}}
+@extends('layouts.inner', ['heroTitle' => $h1 ?? $page->title])
 
 @section('main')
-    <h1 class="text-3xl font-extrabold leading-tight text-brand-teal sm:text-4xl">{{ $h1 ?? $page->title }}</h1>
-    <div class="gat-prose mt-6">{!! $content !!}</div>
-    <p class="mt-10"><button type="button" class="btn btn-primary" @click="$store.modal.show()">Get Free Quote</button></p>
+    <div class="gat-prose">{!! $content !!}</div>
+    <p class="mt-10 text-center"><button type="button" class="btn btn-primary" @click="$store.modal.show()">Get Quote</button></p>
 @endsection
 
 @section('after')
     @if($packages->isNotEmpty())
-        <section class="bg-brand-frost py-16" aria-labelledby="page-pkgs">
+        <section class="gat-section-grey py-16" aria-labelledby="page-pkgs">
             <div class="container-x">
-                @include('partials.gat.heading', ['id' => 'page-pkgs', 'eyebrow' => 'Signature Journeys', 'title' => 'Our most-loved', 'accent' => 'Journeys'])
-                <div class="mx-auto mt-10 grid max-w-6xl gap-5 sm:grid-cols-2 lg:grid-cols-3">
-                    @foreach($packages as $p)<x-gat-trip-card :package="$p"/>@endforeach
+                @include('partials.gat.title', ['id' => 'page-pkgs', 'ornament' => 'diamond', 'title' => 'Featured Packages'])
+                <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                    @foreach($packages as $p)<x-gat-package-card :package="$p"/>@endforeach
                 </div>
             </div>
         </section>

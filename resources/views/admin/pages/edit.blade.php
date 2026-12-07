@@ -12,7 +12,7 @@
             <p class="text-sm text-ink-soft">Leave a box empty to use the default wording shown inside it.</p>
             <div class="grid gap-4 sm:grid-cols-2">
                 @foreach($homeText as $key => [$label, $default])
-                    <x-admin.field :name="'text['.$key.']'" :label="$label" :value="$page->data[$key] ?? ''" :placeholder="$default" :type="in_array($key, ['hero_sub', 'why_intro', 'featured_intro', 'tours_intro', 'cta_text']) ? 'textarea' : 'text'" :rows="2" maxlength="500"/>
+                    <x-admin.field :name="'text['.$key.']'" :label="$label" :value="$page->data[$key] ?? ''" :placeholder="$default" :type="in_array($key, ['hero_sub']) ? 'textarea' : 'text'" :rows="2" maxlength="500"/>
                 @endforeach
             </div>
             <x-admin.image name="hero" label="Hero background image" :current="$page->data['hero_image'] ?? null"/>

@@ -85,7 +85,7 @@ class Seo
                 $schema[$prop] = $v;
             }
         }
-        $sameAs = array_values(array_filter([Setting::get('facebook_url'), Setting::get('instagram_url'), Setting::get('youtube_url')]));
+        $sameAs = array_values(array_filter([Setting::get('facebook_url'), Setting::get('instagram_url'), Setting::get('tiktok_url'), Setting::get('youtube_url')]));
         if ($sameAs) {
             $schema['sameAs'] = $sameAs;
         }
@@ -97,9 +97,10 @@ class Seo
     public static function fontPreloads(): array
     {
         $urls = [];
-        foreach (['inter/files/inter-latin-wght-normal.woff2'] as $f) {
+        // the two fonts used above the fold: Satoshi Regular (text) and Mansory (headings, menu, buttons)
+        foreach (['Satoshi-Regular.woff2', 'Mansory.woff'] as $f) {
             try {
-                $urls[] = Vite::asset("node_modules/@fontsource-variable/{$f}");
+                $urls[] = Vite::asset("resources/fonts/{$f}");
             } catch (\Throwable) {
             }
         }

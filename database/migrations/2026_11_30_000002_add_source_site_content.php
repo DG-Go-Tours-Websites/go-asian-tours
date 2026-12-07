@@ -7,7 +7,7 @@ use Illuminate\Support\Facades\Schema;
 /**
  * Schema for the pages, packages and reviews copied from goasiantours.com (`php artisan source:import`):
  * pages get a public slug and a template (landing = typed sections in data.sections, content = rich text page),
- * packages can be outside Scotland (destination optional, region), carry overnights and day photos,
+ * packages carry a region and an optional destination, carry overnights and day photos,
  * testimonials keep their photo.
  */
 return new class extends Migration
@@ -19,7 +19,7 @@ return new class extends Migration
             $t->string('template', 20)->nullable()->after('slug');
         });
         Schema::table('packages', function (Blueprint $t) {
-            $t->string('region', 30)->nullable()->after('destination_id');   // scotland, england, wales, britain, scotland-ireland
+            $t->string('region', 30)->nullable()->after('destination_id');   // the country slug (goasiantours.com)
             $t->json('overnights')->nullable()->after('itinerary');           // [{place, nights}]
             $t->string('source_url')->nullable()->after('noindex');
         });

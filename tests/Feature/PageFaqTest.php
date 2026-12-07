@@ -6,12 +6,10 @@ use App\Models\AdminUser;
 use App\Models\Destination;
 use App\Models\Faq;
 use App\Models\TravelStyle;
-use Database\Seeders\PageFaqSeeder;
-use Database\Seeders\TourTypeFaqSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
-/** Destination, travel style and tour type pages show their own FAQs; everything else shows the general (home) ones. */
+/** Travel style and country FAQs: a page's own ones replace the general list; the general FAQs (from the source) stay on /faqs. */
 class PageFaqTest extends TestCase
 {
     use RefreshDatabase;
@@ -20,61 +18,39 @@ class PageFaqTest extends TestCase
     {
         parent::setUp();
         $this->seedContent();
-        $this->seed([TourTypeFaqSeeder::class, PageFaqSeeder::class]);
     }
 
-    public function test_every_destination_and_travel_style_gets_its_own_starter_faqs_once(): void
+    public function test_general_faqs_are_copied_and_show_on_the_faq_page(): void
     {
-        foreach (Destination::all() as $d) {
-            $this->assertGreaterThan(0, Faq::where('destination_id', $d->id)->count(), "No FAQs for destination {$d->slug}");
-        }
-        foreach (TravelStyle::all() as $s) {
-            $this->assertGreaterThan(0, Faq::where('travel_style_id', $s->id)->count(), "No FAQs for travel style {$s->slug}");
-        }
-
-        $count = Faq::count();
-        $this->seed(PageFaqSeeder::class);
-        $this->assertSame($count, Faq::count(), 'Re-running the seeder must not duplicate FAQs');
+        $this->assertSame(count(json_decode(file_get_contents(database_path('seeders/data/source/page-content.json')), true)['faqs']), Faq::home()->count());
+        $this->get('/faqs')->assertOk()->assertSee(Faq::home()->first()->question);
     }
 
-    public function test_pages_show_their_own_faqs_and_general_pages_do_not(): void
+    public function test_a_style_page_shows_only_its_own_faqs(): void
     {
-        $this->get('/destinations/isle-of-skye')->assertOk()->assertSee('Questions about Isle of Skye')->assertSee('How do we get to the Isle of Skye?')
-            ->assertDontSee('How many days do we need in Edinburgh?')->assertSee('"@type":"FAQPage"', false);
-        $this->get('/travel-styles/whisky-food')->assertOk()->assertSee('Questions about whisky &amp; food trips', false)->assertSee('Which whisky regions can we visit?');
-
-        foreach (['/', '/faqs', '/destinations'] as $url) {
-            $this->get($url)->assertOk()->assertDontSee('How do we get to the Isle of Skye?')->assertDontSee('Which whisky regions can we visit?');
-        }
-    }
-
-    public function test_a_page_without_its_own_faqs_falls_back_to_the_general_ones(): void
-    {
-        $skye = Destination::where('slug', 'isle-of-skye')->firstOrFail();
-        Faq::where('destination_id', $skye->id)->delete();
-        $general = Faq::home()->firstOrFail();
-
-        $this->get('/destinations/isle-of-skye')->assertOk()->assertSee($general->question)->assertDontSee('Questions about Isle of Skye')
-            ->assertDontSee('"@type":"FAQPage"', false);
+        $style = TravelStyle::firstOrFail();
+        $this->get(route('travel-styles.show', $style->slug))->assertOk()->assertDontSee('Questions about '.$style->name);
+        Faq::create(['question' => 'Style only question?', 'answer' => 'Yes.', 'travel_style_id' => $style->id, 'is_active' => true]);
+        $this->get(route('travel-styles.show', $style->slug))->assertOk()->assertSee('Questions about '.$style->name)
+            ->assertSee('Style only question?')->assertSee('"@type":"FAQPage"', false);
+        $this->get('/faqs')->assertDontSee('Style only question?');
     }
 
     public function test_admin_can_put_an_faq_on_a_destination_or_style_page(): void
     {
         $admin = AdminUser::create(['name' => 'A', 'email' => 'a@example.com', 'password' => 'correct-horse-battery']);
-        $style = TravelStyle::where('slug', 'slow')->firstOrFail();
+        $style = TravelStyle::where('slug', 'city-highlights')->firstOrFail();
 
-        $this->actingAs($admin, 'admin')->get('/admin/faqs/create')->assertOk()->assertSee('Destination: Isle of Skye')->assertSee('Travel style: Slow');
-        $this->actingAs($admin, 'admin')->get('/admin/faqs')->assertOk()->assertSee('Destination: Isle of Skye');
+        $this->actingAs($admin, 'admin')->get('/admin/faqs/create')->assertOk()->assertSee('Destination: Japan')->assertSee('Travel style: '.$style->name);
 
-        $this->actingAs($admin, 'admin')->post('/admin/faqs', ['question' => 'Slow Q?', 'answer' => 'A.', 'place' => "travel_style_id:{$style->id}", 'is_active' => '1'])
+        $this->actingAs($admin, 'admin')->post('/admin/faqs', ['question' => 'City Q?', 'answer' => 'A.', 'place' => "travel_style_id:{$style->id}", 'is_active' => '1'])
             ->assertRedirect('/admin/faqs');
-        $faq = Faq::where('question', 'Slow Q?')->firstOrFail();
+        $faq = Faq::where('question', 'City Q?')->firstOrFail();
         $this->assertSame($style->id, $faq->travel_style_id);
         $this->assertNull($faq->destination_id);
         $this->actingAs($admin, 'admin')->get("/admin/faqs/{$faq->id}/edit")->assertOk()->assertSee('value="travel_style_id:'.$style->id.'" selected', false);
 
-        // Back to the home page.
-        $this->actingAs($admin, 'admin')->put("/admin/faqs/{$faq->id}", ['question' => 'Slow Q?', 'answer' => 'A.', 'place' => '', 'is_active' => '1'])->assertRedirect();
+        $this->actingAs($admin, 'admin')->put("/admin/faqs/{$faq->id}", ['question' => 'City Q?', 'answer' => 'A.', 'place' => '', 'is_active' => '1'])->assertRedirect();
         $this->assertNull($faq->fresh()->travel_style_id);
 
         $this->actingAs($admin, 'admin')->post('/admin/faqs', ['question' => 'X', 'answer' => 'Y', 'place' => 'destination_id:99999'])->assertSessionHasErrors('place');

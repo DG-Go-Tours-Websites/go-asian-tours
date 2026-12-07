@@ -1,11 +1,13 @@
-{{-- Testimonials, laid out like goasiantours.com/testimonial: survey hero, then the testimonial cards (their
-     "Guest Testimonials" heading is the page's h1). Cards: Admin > Testimonials. --}}
-@extends('layouts.inner', ['sidebar' => false, 'testimonialsOn' => false, 'contactBg' => 'bg-brand-frost'])
+{{-- Testimonials: every active review (Admin > Testimonials). The imported reviews stay switched off until confirmed. --}}
+@extends('layouts.inner', ['heroTitle' => 'Our Travelers Say It Best', 'testimonialsOn' => false])
 
 @section('after')
     @if($testimonials->isNotEmpty())
-        @include('partials.gat.testimonial-cards', ['testimonials' => $testimonials, 'limit' => 60, 'title' => 'Guest <span class="text-brand-teal">Testimonials</span>', 'titleTag' => 'h1', 'tint' => false])
+        @include('partials.gat.testimonials', ['testimonials' => $testimonials, 'limit' => 60])
     @else
-        <h1 class="sr-only">Testimonials</h1>
+        <section class="bg-white py-16 text-center"><div class="container-x max-w-xl">
+            <p class="text-ink-soft">Traveler reviews are coming soon. In the meantime, ask us anything and we will reply personally.</p>
+            <p class="mt-6"><button type="button" class="btn btn-primary" @click="$store.modal.show({form:'header_modal'})">Ask a question</button></p>
+        </div></section>
     @endif
 @endsection

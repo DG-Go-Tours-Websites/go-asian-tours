@@ -30,8 +30,8 @@ class PackageController extends Controller
             'page' => Page::byKey('home'), 'testimonials' => Testimonial::forPage(), 'faqs' => Faq::home()->get(),
             'packages' => $query->get(), 'types' => $types, 'destinations' => $destinations,
             'type' => $type, 'dest' => $dest,
-            'seo' => Seo::make('Scotland Tour Packages: Self Drive, Chauffeur and Coach',
-                'Browse Scotland tour packages for Edinburgh, the Isle of Skye, Loch Ness, Glen Coe and St Andrews. Filter by tour type and destination, then request a free quote.',
+            'seo' => Seo::make('Luxury Tour Packages Across Asia',
+                'Browse '.$query->count().' private luxury tour packages across Japan, Thailand, Vietnam, Singapore and the rest of Asia. Filter by region and country, then request a quote.',
                 ['canonical' => route('packages.index'), 'noindex' => $filtered,
                     'breadcrumbs' => [['name' => 'Home', 'url' => url('/')], ['name' => 'Packages', 'url' => route('packages.index')]]]),
         ]);
@@ -57,8 +57,10 @@ class PackageController extends Controller
 
         return view('packages.show', [
             'package' => $package,
-            'related' => Package::published()->where('id', '!=', $package->id)->where('tour_type_id', $package->tour_type_id)
-                ->where('region', $package->region)->with(['tourType', 'destination', 'images'])->take(3)->get(),
+            'related' => Package::published()->where('id', '!=', $package->id)->where('destination_id', $package->destination_id)
+                ->with(['images'])->take(3)->get(),
+            'testimonials' => \App\Models\Testimonial::forPage('destination_id', $package->destination_id),
+            'posts' => \App\Models\Post::published()->where('category', $package->destination?->name)->take(3)->get(),
             'seo' => Seo::make($package->seo_title ?: $package->title, $package->meta_description ?: $package->summary, [
                 'image' => $package->og_image ?: $package->coverPath(), 'noindex' => $package->noindex, 'type' => 'article',
                 'breadcrumbs' => [['name' => 'Home', 'url' => url('/')], ['name' => 'Packages', 'url' => route('packages.index')], ['name' => $package->title, 'url' => $package->url()]],

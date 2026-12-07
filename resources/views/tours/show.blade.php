@@ -1,51 +1,45 @@
 @extends('layouts.app')
 
+{{-- One region (East Asia, Southeast Asia, South Asia & the Himalayas): survey hero, its countries as tiles, its packages. --}}
 @section('content')
-@php $base = trim(preg_replace('/\s+tours$/i', '', $type->name)); @endphp
-@include('partials.gat.survey-hero', [
-    'image' => $type->image, 'eyebrow' => null, 'title' => $base, 'accent' => 'Tours of Scotland', 'titleAfter' => null,
-    'text' => e((string) $type->summary), 'trust' => null, 'h1' => true,
-])
-<div class="container-x grid items-center gap-10 py-12 lg:grid-cols-2 lg:gap-16 lg:py-16">
-    <section aria-labelledby="about-type">
-        <p class="eyebrow text-brand-copper-dark">About this tour</p>
-        <h2 id="about-type" class="mt-3">About {{ $base }} tours</h2>
-        <span class="flag-rule" aria-hidden="true"></span>
-        @if($type->summary)<p class="mt-5 text-lg text-ink-soft">{{ $type->summary }}</p>@endif
-        <div class="prose-ggt mt-5">{!! $type->description !!}</div>
-        @php $points = array_values(array_filter(array_map('trim', preg_split('/\R/', (string) $type->highlights)))); @endphp
-        @if($points)
-            <h3 class="mt-8 text-xl">What to expect</h3>
-            <ul class="mt-4 space-y-3">
-                @foreach($points as $pt)
-                    <li class="flex items-start gap-3">
-                        <span class="mt-0.5 grid size-7 shrink-0 place-items-center rounded-full bg-brand-gold text-brand-pine" aria-hidden="true"><x-icon name="check" class="size-4"/></span>
-                        <span class="font-semibold text-brand-pine">{{ $pt }}</span>
-                    </li>
-                @endforeach
-            </ul>
-        @endif
-        <x-button class="mt-8" data-title="Get a quote: {{ $type->name }}" data-prefill="Interested in: {{ $base }} tours."
-                  @click="$store.modal.show({form:'package_quote', ...$el.dataset})">Get a Quote <x-icon name="arrow-right" class="w-5 h-5"/></x-button>
-    </section>
-    @if($type->image)
-        <div class="overflow-hidden rounded-2xl shadow-card"><x-picture :path="$type->image" sizes="(min-width: 1024px) 46rem, 100vw" class="w-full max-h-[32rem] object-cover"/></div>
-    @endif
-</div>
-<section class="bg-brand-mist py-14" aria-labelledby="type-pkgs">
+@include('partials.gat.survey-hero', ['image' => $type->image, 'title' => $type->name.' Tours', 'text' => $type->summary])
+@include('partials.gat.consult-strip')
+
+@if($countries->isNotEmpty())
+<section class="bg-white py-20 sm:py-24" aria-labelledby="countries-title">
     <div class="container-x">
-        <x-section-heading id="type-pkgs" eyebrow="{{ $type->name }} packages" title="Popular {{ strtolower($base) }} journeys" emphasis="Planned around you."
-            intro="A few ideas to start from. Every trip can be adjusted to suit your dates, group size and budget."/>
-        @if($packages->isEmpty())<p class="text-ink-soft">No packages listed yet. Ask us for a tailored trip.</p>
-        @else<div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">@foreach($packages as $p)<x-package-card :package="$p"/>@endforeach</div>@endif
-        <p class="mt-8 text-ink-soft">Other ways to travel:
-            @foreach($others as $o)<a class="underline font-bold" href="{{ route('tours.show', $o->slug) }}">{{ $o->name }}</a>{{ $loop->last ? '' : ', ' }}@endforeach
-        </p>
+        @include('partials.gat.title', ['id' => 'countries-title', 'title' => 'Countries in '.$type->name])
+        <div class="mt-12 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+            @foreach($countries as $d)
+                <a href="{{ route('destinations.show', $d->slug) }}" class="gat-tile h-72 bg-brand-pine">
+                    @if($d->image)<x-picture :path="$d->image" alt="" sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" class="h-full w-full object-cover"/>@endif
+                    <span class="absolute bottom-6 left-6 z-10">
+                        <span class="block font-display text-2xl uppercase">{{ $d->name }}</span>
+                        <span class="mt-3 inline-flex items-center gap-2 border border-white px-5 py-1.5 font-display text-sm uppercase">Explore <x-icon name="arrow-right" class="size-4"/></span>
+                    </span>
+                </a>
+            @endforeach
+        </div>
     </div>
 </section>
-@include('partials.sections.banner')
-@include('partials.sections.why')
-@include('partials.sections.how')
-@include('partials.sections.reviews', ['reviewsTitle' => $testimonials->first()?->tour_type_id === $type->id ? 'What travelers say about our '.strtolower($base).' tours' : null])
-@include('partials.sections.faq', ['faqTitle' => $ownFaqs ? 'Questions about '.strtolower($base).' tours' : null])
+@endif
+
+<section class="gat-section-grey py-20 sm:py-24" aria-labelledby="pk-title">
+    <div class="container-x">
+        @include('partials.gat.title', ['id' => 'pk-title', 'ornament' => 'diamond', 'title' => $type->name.' Packages'])
+        @if($packages->isNotEmpty())
+            <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                @foreach($packages as $p)<x-gat-package-card :package="$p"/>@endforeach
+            </div>
+        @else
+            <p class="mt-8 text-center"><button type="button" class="btn btn-primary" @click="$store.modal.show()">Get Quote</button></p>
+        @endif
+    </div>
+</section>
+
+@include('partials.gat.offer-band')
+@include('partials.gat.testimonials', ['testimonials' => $testimonials])
+@include('partials.gat.request-quote')
 @endsection
+
+@section('flush_footer', '1')

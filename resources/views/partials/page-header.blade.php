@@ -5,7 +5,7 @@
             <nav aria-label="Breadcrumb" class="text-sm text-white/80 mb-3">
                 <ol class="flex flex-wrap gap-x-2">
                     @foreach($crumbs as [$name, $url])
-                        <li>@if($url)<a class="underline underline-offset-2 hover:text-brand-gold" href="{{ $url }}">{{ $name }}</a> <span aria-hidden="true">/</span>@else<span aria-current="page">{{ $name }}</span>@endif</li>
+                        <li>@if($url)<a class="underline underline-offset-2 hover:text-brand-clay" href="{{ $url }}">{{ $name }}</a> <span aria-hidden="true">/</span>@else<span aria-current="page">{{ $name }}</span>@endif</li>
                     @endforeach
                 </ol>
             </nav>
