@@ -1,1268 +1,1284 @@
 [
- {
-  "slug": "bhutan",
-  "url": "https://goasiantours.com/destinations/bhutan/",
-  "name": "Bhutan",
-  "description": "Bhutan unfolds like a living canvas—where misty mountains meet vibrant valleys and ancient monasteries glow with tranquility. Hike through sacred peaks, stroll through quaint villages, and savor fresh local cuisine from the comfort of traditional lodges. From the bustling streets of Thimphu to the peaceful beauty of Paro, each moment is steeped in spirituality, culture, and authenticity. This is where ancient traditions whisper through every detail—elevated with effortless luxury.",
-  "summary": "Bhutan unfolds like a living canvas—where misty mountains meet vibrant valleys and ancient monasteries glow with tranquility.",
-  "tagline": "Bhutan unfolds like a living canvas—where misty mountains meet vibrant valleys and ancient monasteries glow with tranquility.",
-  "overview_blurb": null,
-  "places_title": "Best Places to Visit in Bhutan",
-  "places_intro": "Explore the best places to visit in Bhutan — from sacred monasteries to breathtaking mountains.",
-  "places": [
-   {
-    "name": "Chomolhari Mountain",
-    "label": "Chomolhari Mountain",
-    "note": "Majestic, sacred, breathtaking",
-    "image": "https://goasiantours.com/wp-content/uploads/2025/10/Chomolhari-Mountain-1.webp"
-   },
-   {
-    "name": "Tashigang and Tashiyangtse",
-    "label": "Tashigang and Tashiyangtse",
-    "note": "Rugged, picturesque, cultural",
-    "image": "https://goasiantours.com/wp-content/uploads/2025/10/Tashigang-1.webp"
-   },
-   {
-    "name": "Wangdue Phodrang",
-    "label": "Wangdue Phodrang",
-    "note": "Scenic, traditional, historic",
-    "image": null
-   },
-   {
-    "name": "Haa Valley",
-    "label": "Haa Valley",
-    "note": "Remote, charming, lush",
-    "image": "https://goasiantours.com/wp-content/uploads/2025/10/Haa-Valley-1.webp"
-   },
-   {
-    "name": "Dochula Pass",
-    "label": "Dochula Pass",
-    "note": "Scenic, panoramic, peaceful",
-    "image": "https://goasiantours.com/wp-content/uploads/2025/10/Dochula-Pass.webp"
-   },
-   {
-    "name": "Gangtey Monastery",
-    "label": "Gangtey Monastery",
-    "note": "Peaceful, panoramic, spiritual",
-    "image": "https://goasiantours.com/wp-content/uploads/2025/10/Gangtey-Monastery.webp"
-   },
-   {
-    "name": "Bumthang Valley – Spiritual, serene",
-    "label": "Bumthang Valley – Spiritual, serene, beautiful",
-    "note": "Spiritual, serene, beautiful",
-    "image": "https://goasiantours.com/wp-content/uploads/2025/10/Bumthang-Valley-1.webp"
-   },
-   {
-    "name": "Jigme Dorji National Park",
-    "label": "Jigme Dorji National Park",
-    "note": "Pristine, diverse, mountainous",
-    "image": "https://goasiantours.com/wp-content/uploads/2025/10/Jigme-Dorji-National-Park.webp"
-   },
-   {
-    "name": "Phobjikha Valley",
-    "label": "Phobjikha Valley",
-    "note": "Tranquil, scenic, wildlife",
-    "image": "https://goasiantours.com/wp-content/uploads/2025/10/Phobjikha-Valley-1.webp"
-   },
-   {
-    "name": "Punakha Dzong",
-    "label": "Punakha Dzong",
-    "note": "Majestic, historical, picturesque",
-    "image": "https://goasiantours.com/wp-content/uploads/2025/10/Punakha-Dzong.webp"
-   }
-  ],
-  "hero_slides": [
-   "https://goasiantours.com/wp-content/uploads/2025/10/Angkor-Wat-scaled.webp",
-   "https://goasiantours.com/wp-content/uploads/2025/10/Bayon-Temple-1.webp",
-   "https://goasiantours.com/wp-content/uploads/2025/10/Phnom-Kulen-1.webp",
-   "https://goasiantours.com/wp-content/uploads/2025/10/Royal-Palace-of-Cambodia-1.webp"
-  ],
-  "hero": "https://goasiantours.com/wp-content/uploads/2025/10/Angkor-Wat-scaled.webp"
- },
- {
-  "slug": "cambodia",
-  "url": "https://goasiantours.com/destinations/cambodia/",
-  "name": "Cambodia",
-  "description": "Cambodia unfolds like a captivating story—where ancient temples rise above lush jungles and vibrant cities hum with life. Explore the grandeur of Angkor Wat, stroll through charming streets, and savor authentic Khmer cuisine. From the timeless beauty of Siem Reap to the bustling markets of Phnom Penh, each moment is steeped in rich history, culture, and adventure. This is where tradition and modernity meet—elevated with effortless luxury.",
-  "summary": "Cambodia unfolds like a captivating story—where ancient temples rise above lush jungles and vibrant cities hum with life.",
-  "tagline": "Cambodia unfolds like a captivating story—where ancient temples rise above lush jungles and vibrant cities hum with life.",
-  "overview_blurb": null,
-  "places_title": "Best Places to Visit in Cambodia",
-  "places_intro": "Explore the best places to visit in Cambodia — from ancient temples to tropical beaches.",
-  "places": [
-   {
-    "name": "Sihanoukville",
-    "label": "Sihanoukville",
-    "note": "Relaxing, coastal, serene",
-    "image": "https://goasiantours.com/wp-content/uploads/2025/10/Sihanoukville-.webp"
-   },
-   {
-    "name": "Ratanakiri",
-    "label": "Ratanakiri",
-    "note": "Remote, rugged, natural",
-    "image": "https://goasiantours.com/wp-content/uploads/2025/10/Ratanakiri-.webp"
-   },
-   {
-    "name": "Killing Fields of Choeung Ek",
-    "label": "Killing Fields of Choeung Ek",
-    "note": "Poignant, somber, historical",
-    "image": "https://goasiantours.com/wp-content/uploads/2025/10/Killing-Fields-of-Choeung-Ek.webp"
-   },
-   {
-    "name": "Siem Reap",
-    "label": "Siem Reap",
-    "note": "Charming, lively, cultural",
-    "image": "https://goasiantours.com/wp-content/uploads/2025/10/Siem-Reap.webp"
-   },
-   {
-    "name": "Preah Vihear Temple",
-    "label": "Preah Vihear Temple",
-    "note": "Dramatic, stunning, panoramic",
-    "image": "https://goasiantours.com/wp-content/uploads/2025/10/Preah-Vihear-Temple.webp"
-   },
-   {
-    "name": "Banteay Srei",
-    "label": "Banteay Srei",
-    "note": "Intricate, delicate, beautiful",
-    "image": "https://goasiantours.com/wp-content/uploads/2025/10/Banteay-Srei.webp"
-   },
-   {
-    "name": "Koh Rong Islands",
-    "label": "Koh Rong Islands",
-    "note": "Pristine, tropical, peaceful",
-    "image": "https://goasiantours.com/wp-content/uploads/2025/10/Koh-Rong-Islands.webp"
-   },
-   {
-    "name": "Phnom Penh",
-    "label": "Phnom Penh",
-    "note": "Vibrant, cultural, historic",
-    "image": "https://goasiantours.com/wp-content/uploads/2025/10/Phnom-Penh-.webp"
-   },
-   {
-    "name": "Tonle Sap Lake",
-    "label": "Tonle Sap Lake",
-    "note": "Tranquil, scenic, serene",
-    "image": "https://goasiantours.com/wp-content/uploads/2025/10/Tonle-Sap-Lake.webp"
-   },
-   {
-    "name": "Ta Prohm",
-    "label": "Ta Prohm",
-    "note": "Ancient, overgrown, captivating",
-    "image": "https://goasiantours.com/wp-content/uploads/2025/10/Ta-Prohm.webp"
-   }
-  ],
-  "hero_slides": [
-   "https://goasiantours.com/wp-content/uploads/2025/10/Angkor-Wat-scaled.webp",
-   "https://goasiantours.com/wp-content/uploads/2025/10/Bayon-Temple-1.webp",
-   "https://goasiantours.com/wp-content/uploads/2025/10/Phnom-Kulen-1.webp",
-   "https://goasiantours.com/wp-content/uploads/2025/10/Royal-Palace-of-Cambodia-1.webp"
-  ],
-  "hero": "https://goasiantours.com/wp-content/uploads/2025/10/Angkor-Wat-scaled.webp"
- },
- {
-  "slug": "china",
-  "url": "https://goasiantours.com/destinations/china/",
-  "name": "China",
-  "description": "China unfolds like a vibrant tapestry—where ancient dynasties meet towering skylines, and misty mountains glow with timeless beauty. Wander through bustling markets, stroll along the Great Wall, and savor authentic street food from local vendors. From the pulse of Beijing to the serene landscapes of Guilin, each moment is steeped in history, culture, and adventure. This is where tradition blends seamlessly with modern wonder—elevated with effortless luxury.",
-  "summary": "China unfolds like a vibrant tapestry—where ancient dynasties meet towering skylines, and misty mountains glow with timeless beauty.",
-  "tagline": "China unfolds like a vibrant tapestry—where ancient dynasties meet towering skylines, and misty mountains glow with timeless beauty.",
-  "overview_blurb": null,
-  "places_title": "Best Places to Visit in China",
-  "places_intro": "Explore China’s wonders — from ancient temples to towering peaks.",
-  "places": [
-   {
-    "name": "Suzhou Gardens",
-    "label": "Suzhou Gardens",
-    "note": "Elegant, tranquil, classical",
-    "image": "https://goasiantours.com/wp-content/uploads/2025/10/Suzhou-Gardens-1.webp"
-   },
-   {
-    "name": "Mount Everest (Tibet)",
-    "label": "Mount Everest (Tibet)",
-    "note": "Majestic, towering, awe-inspiring",
-    "image": "https://goasiantours.com/wp-content/uploads/2025/10/Mount-Everest-3.webp"
-   },
-   {
-    "name": "Jiuzhaigou Valley (Sichuan)",
-    "label": "Jiuzhaigou Valley (Sichuan)",
-    "note": "Colorful, pristine, serene",
-    "image": "https://goasiantours.com/wp-content/uploads/2025/10/Jiuzhaigou-Valley-Sichuan.webp"
-   },
-   {
-    "name": "The Bund (Shanghai)",
-    "label": "The Bund (Shanghai)",
-    "note": "Iconic, vibrant, cosmopolitan",
-    "image": "https://goasiantours.com/wp-content/uploads/2025/10/The-Bund-Shanghai-1.webp"
-   },
-   {
-    "name": "Panda Reserve (Chengdu)",
-    "label": "Panda Reserve (Chengdu)",
-    "note": "Endearing, rare, natural",
-    "image": "https://goasiantours.com/wp-content/uploads/2025/10/Panda-Reserve-Chengdu-1.webp"
-   },
-   {
-    "name": "Potala Palace (Lhasa)",
-    "label": "Potala Palace (Lhasa)",
-    "note": "Spiritual, historical, majestic",
-    "image": "https://goasiantours.com/wp-content/uploads/2025/10/Potala-Palace-Lhasa-1.webp"
-   },
-   {
-    "name": "West Lake (Hangzhou)",
-    "label": "West Lake (Hangzhou)",
-    "note": "Tranquil, picturesque, peaceful",
-    "image": "https://goasiantours.com/wp-content/uploads/2025/10/West-Lake-Hangzhou-1.webp"
-   },
-   {
-    "name": "Yellow Mountains (Huangshan)",
-    "label": "Yellow Mountains (Huangshan)",
-    "note": "Dramatic, misty, stunning",
-    "image": "https://goasiantours.com/wp-content/uploads/2025/10/Yellow-Mountains-Huangshan-1.webp"
-   },
-   {
-    "name": "Li River (Guilin)",
-    "label": "Li River (Guilin)",
-    "note": "Scenic, serene, breathtaking",
-    "image": "https://goasiantours.com/wp-content/uploads/2025/10/Li-River-Guilin-1.webp"
-   },
-   {
-    "name": "Terracotta Army (Xi'an)",
-    "label": "Terracotta Army (Xi'an)",
-    "note": "Archaeological, monumental, fascinating",
-    "image": "https://goasiantours.com/wp-content/uploads/2025/10/Terracotta-Army-Xian-1.webp"
-   }
-  ],
-  "hero_slides": [
-   "https://goasiantours.com/wp-content/uploads/2025/10/Forbidden-City-in-Beijing.webp",
-   "https://goasiantours.com/wp-content/uploads/2025/10/Li-River.webp",
-   "https://goasiantours.com/wp-content/uploads/2025/10/Great-Wall-of-China-2.webp",
-   "https://goasiantours.com/wp-content/uploads/2025/10/Temple-of-Heaven-Beijing.webp"
-  ],
-  "hero": "https://goasiantours.com/wp-content/uploads/2025/10/Forbidden-City-in-Beijing.webp"
- },
- {
-  "slug": "india",
-  "url": "https://goasiantours.com/destinations/india/",
-  "name": "India",
-  "description": "From the majestic Himalayas to the vibrant streets of bustling cities, India is a land where ancient traditions meet vibrant modernity. Stroll through timeless palaces, explore serene temples, and indulge in local delicacies. Cruise along the backwaters of Kerala or immerse yourself in the spiritual energy of Varanasi. In India, every moment is a discovery, filled with history, color, and culture—an unforgettable journey awaits you.",
-  "summary": "From the majestic Himalayas to the vibrant streets of bustling cities, India is a land where ancient traditions meet vibrant modernity.",
-  "tagline": "From the majestic Himalayas to the vibrant streets of bustling cities, India is a land where ancient traditions meet vibrant modernity.",
-  "overview_blurb": null,
-  "places_title": "Best Places to Visit in India",
-  "places_intro": "From majestic palaces to tranquil landscapes, discover India’s highlights.",
-  "places": [
-   {
-    "name": "Rishikesh",
-    "label": "Rishikesh, Uttarakhand",
-    "note": "Spiritual, Peaceful, Rejuvenating",
-    "image": "https://goasiantours.com/wp-content/uploads/2025/09/Rishikesh.webp"
-   },
-   {
-    "name": "Amritsar",
-    "label": "Amritsar, Punjab",
-    "note": "Spiritual, Sacred, Peaceful",
-    "image": "https://goasiantours.com/wp-content/uploads/2025/09/Amritsar.webp"
-   },
-   {
-    "name": "Andaman Islands",
-    "label": "Andaman Islands, India",
-    "note": "Pristine, Idyllic, Untouched",
-    "image": "https://goasiantours.com/wp-content/uploads/2025/09/Andaman-Islands.webp"
-   },
-   {
-    "name": "Mysore",
-    "label": "Mysore, Karnataka",
-    "note": "Heritage, Regal, Peaceful",
-    "image": "https://goasiantours.com/wp-content/uploads/2025/09/Mysore.webp"
-   },
-   {
-    "name": "Darjeeling",
-    "label": "Darjeeling, West Bengal",
-    "note": "Charming, Scenic, Relaxing",
-    "image": "https://goasiantours.com/wp-content/uploads/2025/09/Darjeeling.webp"
-   },
-   {
-    "name": "Ranthambore National Park",
-    "label": "Ranthambore National Park, India",
-    "note": "Wildlife, Majestic, Unforgettable",
-    "image": "https://goasiantours.com/wp-content/uploads/2025/09/Ranthambore-National-Park.webp"
-   },
-   {
-    "name": "Udaipur",
-    "label": "Udaipur, Rajasthan",
-    "note": "Romantic, Picturesque, Majestic",
-    "image": "https://goasiantours.com/wp-content/uploads/2025/09/Udaipur.webp"
-   },
-   {
-    "name": "Leh-Ladakh",
-    "label": "Leh-Ladakh, Jammu & Kashmir",
-    "note": "Breathtaking, Remote, Adventurous",
-    "image": "https://goasiantours.com/wp-content/uploads/2025/09/Leh-Ladakh.webp"
-   },
-   {
-    "name": "Kerala Backwaters",
-    "label": "Kerala Backwaters, India",
-    "note": "Tranquil, Scenic, Serene",
-    "image": "https://goasiantours.com/wp-content/uploads/2025/09/Kerala-Backwaters.webp"
-   },
-   {
-    "name": "Varanasi",
-    "label": "Varanasi, Uttar Pradesh",
-    "note": "Spiritual, Timeless, Mystical",
-    "image": "https://goasiantours.com/wp-content/uploads/2025/09/Varanasi.webp"
-   }
-  ],
-  "hero_slides": [
-   "https://goasiantours.com/wp-content/uploads/2025/09/Harmandir-Sahib.webp",
-   "https://goasiantours.com/wp-content/uploads/2025/09/Jaipur-Rajasthan.webp",
-   "https://goasiantours.com/wp-content/uploads/2025/09/Taj-Mahal.webp"
-  ],
-  "hero": "https://goasiantours.com/wp-content/uploads/2025/09/Harmandir-Sahib.webp"
- },
- {
-  "slug": "indonesia",
-  "url": "https://goasiantours.com/destinations/indonesia/",
-  "name": "Indonesia",
-  "description": "Indonesia unfolds like a living canvas—where lush jungles meet volcanic peaks and ancient temples glow under the sun. Cruise through pristine beaches, stroll vibrant city streets, and indulge in rich, flavorful street food from the comfort of luxurious resorts. From the bustling energy of Jakarta to the serene charm of Bali’s rice terraces, each moment is steeped in beauty, culture, and authenticity. This is where tradition whispers through every detail—elevated with effortless luxury.",
-  "summary": "Cruise through pristine beaches, stroll vibrant city streets, and indulge in rich, flavorful street food from the comfort of luxurious resorts.",
-  "tagline": "Cruise through pristine beaches, stroll vibrant city streets, and indulge in rich, flavorful street food from the comfort of luxurious resorts.",
-  "overview_blurb": null,
-  "places_title": "Best Places to Visit in Indonesia",
-  "places_intro": "Explore the best places to visit in Indonesia — from timeless temples to vibrant cities.",
-  "places": [
-   {
-    "name": "Sumatra",
-    "label": "Sumatra, Indonesia",
-    "note": "Wild jungles, rich biodiversity",
-    "image": "https://goasiantours.com/wp-content/uploads/2025/09/Sumatra.webp"
-   },
-   {
-    "name": "Bintan Island",
-    "label": "Bintan Island, Indonesia",
-    "note": "Luxurious resorts, peaceful beaches",
-    "image": "https://goasiantours.com/wp-content/uploads/2025/09/Bintan-Island-1.webp"
-   },
-   {
-    "name": "Flores",
-    "label": "Flores, Indonesia",
-    "note": "Scenic views, traditional villages",
-    "image": "https://goasiantours.com/wp-content/uploads/2025/09/Flores-1.webp"
-   },
-   {
-    "name": "Raja Ampat",
-    "label": "Raja Ampat, Indonesia",
-    "note": "Stunning archipelago, marine paradise",
-    "image": "https://goasiantours.com/wp-content/uploads/2025/09/Raja-Ampat-1.webp"
-   },
-   {
-    "name": "Gili Islands",
-    "label": "Gili Islands, Indonesia",
-    "note": "Crystal-clear waters, vibrant reefs",
-    "image": "https://goasiantours.com/wp-content/uploads/2025/09/Gili-Islands-1.webp"
-   },
-   {
-    "name": "Lombok",
-    "label": "Lombok, Indonesia",
-    "note": "Pristine beaches, lush nature",
-    "image": "https://goasiantours.com/wp-content/uploads/2025/09/Lombok-1.webp"
-   },
-   {
-    "name": "Mount Bromo",
-    "label": "Mount Bromo, Indonesia",
-    "note": "Majestic sunrise, volcanic beauty",
-    "image": "https://goasiantours.com/wp-content/uploads/2025/09/Mount-Bromo.webp"
-   },
-   {
-    "name": "Yogyakarta",
-    "label": "Yogyakarta, Indonesia",
-    "note": "Historic temples, rich culture",
-    "image": "https://goasiantours.com/wp-content/uploads/2025/09/Yogyakarta-1.webp"
-   },
-   {
-    "name": "Ubud",
-    "label": "Ubud, Indonesia",
-    "note": "Artistic heart, tranquil vibes",
-    "image": "https://goasiantours.com/wp-content/uploads/2025/09/Ubud-1.webp"
-   },
-   {
-    "name": "Jakarta",
-    "label": "Jakarta, Indonesia",
-    "note": "Dynamic city, cultural fusion",
-    "image": "https://goasiantours.com/wp-content/uploads/2025/09/Jakarta-1.webp"
-   }
-  ],
-  "hero_slides": [
-   "https://goasiantours.com/wp-content/uploads/2025/09/ipoh-2025-09-12t183229219-68c3f7410d342.webp",
-   "https://goasiantours.com/wp-content/uploads/2025/09/ipoh-2025-09-12t184015678-68c3f896766cb.webp",
-   "https://goasiantours.com/wp-content/uploads/2025/09/ipoh-2025-09-12t184322537-68c3f967b124c.webp"
-  ],
-  "hero": "https://goasiantours.com/wp-content/uploads/2025/09/ipoh-2025-09-12t183229219-68c3f7410d342.webp"
- },
- {
-  "slug": "japan",
-  "url": "https://goasiantours.com/destinations/japan/",
-  "name": "Japan",
-  "description": "From serene Zen gardens to electric cityscapes, Japan is a land where centuries-old tradition meets cutting-edge modernity. Wander beneath cherry blossoms beside ancient teahouses, then glide aboard a bullet train into luminous skylines. Savor the art of quiet rituals, indulge in world-class cuisine, and explore a culture that transforms the ordinary into the extraordinary. In Japan, every detail tells a story—and every journey feels timeless.",
-  "summary": "Where Zen gardens meet neon skylines. Savor world-class cuisine, ride bullet trains, and explore traditions that turn every moment into a timeless story.",
-  "tagline": "From the quiet stillness of Zen gardens to the neon pulse of futuristic cities, Japan invites you into a world shaped by contrast.",
-  "overview_blurb": "Discover ancient temples, cherry blossoms, luxury ryokans, and Michelin-starred cuisine—all set against the backdrop of futuristic cities.",
-  "places_title": "Best Places to Visit in Japan",
-  "places_intro": "From timeless temples to modern cities, discover Japan’s highlights.",
-  "places": [
-   {
-    "name": "Nikko",
-    "label": "Nikko, Japan",
-    "note": "Shrines in the forest",
-    "image": "https://goasiantours.com/wp-content/uploads/2025/07/nikko-japan-68918fa8a302b.webp"
-   },
-   {
-    "name": "Naoshima",
-    "label": "Naoshima, Japan",
-    "note": "Art island escape",
-    "image": "https://goasiantours.com/wp-content/uploads/2025/07/naoshima-japan-6890922c9418b.webp"
-   },
-   {
-    "name": "Takayama",
-    "label": "Takayama, Japan",
-    "note": "Preserved Edo-era charm",
-    "image": "https://goasiantours.com/wp-content/uploads/2025/07/takayama-japan-6890922edd48c.webp"
-   },
-   {
-    "name": "Kamakura",
-    "label": "Kamakura, Japan",
-    "note": "Temples by the sea",
-    "image": "https://goasiantours.com/wp-content/uploads/2025/07/kamakura-japan-68907d88ace73.webp"
-   },
-   {
-    "name": "Fukuoka",
-    "label": "Fukuoka, Japan",
-    "note": "Coastal city, gourmet scene",
-    "image": "https://goasiantours.com/wp-content/uploads/2025/07/fukuoka-japan-68907d86eb1b6.webp"
-   },
-   {
-    "name": "Hiroshima",
-    "label": "Hiroshima, Japan",
-    "note": "History and island beauty",
-    "image": "https://goasiantours.com/wp-content/uploads/2025/07/hiroshima-japan-68907d88930a7.webp"
-   },
-   {
-    "name": "Sapporo",
-    "label": "Sapporo, Japan",
-    "note": "Snowy peaks and festivals",
-    "image": "https://goasiantours.com/wp-content/uploads/2025/07/sapporo-japan-68907d8c20f79.webp"
-   },
-   {
-    "name": "Nara",
-    "label": "Nara, Japan",
-    "note": "Great Buddha and heritage",
-    "image": "https://goasiantours.com/wp-content/uploads/2025/07/nara-japan-68907d8a66f06.webp"
-   },
-   {
-    "name": "Osaka",
-    "label": "Osaka, Japan",
-    "note": "Culinary and shopping hub",
-    "image": "https://goasiantours.com/wp-content/uploads/2025/07/osaka-japan-68907d8be08b5.webp"
-   },
-   {
-    "name": "Hakone",
-    "label": "Hakone, Japan",
-    "note": "Hot springs and Fuji views",
-    "image": "https://goasiantours.com/wp-content/uploads/2025/07/hakone-japan-68918fa8899ce.webp"
-   }
-  ],
-  "hero_slides": [
-   "https://goasiantours.com/wp-content/uploads/2025/08/japan-hero-3.webp",
-   "https://goasiantours.com/wp-content/uploads/2025/08/japan-hero-1.webp",
-   "https://goasiantours.com/wp-content/uploads/2025/08/japan-hero-2.webp"
-  ],
-  "hero": "https://goasiantours.com/wp-content/uploads/2025/08/japan-hero-3.webp"
- },
- {
-  "slug": "laos",
-  "url": "https://goasiantours.com/destinations/laos/",
-  "name": "Laos",
-  "description": "Laos unfolds like a hidden gem—where misty mountains meet lush jungles and ancient temples glow with tranquility. Cruise along the mighty Mekong River, stroll through serene villages, and savor flavorful cuisine from local eateries. From the vibrant capital of Vientiane to the peaceful beauty of Luang Prabang, each moment is steeped in culture, tradition, and natural wonder. This is where serenity and adventure meet—elevated with effortless luxury.",
-  "summary": "Laos unfolds like a hidden gem—where misty mountains meet lush jungles and ancient temples glow with tranquility.",
-  "tagline": "Laos unfolds like a hidden gem—where misty mountains meet lush jungles and ancient temples glow with tranquility.",
-  "overview_blurb": null,
-  "places_title": "Best Places to Visit in Laos",
-  "places_intro": "Explore the best places to visit in Laos — from ancient temples to untouched nature.",
-  "places": [
-   {
-    "name": "Thakhek",
-    "label": "Thakhek",
-    "note": "Quiet, charming, rugged",
-    "image": "https://goasiantours.com/wp-content/uploads/2025/10/Thakhek.webp"
-   },
-   {
-    "name": "Mekong River",
-    "label": "Mekong River",
-    "note": "Majestic, life-giving, scenic",
-    "image": "https://goasiantours.com/wp-content/uploads/2025/10/Mekong-River-1.webp"
-   },
-   {
-    "name": "Wat Phu",
-    "label": "Wat Phu",
-    "note": "Ancient, cultural, stunning",
-    "image": "https://goasiantours.com/wp-content/uploads/2025/10/Wat-Phu.webp"
-   },
-   {
-    "name": "Nam Et-Phou Louey National Park",
-    "label": "Nam Et-Phou Louey National Park",
-    "note": "Pristine, wildlife-rich, serene",
-    "image": "https://goasiantours.com/wp-content/uploads/2025/10/Phongsaly.webp"
-   },
-   {
-    "name": "Nong Khiaw",
-    "label": "Nong Khiaw",
-    "note": "Picturesque, remote, adventurous",
-    "image": "https://goasiantours.com/wp-content/uploads/2025/10/Nong-Khiaw.webp"
-   },
-   {
-    "name": "Si Phan Don",
-    "label": "Si Phan Don",
-    "note": "Tranquil, scenic, peaceful",
-    "image": "https://goasiantours.com/wp-content/uploads/2025/10/Si-Phan-Don.webp"
-   },
-   {
-    "name": "Bolaven Plateau",
-    "label": "Bolaven Plateau",
-    "note": "Lush, cool, scenic",
-    "image": "https://goasiantours.com/wp-content/uploads/2025/10/Bolaven-Plateau.webp"
-   },
-   {
-    "name": "Vientiane",
-    "label": "Vientiane",
-    "note": "Peaceful, historic, vibrant",
-    "image": "https://goasiantours.com/wp-content/uploads/2025/10/Vientiane.webp"
-   },
-   {
-    "name": "Plain of Jars",
-    "label": "Plain of Jars",
-    "note": "Mysterious, ancient, fascinating",
-    "image": "https://goasiantours.com/wp-content/uploads/2025/10/Plain-of-Jars.webp"
-   },
-   {
-    "name": "Vang Vien",
-    "label": "Vang Vien",
-    "note": "Scenic, adventurous, breathtaking",
-    "image": "https://goasiantours.com/wp-content/uploads/2025/10/Vang-Vien-2-1.webp"
-   }
-  ],
-  "hero_slides": [
-   "https://goasiantours.com/wp-content/uploads/2025/10/Luang-Prabang-1.webp",
-   "https://goasiantours.com/wp-content/uploads/2025/10/Mekong-River.webp",
-   "https://goasiantours.com/wp-content/uploads/2025/10/Vang-Vien-2.webp",
-   "https://goasiantours.com/wp-content/uploads/2025/10/Vang-Vien-1.webp"
-  ],
-  "hero": "https://goasiantours.com/wp-content/uploads/2025/10/Luang-Prabang-1.webp"
- },
- {
-  "slug": "malaysia",
-  "url": "https://goasiantours.com/destinations/malaysia/",
-  "name": "Malaysia",
-  "description": "From misty highland plantations to bustling city streets, Malaysia is a land where lush natural beauty meets vibrant urban energy. Stroll through fragrant spice markets, then ascend gleaming skyscrapers overlooking glittering skylines. Savor the fusion of cultures in world-class cuisine, wander ancient temples and colonial streets, and uncover traditions that turn every moment into a discovery. In Malaysia, every detail captivates—and every journey feels unforgettable.",
-  "summary": "From misty highland plantations to bustling city streets, Malaysia is a land where lush natural beauty meets vibrant urban energy. Stroll through fragrant spice markets, then ascend gleaming skyscrapers overlooking glittering skylines.",
-  "tagline": "From misty highland plantations to bustling city streets, Malaysia is a land where lush natural beauty meets vibrant urban energy.",
-  "overview_blurb": null,
-  "places_title": "Best Places to Visit in Malaysia",
-  "places_intro": "From vibrant cities to lush rainforests, explore Malaysia’s diverse beauty.",
-  "places": [
-   {
-    "name": "Putrajaya",
-    "label": "Putrajaya, Malaysia",
-    "note": "Modern architecture and mosques",
-    "image": "https://goasiantours.com/wp-content/uploads/2025/08/untitled-design-37-688a10c7a92a0.webp"
-   },
-   {
-    "name": "Ipoh",
-    "label": "Ipoh, Malaysia",
-    "note": "Caves, cuisine, colonial sights",
-    "image": "https://goasiantours.com/wp-content/uploads/2025/08/untitled-design-36-688a1050586ed.webp"
-   },
-   {
-    "name": "Perhentian Islands",
-    "label": "Perhentian Islands, Malaysia",
-    "note": "Snorkeling, beaches, turquoise sea",
-    "image": "https://goasiantours.com/wp-content/uploads/2025/08/untitled-design-33-688a0f24a9a81-1.webp"
-   },
-   {
-    "name": "Taman Negara",
-    "label": "Taman Negara, Malaysia",
-    "note": "Rainforest treks and canopy",
-    "image": "https://goasiantours.com/wp-content/uploads/2025/08/untitled-design-32-688a0d695a2ac.webp"
-   },
-   {
-    "name": "Malacca (Melaka)",
-    "label": "Malacca (Melaka), Malaysia",
-    "note": "Colonial charm and history",
-    "image": "https://goasiantours.com/wp-content/uploads/2025/08/untitled-design-31-1-68aec177261e0.webp"
-   },
-   {
-    "name": "Borneo (Sabah)",
-    "label": "Borneo (Sabah), Malaysia",
-    "note": "Wildlife, rainforests, diving",
-    "image": "https://goasiantours.com/wp-content/uploads/2025/08/untitled-design-30-688a0c2ce9b92.webp"
-   },
-   {
-    "name": "Cameron Highlands",
-    "label": "Cameron Highlands, Malaysia",
-    "note": "Tea plantations and cool air",
-    "image": "https://goasiantours.com/wp-content/uploads/2025/08/untitled-design-29-688a093057e40.webp"
-   },
-   {
-    "name": "Penang",
-    "label": "Penang, Malaysia",
-    "note": "Street food and heritage",
-    "image": "https://goasiantours.com/wp-content/uploads/2025/08/untitled-design-28-688a08201fcdd-1.webp"
-   },
-   {
-    "name": "Langkawi",
-    "label": "Langkawi, Malaysia",
-    "note": "Beaches, cable cars, nature",
-    "image": "https://goasiantours.com/wp-content/uploads/2025/08/untitled-design-27-688a070e0c97a.webp"
-   },
-   {
-    "name": "Kuala Lumpur",
-    "label": "Kuala Lumpur, Malaysia",
-    "note": "Iconic towers and shopping",
-    "image": "https://goasiantours.com/wp-content/uploads/2025/08/untitled-design-26-688a06565d4a1.webp"
-   }
-  ],
-  "hero_slides": [
-   "https://goasiantours.com/wp-content/uploads/2025/08/untitled-design-1-68ad2011af7a1.webp",
-   "https://goasiantours.com/wp-content/uploads/2025/08/untitled-design-24-688a00509462d.webp",
-   "https://goasiantours.com/wp-content/uploads/2025/08/untitled-design-25-688a04fba1414.webp",
-   "https://goasiantours.com/wp-content/uploads/2025/08/untitled-design-33-688a0f24a9a81.webp",
-   "https://goasiantours.com/wp-content/uploads/2025/08/untitled-design-100-688a028bd658c.webp"
-  ],
-  "hero": "https://goasiantours.com/wp-content/uploads/2025/08/untitled-design-1-68ad2011af7a1.webp"
- },
- {
-  "slug": "maldives",
-  "url": "https://goasiantours.com/destinations/maldives/",
-  "name": "Maldives",
-  "description": "The Maldives is a tropical paradise where crystal-clear waters meet powder-soft sands, and vibrant coral reefs greet divers in an underwater wonderland. Cruise between pristine islands, indulge in luxurious overwater bungalows, and savour world-class cuisine under the stars. From the serene beauty of secluded beaches to the lively charm of local islands, each moment is a celebration of natural elegance and indulgence. This is where relaxation meets luxury—elevated beyond your dreams.",
-  "summary": "The Maldives is a tropical paradise where crystal-clear waters meet powder-soft sands, and vibrant coral reefs greet divers in an underwater wonderland.",
-  "tagline": "The Maldives is a tropical paradise where crystal-clear waters meet powder-soft sands, and vibrant coral reefs greet divers in an underwater wonderland.",
-  "overview_blurb": null,
-  "places_title": "Best Places to Visit in Maldives",
-  "places_intro": "Explore the best of the Maldives – from vibrant marine life to serene island escapes.",
-  "places": [
-   {
-    "name": "Hanifaru Bay",
-    "label": "Hanifaru Bay",
-    "note": "Manta ray sanctuary",
-    "image": "https://goasiantours.com/wp-content/uploads/2025/09/Hanifaru-Bay.webp"
-   },
-   {
-    "name": "Rangali Island",
-    "label": "Rangali Island",
-    "note": "Overwater villas, luxury",
-    "image": "https://goasiantours.com/wp-content/uploads/2025/09/Rangali-Island.webp"
-   },
-   {
-    "name": "Thulusdhoo Island",
-    "label": "Thulusdhoo Island",
-    "note": "Surf, local charm",
-    "image": "https://goasiantours.com/wp-content/uploads/2025/09/Thulusdhoo-Island.webp"
-   },
-   {
-    "name": "Maafushi Island",
-    "label": "Maafushi Island",
-    "note": "Local culture escape",
-    "image": "https://goasiantours.com/wp-content/uploads/2025/09/Maafushi-Island.webp"
-   },
-   {
-    "name": "Manta Point",
-    "label": "Manta Point",
-    "note": "Majestic manta rays",
-    "image": "https://goasiantours.com/wp-content/uploads/2025/09/Manta-Point.webp"
-   },
-   {
-    "name": "Dhigurah Island",
-    "label": "Dhigurah Island",
-    "note": "Pristine beaches, snorkeling",
-    "image": "https://goasiantours.com/wp-content/uploads/2025/09/Dhigurah-Island.webp"
-   },
-   {
-    "name": "Sun Island",
-    "label": "Sun Island",
-    "note": "Luxurious tropical paradise",
-    "image": "https://goasiantours.com/wp-content/uploads/2025/09/Nalaguraidhoo-Island.webp"
-   },
-   {
-    "name": "Fihalhohi Island",
-    "label": "Fihalhohi Island",
-    "note": "Clear lagoons, beaches",
-    "image": "https://goasiantours.com/wp-content/uploads/2025/09/Fihalhohi-Island.webp"
-   },
-   {
-    "name": "Addu Atoll",
-    "label": "Addu Atoll",
-    "note": "Peaceful coral reefs",
-    "image": "https://goasiantours.com/wp-content/uploads/2025/09/Addu-Atoll.webp"
-   },
-   {
-    "name": "Vaadhoo Island",
-    "label": "Vaadhoo Island",
-    "note": "Glowing sea stars",
-    "image": "https://goasiantours.com/wp-content/uploads/2025/09/Vaadhoo-Island.webp"
-   }
-  ],
-  "hero_slides": [
-   "https://goasiantours.com/wp-content/uploads/2025/09/untitled-design-2025-09-30t131826050-68db682d1b716.webp",
-   "https://goasiantours.com/wp-content/uploads/2025/09/untitled-design-2025-09-30t132159342-68db68ffb6931.webp",
-   "https://goasiantours.com/wp-content/uploads/2025/09/untitled-design-2025-09-30t132518208-68db6a1b2d030.webp",
-   "https://goasiantours.com/wp-content/uploads/2025/09/untitled-design-2025-09-30t133039021-68db6bdcc502f.webp"
-  ],
-  "hero": "https://goasiantours.com/wp-content/uploads/2025/09/untitled-design-2025-09-30t131826050-68db682d1b716.webp"
- },
- {
-  "slug": "mongolia",
-  "url": "https://goasiantours.com/destinations/mongolia/",
-  "name": "Mongolia",
-  "description": "Mongolia unfolds like an endless canvas—where vast steppes meet rugged mountains and ancient nomadic traditions glow through the landscape. Traverse expansive grasslands, explore timeless monasteries, and savor the flavors of traditional Mongolian cuisine. From the bustling streets of Ulaanbaatar to the serene beauty of the Gobi Desert , each moment is steeped in history, culture, and adventure. This is where nature and heritage intertwine—elevated with effortless luxury.",
-  "summary": "Mongolia unfolds like an endless canvas—where vast steppes meet rugged mountains and ancient nomadic traditions glow through the landscape.",
-  "tagline": "Mongolia unfolds like an endless canvas—where vast steppes meet rugged mountains and ancient nomadic traditions glow through the landscape.",
-  "overview_blurb": null,
-  "places_title": "Best Places to Visit in Mongolia",
-  "places_intro": "Explore the best places to visit in Mongolia — from sacred monasteries to vast, rugged landscapes.",
-  "places": [
-   {
-    "name": "Sukhbaatar Square",
-    "label": "Sukhbaatar Square",
-    "note": "Historical, central, iconic",
-    "image": "https://goasiantours.com/wp-content/uploads/2025/10/Sukhbaatar-Square.webp"
-   },
-   {
-    "name": "Khovd Province",
-    "label": "Khovd Province",
-    "note": "Remote, picturesque, untouched",
-    "image": "https://goasiantours.com/wp-content/uploads/2025/10/Khovd-Province.png"
-   },
-   {
-    "name": "Mongolian Steppe",
-    "label": "Mongolian Steppe",
-    "note": "Vast, traditional, iconic",
-    "image": "https://goasiantours.com/wp-content/uploads/2025/10/Mongolian-Steppe.webp"
-   },
-   {
-    "name": "Baga Gazriin Chuluu",
-    "label": "Baga Gazriin Chuluu",
-    "note": "Mysterious, tranquil, unique",
-    "image": "https://goasiantours.com/wp-content/uploads/2025/10/Baga-Gazriin-Chuluu.webp"
-   },
-   {
-    "name": "Altai Mountains – Majestic, rugged",
-    "label": "Altai Mountains – Majestic, rugged, wild",
-    "note": "Majestic, rugged, wild",
-    "image": "https://goasiantours.com/wp-content/uploads/2025/10/Altai-Mountains.webp"
-   },
-   {
-    "name": "Kharkhorin (Karakorum)",
-    "label": "Kharkhorin (Karakorum)",
-    "note": "Ancient, cultural, sacred",
-    "image": "https://goasiantours.com/wp-content/uploads/2025/10/Kharkhorin.webp"
-   },
-   {
-    "name": "Orkhon Valley",
-    "label": "Orkhon Valley",
-    "note": "Historical, expansive, stunning",
-    "image": "https://goasiantours.com/wp-content/uploads/2025/10/Orkhon-Valley.webp"
-   },
-   {
-    "name": "Terelj National Park",
-    "label": "Terelj National Park",
-    "note": "Scenic, peaceful, adventurous",
-    "image": "https://goasiantours.com/wp-content/uploads/2025/10/Terelj-National-Park.webp"
-   },
-   {
-    "name": "Tsenkher Hot Springs",
-    "label": "Tsenkher Hot Springs",
-    "note": "Relaxing, natural, rejuvenating",
-    "image": "https://goasiantours.com/wp-content/uploads/2025/10/Tsenkher-Hot-Springs.webp"
-   },
-   {
-    "name": "Lake Khövsgöl",
-    "label": "Lake Khövsgöl",
-    "note": "Pristine, serene, breathtaking",
-    "image": "https://goasiantours.com/wp-content/uploads/2025/10/Lake-Khovsgol.webp"
-   }
-  ],
-  "hero_slides": [
-   "https://goasiantours.com/wp-content/uploads/2025/10/Angkor-Wat-scaled.webp",
-   "https://goasiantours.com/wp-content/uploads/2025/10/Bayon-Temple-1.webp",
-   "https://goasiantours.com/wp-content/uploads/2025/10/Phnom-Kulen-1.webp",
-   "https://goasiantours.com/wp-content/uploads/2025/10/Royal-Palace-of-Cambodia-1.webp"
-  ],
-  "hero": "https://goasiantours.com/wp-content/uploads/2025/10/Angkor-Wat-scaled.webp"
- },
- {
-  "slug": "nepal",
-  "url": "https://goasiantours.com/destinations/nepal/",
-  "name": "nepal",
-  "description": "Nepal unfolds like a mystical tapestry—where towering peaks meet lush valleys, and ancient temples echo with centuries of tradition. Trek through the stunning Himalayas, visit sacred shrines, and immerse yourself in vibrant cultures. From the bustling streets of Kathmandu to the tranquil beauty of Pokhara, every moment is a journey of discovery, adventure, and serenity. This is where nature and heritage intertwine—elevated with effortless elegance.",
-  "summary": "Nepal unfolds like a mystical tapestry—where towering peaks meet lush valleys, and ancient temples echo with centuries of tradition.",
-  "tagline": "Nepal unfolds like a mystical tapestry—where towering peaks meet lush valleys, and ancient temples echo with centuries of tradition.",
-  "overview_blurb": null,
-  "places_title": "Best Places to Visit in Nepal",
-  "places_intro": "From towering peaks to sacred lakes, discover Nepal’s breathtaking beauty.",
-  "places": [
-   {
-    "name": "Balthali Village",
-    "label": "Balthali Village",
-    "note": "Tranquil, rural, scenic",
-    "image": "https://goasiantours.com/wp-content/uploads/2025/09/Balthali-Village.webp"
-   },
-   {
-    "name": "Bandipur",
-    "label": "Bandipur",
-    "note": "Picturesque, traditional, peaceful",
-    "image": "https://goasiantours.com/wp-content/uploads/2025/09/Bandipur.webp"
-   },
-   {
-    "name": "Gosaikunda Lake",
-    "label": "Gosaikunda Lake",
-    "note": "Alpine, sacred, serene",
-    "image": "https://goasiantours.com/wp-content/uploads/2025/09/Gosaikunda-Lake.webp"
-   },
-   {
-    "name": "Boudhanath Stupa",
-    "label": "Boudhanath Stupa",
-    "note": "Sacred, spiritual, peaceful",
-    "image": "https://goasiantours.com/wp-content/uploads/2025/09/Boudhanath-Stupa.webp"
-   },
-   {
-    "name": "Rara Lake",
-    "label": "Rara Lake",
-    "note": "Pristine, tranquil, secluded",
-    "image": "https://goasiantours.com/wp-content/uploads/2025/09/Rara-Lake.webp"
-   },
-   {
-    "name": "Langtang Valley",
-    "label": "Langtang Valley",
-    "note": "Remote, rugged, beautiful",
-    "image": "https://goasiantours.com/wp-content/uploads/2025/09/Langtang-Valley.webp"
-   },
-   {
-    "name": "Lumbini",
-    "label": "Lumbini",
-    "note": "Sacred, peaceful, spiritual",
-    "image": "https://goasiantours.com/wp-content/uploads/2025/09/Lumbini.webp"
-   },
-   {
-    "name": "Annapurna Circuit",
-    "label": "Annapurna Circuit",
-    "note": "Breathtaking, challenging, scenic",
-    "image": "https://goasiantours.com/wp-content/uploads/2025/09/Chitwan-National-Park.webp"
-   },
-   {
-    "name": "Chitwan National Park",
-    "label": "Chitwan National Park",
-    "note": "Wildlife, adventure, jungle",
-    "image": "https://goasiantours.com/wp-content/uploads/2025/09/Chitwan-National-Park.webp"
-   },
-   {
-    "name": "Pokhara",
-    "label": "Pokhara",
-    "note": "Serene, scenic, tranquil",
-    "image": "https://goasiantours.com/wp-content/uploads/2025/09/Pokhara-1.webp"
-   }
-  ],
-  "hero_slides": [
-   "https://goasiantours.com/wp-content/uploads/2025/09/ipoh-2025-09-26t113457560-68d609ed439a0-1.webp",
-   "https://goasiantours.com/wp-content/uploads/2025/09/Mount-Everest-2.webp",
-   "https://goasiantours.com/wp-content/uploads/2025/09/Pokhara-2.webp"
-  ],
-  "hero": "https://goasiantours.com/wp-content/uploads/2025/09/ipoh-2025-09-26t113457560-68d609ed439a0-1.webp"
- },
- {
-  "slug": "philippines",
-  "url": "https://goasiantours.com/destinations/philippines/",
-  "name": "Philippines",
-  "description": "The Philippines unfolds like a tropical paradise—where crystal-clear waters meet white sandy beaches and vibrant coral reefs glow beneath the sun. Cruise through lush islands, stroll along bustling markets, and savor fresh seafood from seaside eateries. From the lively streets of Manila to the tranquil beauty of Palawan, each moment is filled with natural wonders, rich culture, and unforgettable adventure. This is where nature and heritage meet—elevated with effortless luxury.",
-  "summary": "The Philippines unfolds like a tropical paradise—where crystal-clear waters meet white sandy beaches and vibrant coral reefs glow beneath the sun.",
-  "tagline": "The Philippines unfolds like a tropical paradise—where crystal-clear waters meet white sandy beaches and vibrant coral reefs glow beneath the sun.",
-  "overview_blurb": null,
-  "places_title": "Best Places to Visit in Philippines",
-  "places_intro": "Explore the best places to visit in the Philippines — from pristine beaches to historic landmarks.",
-  "places": [
-   {
-    "name": "Mount Pulag (Benguet)",
-    "label": "Mount Pulag (Benguet)",
-    "note": "Majestic, cloud-covered, peaceful",
-    "image": "https://goasiantours.com/wp-content/uploads/2025/10/Mount-Pulag.webp"
-   },
-   {
-    "name": "Tubbataha Reefs Natural Park",
-    "label": "Tubbataha Reefs Natural Park",
-    "note": "Vibrant, diverse, underwater",
-    "image": "https://goasiantours.com/wp-content/uploads/2025/10/Tubbataha-Reefs-Natural-Park-1.webp"
-   },
-   {
-    "name": "Batanes",
-    "label": "Batanes",
-    "note": "Rugged, peaceful, scenic",
-    "image": "https://goasiantours.com/wp-content/uploads/2025/10/Batanes.webp"
-   },
-   {
-    "name": "Vigan (Ilocos Sur)",
-    "label": "Vigan (Ilocos Sur)",
-    "note": "Colonial, charming, preserved",
-    "image": "https://goasiantours.com/wp-content/uploads/2025/10/Vigan.webp"
-   },
-   {
-    "name": "Hundred Islands (Pangasinan)",
-    "label": "Hundred Islands (Pangasinan)",
-    "note": "Picturesque, tropical, relaxing",
-    "image": "https://goasiantours.com/wp-content/uploads/2025/10/Hundred-Islands-Pangasinan.webp"
-   },
-   {
-    "name": "Siquijor Island",
-    "label": "Siquijor Island",
-    "note": "Mystical, tranquil, hidden",
-    "image": "https://goasiantours.com/wp-content/uploads/2025/10/Siquijor-Island.webp"
-   },
-   {
-    "name": "Boracay Island",
-    "label": "Boracay Island",
-    "note": "White sand, paradise",
-    "image": "https://goasiantours.com/wp-content/uploads/2025/10/Boracay-Island.webp"
-   },
-   {
-    "name": "Rice Terraces of Banaue (Ifugao)",
-    "label": "Rice Terraces of Banaue (Ifugao)",
-    "note": "Historic, cultural, spectacular",
-    "image": "https://goasiantours.com/wp-content/uploads/2025/10/Rice-Terraces-of-Banaue.webp"
-   },
-   {
-    "name": "Cebu Island",
-    "label": "Cebu Island",
-    "note": "Vibrant, historic, beautiful",
-    "image": "https://goasiantours.com/wp-content/uploads/2025/10/Cebu-Island.webp"
-   },
-   {
-    "name": "Siargao Island",
-    "label": "Siargao Island",
-    "note": "Surfer’s paradise, laid-back, stunning",
-    "image": "https://goasiantours.com/wp-content/uploads/2025/10/Siargao-Island.webp"
-   }
-  ],
-  "hero_slides": [
-   "https://goasiantours.com/wp-content/uploads/2025/10/Exclusive-offers-just-for-you-1.webp",
-   "https://goasiantours.com/wp-content/uploads/2025/10/Stay-connected-on-special-offers.webp",
-   "https://goasiantours.com/wp-content/uploads/2025/10/Testimonials-1.webp"
-  ],
-  "hero": "https://goasiantours.com/wp-content/uploads/2025/10/Exclusive-offers-just-for-you-1.webp"
- },
- {
-  "slug": "singapore",
-  "url": "https://goasiantours.com/destinations/singapore/",
-  "name": "Singapore",
-  "description": "From misty mountain temples to bustling street markets, Singapore is a journey through contrast. Glide along the Singapore River on a traditional bumboat, then dive into the rhythm of lively cities. Here, tradition and energy create moments that move you.",
-  "summary": "Riverside cruises, vibrant markets, and city energy. Where tradition and modernity create moments to remember.",
-  "tagline": "A sleek city of futuristic skylines, lush gardens, and world-class eats. Small in size, massive in experience.",
-  "overview_blurb": "From futuristic skylines to rich cultural quarters, discover Singapore in style—where cutting-edge architecture, lush gardens, vibrant hawker centres, and a blend of traditions create an experience like no other.",
-  "places_title": "Best Places to Visit in Singapore",
-  "places_intro": "From futuristic skylines to rich cultural quarters, discover Singapore in style—where cutting-edge architecture, lush gardens, vibrant hawker centres, and a blend of traditions create an experience like no other.",
-  "places": [
-   {
-    "name": "Southern Ridges",
-    "label": "Southern Ridges, Singapore",
-    "note": "Hiking, bridges, forest views",
-    "image": "https://goasiantours.com/wp-content/uploads/2025/08/southern-ridges-68907ed56271f.webp"
-   },
-   {
-    "name": "Botanic Gardens",
-    "label": "Botanic Gardens, Singapore",
-    "note": "Nature, lakes, orchids",
-    "image": "https://goasiantours.com/wp-content/uploads/2025/08/Botanic-Gardens-1.webp"
-   },
-   {
-    "name": "Kampong Glam",
-    "label": "Kampong Glam, Singapore",
-    "note": "Mosques, murals, boutiques",
-    "image": "https://goasiantours.com/wp-content/uploads/2025/08/kampong-glam-68907ed292f71.webp"
-   },
-   {
-    "name": "Orchard Road",
-    "label": "Orchard Road, Singapore",
-    "note": "Luxury shopping and cafés",
-    "image": "https://goasiantours.com/wp-content/uploads/2025/08/6-68907ecf59718.webp"
-   },
-   {
-    "name": "Gardens by the Bay",
-    "label": "Gardens by the Bay, Singapore",
-    "note": "Futuristic domes and trees",
-    "image": "https://goasiantours.com/wp-content/uploads/2025/08/gardens-by-the-bay-singapore-68907ed135d28.webp"
-   },
-   {
-    "name": "Little India",
-    "label": "Little India, Singapore",
-    "note": "Colors, spices, culture",
-    "image": "https://goasiantours.com/wp-content/uploads/2025/08/little-india-singapore-68907ed2e1048.webp"
-   },
-   {
-    "name": "Chinatown",
-    "label": "Chinatown, Singapore",
-    "note": "Heritage, food, temples",
-    "image": "https://goasiantours.com/wp-content/uploads/2025/08/chinatown-singapore-68907ecf5618f.webp"
-   },
-   {
-    "name": "Sentosa Island",
-    "label": "Sentosa Island, Singapore",
-    "note": "Beaches, resorts, attractions",
-    "image": "https://goasiantours.com/wp-content/uploads/2025/08/sentosa-island-singapore-68907ed44cf72.webp"
-   },
-   {
-    "name": "Marina Bay",
-    "label": "Marina Bay, Singapore",
-    "note": "Skyline views and gardens",
-    "image": "https://goasiantours.com/wp-content/uploads/2025/08/marina-bay-singapore-68907ed412a5c.webp"
-   }
-  ],
-  "hero_slides": [
-   "https://goasiantours.com/wp-content/uploads/2025/08/untitled-design-12-6889f134f363e.webp",
-   "https://goasiantours.com/wp-content/uploads/2025/08/untitled-design-8-6889ecdfc83ee.webp",
-   "https://goasiantours.com/wp-content/uploads/2025/08/untitled-design-9-6889efdc51475.webp"
-  ],
-  "hero": "https://goasiantours.com/wp-content/uploads/2025/08/untitled-design-12-6889f134f363e.webp"
- },
- {
-  "slug": "sri-lanka",
-  "url": "https://goasiantours.com/destinations/sri-lanka/",
-  "name": "Sri Lanka",
-  "description": "Sri Lanka unfolds like a tropical jewel—where golden beaches meet emerald tea plantations and ancient cities echo with timeless legends. Wander through sacred temples, trek misty highlands, and taste fragrant curries infused with island spice. From the wildlife-filled plains of Yala to the cultural heart of Kandy and the coastal charm of Galle, every corner reveals beauty, warmth, and wonder. This is where heritage and hospitality shine through every detail—crafted with effortless elegance.",
-  "summary": "Sri Lanka unfolds like a tropical jewel—where golden beaches meet emerald tea plantations and ancient cities echo with timeless legends. Wander through sacred temples, trek misty highlands, and taste fragrant curries infused with island spice.",
-  "tagline": "Sri Lanka unfolds like a tropical jewel—where golden beaches meet emerald tea plantations and ancient cities echo with timeless legends.",
-  "overview_blurb": null,
-  "places_title": "Best Places to Visit in Sri Lanka",
-  "places_intro": "Explore the best places to visit in Sri Lanka — from ancient temples to stunning beaches.",
-  "places": [
-   {
-    "name": "Polonnaruwa",
-    "label": "Polonnaruwa",
-    "note": "Ancient, ruins, historical",
-    "image": "https://goasiantours.com/wp-content/uploads/2025/09/Polonnaruwa-.webp"
-   },
-   {
-    "name": "Bentota Beach",
-    "label": "Bentota Beach",
-    "note": "Calm, water sports, relaxing",
-    "image": "https://goasiantours.com/wp-content/uploads/2025/09/Bentota-Beach.webp"
-   },
-   {
-    "name": "Adam’s Peak (Sri Pada)",
-    "label": "Adam’s Peak (Sri Pada)",
-    "note": "Sacred, challenging, rewarding",
-    "image": "https://goasiantours.com/wp-content/uploads/2025/09/Adams-Peak.webp"
-   },
-   {
-    "name": "Horton Plains National Park",
-    "label": "Horton Plains National Park",
-    "note": "Scenic, hiking, adventure",
-    "image": "https://goasiantours.com/wp-content/uploads/2025/09/Horton-Plains-National-Park.webp"
-   },
-   {
-    "name": "Anuradhapura",
-    "label": "Anuradhapura",
-    "note": "Ancient, sacred, spiritual",
-    "image": "https://goasiantours.com/wp-content/uploads/2025/09/Anuradhapura-.webp"
-   },
-   {
-    "name": "Mirissa Beach",
-    "label": "Mirissa Beach",
-    "note": "Serene, relaxing, picturesque",
-    "image": "https://goasiantours.com/wp-content/uploads/2025/09/Mirissa-Beach-1.webp"
-   },
-   {
-    "name": "Nuwara Eliya",
-    "label": "Nuwara Eliya",
-    "note": "Cool, scenic, colonial",
-    "image": "https://goasiantours.com/wp-content/uploads/2025/09/Nuwara-Eliya.webp"
-   },
-   {
-    "name": "Yala National Park",
-    "label": "Yala National Park",
-    "note": "Wildlife, adventure, breathtaking",
-    "image": "https://goasiantours.com/wp-content/uploads/2025/09/Yala-National-Park.webp"
-   },
-   {
-    "name": "Galle Fort",
-    "label": "Galle Fort",
-    "note": "Colonial, historic, charming",
-    "image": "https://goasiantours.com/wp-content/uploads/2025/09/Galle-Fort.webp"
-   },
-   {
-    "name": "Kandy",
-    "label": "Kandy",
-    "note": "Cultural, spiritual, serene",
-    "image": "https://goasiantours.com/wp-content/uploads/2025/09/Kandy-.webp"
-   }
-  ],
-  "hero_slides": [
-   "https://goasiantours.com/wp-content/uploads/2025/09/ipoh-2025-09-25t140225896-68d4db1e3241f.webp",
-   "https://goasiantours.com/wp-content/uploads/2025/09/ipoh-2025-09-25t140600513-68d4dbd3128b2.webp",
-   "https://goasiantours.com/wp-content/uploads/2025/09/ipoh-2025-09-25t141218379-68d4dd7ce8164.webp"
-  ],
-  "hero": "https://goasiantours.com/wp-content/uploads/2025/09/ipoh-2025-09-25t140225896-68d4db1e3241f.webp"
- },
- {
-  "slug": "thailand",
-  "url": "https://goasiantours.com/destinations/thailand/",
-  "name": "Thailand",
-  "description": "## GoAsianTours Standard",
-  "summary": null,
-  "tagline": "Where golden temples, tropical beaches, and street food dreams collide. Adventure, culture, and relaxation—all in one epic trip.",
-  "overview_blurb": "From golden temples to tropical shores, explore Thailand’s wonders—from vibrant street markets and ancient ruins to lush jungles, island paradises, and a culture that captivates every traveller’s heart.",
-  "places_title": "Best Places to Visit in Thailand",
-  "places_intro": null,
-  "places": [
-   {
-    "name": "Kanchanaburi",
-    "label": "Kanchanaburi, Thailand",
-    "note": "River, waterfalls, wartime history",
-    "image": "https://goasiantours.com/wp-content/uploads/2025/07/kanchanaburi-thailand-6890b26f0da23.webp"
-   },
-   {
-    "name": "Lampang",
-    "label": "Lampang, Thailand",
-    "note": "Temples, charm, local culture",
-    "image": "https://goasiantours.com/wp-content/uploads/2025/07/lampang-thailand-6890b26f013af.webp"
-   },
-   {
-    "name": "Similan Islands",
-    "label": "Similan Islands, Thailand",
-    "note": "Diving, beaches, crystal water",
-    "image": "https://goasiantours.com/wp-content/uploads/2025/07/hakone-japan-6891bb9196623.webp"
-   },
-   {
-    "name": "Hua Hin",
-    "label": "Hua Hin, Thailand",
-    "note": "Royal beaches and gulf",
-    "image": "https://goasiantours.com/wp-content/uploads/2025/07/hua-hin-thailand-68907e61c3fe3.webp"
-   },
-   {
-    "name": "Pai",
-    "label": "Pai, Thailand",
-    "note": "Slow travel, peaceful escape",
-    "image": "https://goasiantours.com/wp-content/uploads/2025/07/pai-thailand-68907e6374a71.webp"
-   },
-   {
-    "name": "Koh Samui",
-    "label": "Koh Samui, Thailand",
-    "note": "Cliffside villas and spas",
-    "image": "https://goasiantours.com/wp-content/uploads/2025/07/koh-samui-thailand-68907e61e00ee.webp"
-   },
-   {
-    "name": "Ayutthaya",
-    "label": "Ayutthaya, Thailand",
-    "note": "Ancient ruins and history",
-    "image": "https://goasiantours.com/wp-content/uploads/2025/07/ayutthaya-thailand-68907e5f06860.webp"
-   },
-   {
-    "name": "Chiang Rai",
-    "label": "Chiang Rai, Thailand",
-    "note": "White temple and riverside",
-    "image": "https://goasiantours.com/wp-content/uploads/2025/07/chiang-rai-thailand-68907e608a5a1.webp"
-   },
-   {
-    "name": "Krabi",
-    "label": "Krabi, Thailand",
-    "note": "Cliffs, beaches, hidden coves",
-    "image": "https://goasiantours.com/wp-content/uploads/2025/07/krabi-thailand-68907e63752bc.webp"
-   },
-   {
-    "name": "Phuket",
-    "label": "Phuket, Thailand",
-    "note": "Island luxury and yachts",
-    "image": "https://goasiantours.com/wp-content/uploads/2025/07/phuket-thailand-68907e64c5468.webp"
-   }
-  ],
-  "hero_slides": [
-   "https://goasiantours.com/wp-content/uploads/2025/08/1-2.webp",
-   "https://goasiantours.com/wp-content/uploads/2025/08/3-2.webp",
-   "https://goasiantours.com/wp-content/uploads/2025/08/thailand-location-hero-1.webp"
-  ],
-  "hero": "https://goasiantours.com/wp-content/uploads/2025/08/1-2.webp"
- },
- {
-  "slug": "vietnam",
-  "url": "https://goasiantours.com/destinations/vietnam/",
-  "name": "Vietnam",
-  "description": "Vietnam unfolds like a living canvas—where emerald rice fields meet limestone peaks and ancient towns glow by lantern light. Cruise through misty bays, stroll colonial boulevards, and savor vibrant street food from the comfort of five-star stays. From the pulse of Ho Chi Minh City to the quiet charm of riverside villages, each moment is steeped in beauty, culture, and authenticity. This is where tradition whispers through every detail—elevated with effortless luxury",
-  "summary": "Emerald fields, misty bays, and lantern-lit streets. Experience vibrant cities, peaceful villages, and culture woven into every detail.",
-  "tagline": "A bold blend of buzzing cities, lush landscapes, and mouthwatering street food. History, adventure, and beauty at every turn.",
-  "overview_blurb": "From the limestone cliffs of Halong Bay to the lantern-lit streets of Hoi An, Vietnam offers a rich tapestry of culture, cuisine, and natural beauty with an elegant twist.",
-  "places_title": "Best Places to Visit in Vietnam",
-  "places_intro": "Explore the best places to visit in Vietnam — from timeless temples to vibrant cities.",
-  "places": [
-   {
-    "name": "Con Dao Islands",
-    "label": "Con Dao Islands, Vietnam",
-    "note": "Secluded beaches and luxury",
-    "image": "https://goasiantours.com/wp-content/uploads/2025/07/con-dao-islands-vietnam-6890b77c8b23c.webp"
-   },
-   {
-    "name": "Mui Ne",
-    "label": "Mui Ne, Vietnam",
-    "note": "Sand dunes and seaside villas",
-    "image": "https://goasiantours.com/wp-content/uploads/2025/07/mui-ne-vietnam-6890b77e42996.webp"
-   },
-   {
-    "name": "Da Nang",
-    "label": "Da Nang, Vietnam",
-    "note": "Beaches, mountains, and marble",
-    "image": "https://goasiantours.com/wp-content/uploads/2025/07/da-nang-vietnam-6890b77c912f0.webp"
-   },
-   {
-    "name": "Mekong Delta",
-    "label": "Mekong Delta, Vietnam",
-    "note": "Floating markets and villages",
-    "image": "https://goasiantours.com/wp-content/uploads/2025/07/mekong-delta-vietnam-68907dddb26f1.webp"
-   },
-   {
-    "name": "Ninh Binh",
-    "label": "Ninh Binh, Vietnam",
-    "note": "Caves, cliffs, and rivers",
-    "image": "https://goasiantours.com/wp-content/uploads/2025/07/ninh-binh-vietnam-68907ddf031c6.webp"
-   },
-   {
-    "name": "Phu Quoc Island",
-    "label": "Phu Quoc Island, Vietnam",
-    "note": "Beaches, yachts, island luxury",
-    "image": "https://goasiantours.com/wp-content/uploads/2025/07/phu-quoc-island-vietnam-68907ddf2aa18.webp"
-   },
-   {
-    "name": "Sapa",
-    "label": "Sapa, Vietnam",
-    "note": "Mountain trails and rice fields",
-    "image": "https://goasiantours.com/wp-content/uploads/2025/07/sapa-vietnam-68907de087e65.webp"
-   },
-   {
-    "name": "Ho Chi Minh City",
-    "label": "Ho Chi Minh City, Vietnam",
-    "note": "Modern life meets history",
-    "image": "https://goasiantours.com/wp-content/uploads/2025/07/ho-chi-minh-city-vietnam-68907ddbbe5ca.webp"
-   },
-   {
-    "name": "Hue",
-    "label": "Hue, Vietnam",
-    "note": "Imperial palaces and tombs",
-    "image": "https://goasiantours.com/wp-content/uploads/2025/07/hue-vietnam-68907ddd63241.webp"
-   },
-   {
-    "name": "Hanoi",
-    "label": "Hanoi, Vietnam",
-    "note": "Timeless streets and culture",
-    "image": "https://goasiantours.com/wp-content/uploads/2025/07/hanoi-vietnam-68907dda60b9d.webp"
-   }
-  ],
-  "hero_slides": [
-   "https://goasiantours.com/wp-content/uploads/2025/08/vietnam-hero-2.webp",
-   "https://goasiantours.com/wp-content/uploads/2025/08/vietnam-hero-3.webp",
-   "https://goasiantours.com/wp-content/uploads/2025/08/vietnam-hero-1.webp"
-  ],
-  "hero": "https://goasiantours.com/wp-content/uploads/2025/08/vietnam-hero-2.webp"
- }
+  {
+    "slug": "bhutan",
+    "url": "https://goasiantours.com/destinations/bhutan/",
+    "name": "Bhutan",
+    "description": "Bhutan unfolds like a living canvas—where misty mountains meet vibrant valleys and ancient monasteries glow with tranquility. Hike through sacred peaks, stroll through quaint villages, and savor fresh local cuisine from the comfort of traditional lodges. From the bustling streets of Thimphu to the peaceful beauty of Paro, each moment is steeped in spirituality, culture, and authenticity. This is where ancient traditions whisper through every detail—elevated with effortless luxury.",
+    "summary": "Bhutan unfolds like a living canvas—where misty mountains meet vibrant valleys and ancient monasteries glow with tranquility.",
+    "tagline": "Bhutan unfolds like a living canvas—where misty mountains meet vibrant valleys and ancient monasteries glow with tranquility.",
+    "overview_blurb": null,
+    "places_title": "Best Places to Visit in Bhutan",
+    "places_intro": "Explore the best places to visit in Bhutan — from sacred monasteries to breathtaking mountains.",
+    "places": [
+      {
+        "name": "Chomolhari Mountain",
+        "label": "Chomolhari Mountain",
+        "note": "Majestic, sacred, breathtaking",
+        "image": "https://goasiantours.com/wp-content/uploads/2025/10/Chomolhari-Mountain-1.webp"
+      },
+      {
+        "name": "Tashigang and Tashiyangtse",
+        "label": "Tashigang and Tashiyangtse",
+        "note": "Rugged, picturesque, cultural",
+        "image": "https://goasiantours.com/wp-content/uploads/2025/10/Tashigang-1.webp"
+      },
+      {
+        "name": "Wangdue Phodrang",
+        "label": "Wangdue Phodrang",
+        "note": "Scenic, traditional, historic",
+        "image": null
+      },
+      {
+        "name": "Haa Valley",
+        "label": "Haa Valley",
+        "note": "Remote, charming, lush",
+        "image": "https://goasiantours.com/wp-content/uploads/2025/10/Haa-Valley-1.webp"
+      },
+      {
+        "name": "Dochula Pass",
+        "label": "Dochula Pass",
+        "note": "Scenic, panoramic, peaceful",
+        "image": "https://goasiantours.com/wp-content/uploads/2025/10/Dochula-Pass.webp"
+      },
+      {
+        "name": "Gangtey Monastery",
+        "label": "Gangtey Monastery",
+        "note": "Peaceful, panoramic, spiritual",
+        "image": "https://goasiantours.com/wp-content/uploads/2025/10/Gangtey-Monastery.webp"
+      },
+      {
+        "name": "Bumthang Valley – Spiritual, serene",
+        "label": "Bumthang Valley – Spiritual, serene, beautiful",
+        "note": "Spiritual, serene, beautiful",
+        "image": "https://goasiantours.com/wp-content/uploads/2025/10/Bumthang-Valley-1.webp"
+      },
+      {
+        "name": "Jigme Dorji National Park",
+        "label": "Jigme Dorji National Park",
+        "note": "Pristine, diverse, mountainous",
+        "image": "https://goasiantours.com/wp-content/uploads/2025/10/Jigme-Dorji-National-Park.webp"
+      },
+      {
+        "name": "Phobjikha Valley",
+        "label": "Phobjikha Valley",
+        "note": "Tranquil, scenic, wildlife",
+        "image": "https://goasiantours.com/wp-content/uploads/2025/10/Phobjikha-Valley-1.webp"
+      },
+      {
+        "name": "Punakha Dzong",
+        "label": "Punakha Dzong",
+        "note": "Majestic, historical, picturesque",
+        "image": "https://goasiantours.com/wp-content/uploads/2025/10/Punakha-Dzong.webp"
+      }
+    ],
+    "hero_slides": [
+      "https://goasiantours.com/wp-content/uploads/2025/10/Angkor-Wat-scaled.webp",
+      "https://goasiantours.com/wp-content/uploads/2025/10/Bayon-Temple-1.webp",
+      "https://goasiantours.com/wp-content/uploads/2025/10/Phnom-Kulen-1.webp",
+      "https://goasiantours.com/wp-content/uploads/2025/10/Royal-Palace-of-Cambodia-1.webp"
+    ],
+    "hero": "https://goasiantours.com/wp-content/uploads/2025/10/Angkor-Wat-scaled.webp",
+    "reviews_image": "https://goasiantours.com/wp-content/uploads/2025/10/Testimonial-Images.webp"
+  },
+  {
+    "slug": "cambodia",
+    "url": "https://goasiantours.com/destinations/cambodia/",
+    "name": "Cambodia",
+    "description": "Cambodia unfolds like a captivating story—where ancient temples rise above lush jungles and vibrant cities hum with life. Explore the grandeur of Angkor Wat, stroll through charming streets, and savor authentic Khmer cuisine. From the timeless beauty of Siem Reap to the bustling markets of Phnom Penh, each moment is steeped in rich history, culture, and adventure. This is where tradition and modernity meet—elevated with effortless luxury.",
+    "summary": "Cambodia unfolds like a captivating story—where ancient temples rise above lush jungles and vibrant cities hum with life.",
+    "tagline": "Cambodia unfolds like a captivating story—where ancient temples rise above lush jungles and vibrant cities hum with life.",
+    "overview_blurb": null,
+    "places_title": "Best Places to Visit in Cambodia",
+    "places_intro": "Explore the best places to visit in Cambodia — from ancient temples to tropical beaches.",
+    "places": [
+      {
+        "name": "Sihanoukville",
+        "label": "Sihanoukville",
+        "note": "Relaxing, coastal, serene",
+        "image": "https://goasiantours.com/wp-content/uploads/2025/10/Sihanoukville-.webp"
+      },
+      {
+        "name": "Ratanakiri",
+        "label": "Ratanakiri",
+        "note": "Remote, rugged, natural",
+        "image": "https://goasiantours.com/wp-content/uploads/2025/10/Ratanakiri-.webp"
+      },
+      {
+        "name": "Killing Fields of Choeung Ek",
+        "label": "Killing Fields of Choeung Ek",
+        "note": "Poignant, somber, historical",
+        "image": "https://goasiantours.com/wp-content/uploads/2025/10/Killing-Fields-of-Choeung-Ek.webp"
+      },
+      {
+        "name": "Siem Reap",
+        "label": "Siem Reap",
+        "note": "Charming, lively, cultural",
+        "image": "https://goasiantours.com/wp-content/uploads/2025/10/Siem-Reap.webp"
+      },
+      {
+        "name": "Preah Vihear Temple",
+        "label": "Preah Vihear Temple",
+        "note": "Dramatic, stunning, panoramic",
+        "image": "https://goasiantours.com/wp-content/uploads/2025/10/Preah-Vihear-Temple.webp"
+      },
+      {
+        "name": "Banteay Srei",
+        "label": "Banteay Srei",
+        "note": "Intricate, delicate, beautiful",
+        "image": "https://goasiantours.com/wp-content/uploads/2025/10/Banteay-Srei.webp"
+      },
+      {
+        "name": "Koh Rong Islands",
+        "label": "Koh Rong Islands",
+        "note": "Pristine, tropical, peaceful",
+        "image": "https://goasiantours.com/wp-content/uploads/2025/10/Koh-Rong-Islands.webp"
+      },
+      {
+        "name": "Phnom Penh",
+        "label": "Phnom Penh",
+        "note": "Vibrant, cultural, historic",
+        "image": "https://goasiantours.com/wp-content/uploads/2025/10/Phnom-Penh-.webp"
+      },
+      {
+        "name": "Tonle Sap Lake",
+        "label": "Tonle Sap Lake",
+        "note": "Tranquil, scenic, serene",
+        "image": "https://goasiantours.com/wp-content/uploads/2025/10/Tonle-Sap-Lake.webp"
+      },
+      {
+        "name": "Ta Prohm",
+        "label": "Ta Prohm",
+        "note": "Ancient, overgrown, captivating",
+        "image": "https://goasiantours.com/wp-content/uploads/2025/10/Ta-Prohm.webp"
+      }
+    ],
+    "hero_slides": [
+      "https://goasiantours.com/wp-content/uploads/2025/10/Angkor-Wat-scaled.webp",
+      "https://goasiantours.com/wp-content/uploads/2025/10/Bayon-Temple-1.webp",
+      "https://goasiantours.com/wp-content/uploads/2025/10/Phnom-Kulen-1.webp",
+      "https://goasiantours.com/wp-content/uploads/2025/10/Royal-Palace-of-Cambodia-1.webp"
+    ],
+    "hero": "https://goasiantours.com/wp-content/uploads/2025/10/Angkor-Wat-scaled.webp",
+    "reviews_image": "https://goasiantours.com/wp-content/uploads/2025/10/Testimonials-Images.webp"
+  },
+  {
+    "slug": "china",
+    "url": "https://goasiantours.com/destinations/china/",
+    "name": "China",
+    "description": "China unfolds like a vibrant tapestry—where ancient dynasties meet towering skylines, and misty mountains glow with timeless beauty. Wander through bustling markets, stroll along the Great Wall, and savor authentic street food from local vendors. From the pulse of Beijing to the serene landscapes of Guilin, each moment is steeped in history, culture, and adventure. This is where tradition blends seamlessly with modern wonder—elevated with effortless luxury.",
+    "summary": "China unfolds like a vibrant tapestry—where ancient dynasties meet towering skylines, and misty mountains glow with timeless beauty.",
+    "tagline": "China unfolds like a vibrant tapestry—where ancient dynasties meet towering skylines, and misty mountains glow with timeless beauty.",
+    "overview_blurb": null,
+    "places_title": "Best Places to Visit in China",
+    "places_intro": "Explore China’s wonders — from ancient temples to towering peaks.",
+    "places": [
+      {
+        "name": "Suzhou Gardens",
+        "label": "Suzhou Gardens",
+        "note": "Elegant, tranquil, classical",
+        "image": "https://goasiantours.com/wp-content/uploads/2025/10/Suzhou-Gardens-1.webp"
+      },
+      {
+        "name": "Mount Everest (Tibet)",
+        "label": "Mount Everest (Tibet)",
+        "note": "Majestic, towering, awe-inspiring",
+        "image": "https://goasiantours.com/wp-content/uploads/2025/10/Mount-Everest-3.webp"
+      },
+      {
+        "name": "Jiuzhaigou Valley (Sichuan)",
+        "label": "Jiuzhaigou Valley (Sichuan)",
+        "note": "Colorful, pristine, serene",
+        "image": "https://goasiantours.com/wp-content/uploads/2025/10/Jiuzhaigou-Valley-Sichuan.webp"
+      },
+      {
+        "name": "The Bund (Shanghai)",
+        "label": "The Bund (Shanghai)",
+        "note": "Iconic, vibrant, cosmopolitan",
+        "image": "https://goasiantours.com/wp-content/uploads/2025/10/The-Bund-Shanghai-1.webp"
+      },
+      {
+        "name": "Panda Reserve (Chengdu)",
+        "label": "Panda Reserve (Chengdu)",
+        "note": "Endearing, rare, natural",
+        "image": "https://goasiantours.com/wp-content/uploads/2025/10/Panda-Reserve-Chengdu-1.webp"
+      },
+      {
+        "name": "Potala Palace (Lhasa)",
+        "label": "Potala Palace (Lhasa)",
+        "note": "Spiritual, historical, majestic",
+        "image": "https://goasiantours.com/wp-content/uploads/2025/10/Potala-Palace-Lhasa-1.webp"
+      },
+      {
+        "name": "West Lake (Hangzhou)",
+        "label": "West Lake (Hangzhou)",
+        "note": "Tranquil, picturesque, peaceful",
+        "image": "https://goasiantours.com/wp-content/uploads/2025/10/West-Lake-Hangzhou-1.webp"
+      },
+      {
+        "name": "Yellow Mountains (Huangshan)",
+        "label": "Yellow Mountains (Huangshan)",
+        "note": "Dramatic, misty, stunning",
+        "image": "https://goasiantours.com/wp-content/uploads/2025/10/Yellow-Mountains-Huangshan-1.webp"
+      },
+      {
+        "name": "Li River (Guilin)",
+        "label": "Li River (Guilin)",
+        "note": "Scenic, serene, breathtaking",
+        "image": "https://goasiantours.com/wp-content/uploads/2025/10/Li-River-Guilin-1.webp"
+      },
+      {
+        "name": "Terracotta Army (Xi'an)",
+        "label": "Terracotta Army (Xi'an)",
+        "note": "Archaeological, monumental, fascinating",
+        "image": "https://goasiantours.com/wp-content/uploads/2025/10/Terracotta-Army-Xian-1.webp"
+      }
+    ],
+    "hero_slides": [
+      "https://goasiantours.com/wp-content/uploads/2025/10/Forbidden-City-in-Beijing.webp",
+      "https://goasiantours.com/wp-content/uploads/2025/10/Li-River.webp",
+      "https://goasiantours.com/wp-content/uploads/2025/10/Great-Wall-of-China-2.webp",
+      "https://goasiantours.com/wp-content/uploads/2025/10/Temple-of-Heaven-Beijing.webp"
+    ],
+    "hero": "https://goasiantours.com/wp-content/uploads/2025/10/Forbidden-City-in-Beijing.webp",
+    "reviews_image": null
+  },
+  {
+    "slug": "india",
+    "url": "https://goasiantours.com/destinations/india/",
+    "name": "India",
+    "description": "From the majestic Himalayas to the vibrant streets of bustling cities, India is a land where ancient traditions meet vibrant modernity. Stroll through timeless palaces, explore serene temples, and indulge in local delicacies. Cruise along the backwaters of Kerala or immerse yourself in the spiritual energy of Varanasi. In India, every moment is a discovery, filled with history, color, and culture—an unforgettable journey awaits you.",
+    "summary": "From the majestic Himalayas to the vibrant streets of bustling cities, India is a land where ancient traditions meet vibrant modernity.",
+    "tagline": "From the majestic Himalayas to the vibrant streets of bustling cities, India is a land where ancient traditions meet vibrant modernity.",
+    "overview_blurb": null,
+    "places_title": "Best Places to Visit in India",
+    "places_intro": "From majestic palaces to tranquil landscapes, discover India’s highlights.",
+    "places": [
+      {
+        "name": "Rishikesh",
+        "label": "Rishikesh, Uttarakhand",
+        "note": "Spiritual, Peaceful, Rejuvenating",
+        "image": "https://goasiantours.com/wp-content/uploads/2025/09/Rishikesh.webp"
+      },
+      {
+        "name": "Amritsar",
+        "label": "Amritsar, Punjab",
+        "note": "Spiritual, Sacred, Peaceful",
+        "image": "https://goasiantours.com/wp-content/uploads/2025/09/Amritsar.webp"
+      },
+      {
+        "name": "Andaman Islands",
+        "label": "Andaman Islands, India",
+        "note": "Pristine, Idyllic, Untouched",
+        "image": "https://goasiantours.com/wp-content/uploads/2025/09/Andaman-Islands.webp"
+      },
+      {
+        "name": "Mysore",
+        "label": "Mysore, Karnataka",
+        "note": "Heritage, Regal, Peaceful",
+        "image": "https://goasiantours.com/wp-content/uploads/2025/09/Mysore.webp"
+      },
+      {
+        "name": "Darjeeling",
+        "label": "Darjeeling, West Bengal",
+        "note": "Charming, Scenic, Relaxing",
+        "image": "https://goasiantours.com/wp-content/uploads/2025/09/Darjeeling.webp"
+      },
+      {
+        "name": "Ranthambore National Park",
+        "label": "Ranthambore National Park, India",
+        "note": "Wildlife, Majestic, Unforgettable",
+        "image": "https://goasiantours.com/wp-content/uploads/2025/09/Ranthambore-National-Park.webp"
+      },
+      {
+        "name": "Udaipur",
+        "label": "Udaipur, Rajasthan",
+        "note": "Romantic, Picturesque, Majestic",
+        "image": "https://goasiantours.com/wp-content/uploads/2025/09/Udaipur.webp"
+      },
+      {
+        "name": "Leh-Ladakh",
+        "label": "Leh-Ladakh, Jammu & Kashmir",
+        "note": "Breathtaking, Remote, Adventurous",
+        "image": "https://goasiantours.com/wp-content/uploads/2025/09/Leh-Ladakh.webp"
+      },
+      {
+        "name": "Kerala Backwaters",
+        "label": "Kerala Backwaters, India",
+        "note": "Tranquil, Scenic, Serene",
+        "image": "https://goasiantours.com/wp-content/uploads/2025/09/Kerala-Backwaters.webp"
+      },
+      {
+        "name": "Varanasi",
+        "label": "Varanasi, Uttar Pradesh",
+        "note": "Spiritual, Timeless, Mystical",
+        "image": "https://goasiantours.com/wp-content/uploads/2025/09/Varanasi.webp"
+      }
+    ],
+    "hero_slides": [
+      "https://goasiantours.com/wp-content/uploads/2025/09/Harmandir-Sahib.webp",
+      "https://goasiantours.com/wp-content/uploads/2025/09/Jaipur-Rajasthan.webp",
+      "https://goasiantours.com/wp-content/uploads/2025/09/Taj-Mahal.webp"
+    ],
+    "hero": "https://goasiantours.com/wp-content/uploads/2025/09/Harmandir-Sahib.webp",
+    "reviews_image": null
+  },
+  {
+    "slug": "indonesia",
+    "url": "https://goasiantours.com/destinations/indonesia/",
+    "name": "Indonesia",
+    "description": "Indonesia unfolds like a living canvas—where lush jungles meet volcanic peaks and ancient temples glow under the sun. Cruise through pristine beaches, stroll vibrant city streets, and indulge in rich, flavorful street food from the comfort of luxurious resorts. From the bustling energy of Jakarta to the serene charm of Bali’s rice terraces, each moment is steeped in beauty, culture, and authenticity. This is where tradition whispers through every detail—elevated with effortless luxury.",
+    "summary": "Cruise through pristine beaches, stroll vibrant city streets, and indulge in rich, flavorful street food from the comfort of luxurious resorts.",
+    "tagline": "Cruise through pristine beaches, stroll vibrant city streets, and indulge in rich, flavorful street food from the comfort of luxurious resorts.",
+    "overview_blurb": null,
+    "places_title": "Best Places to Visit in Indonesia",
+    "places_intro": "Explore the best places to visit in Indonesia — from timeless temples to vibrant cities.",
+    "places": [
+      {
+        "name": "Sumatra",
+        "label": "Sumatra, Indonesia",
+        "note": "Wild jungles, rich biodiversity",
+        "image": "https://goasiantours.com/wp-content/uploads/2025/09/Sumatra.webp"
+      },
+      {
+        "name": "Bintan Island",
+        "label": "Bintan Island, Indonesia",
+        "note": "Luxurious resorts, peaceful beaches",
+        "image": "https://goasiantours.com/wp-content/uploads/2025/09/Bintan-Island-1.webp"
+      },
+      {
+        "name": "Flores",
+        "label": "Flores, Indonesia",
+        "note": "Scenic views, traditional villages",
+        "image": "https://goasiantours.com/wp-content/uploads/2025/09/Flores-1.webp"
+      },
+      {
+        "name": "Raja Ampat",
+        "label": "Raja Ampat, Indonesia",
+        "note": "Stunning archipelago, marine paradise",
+        "image": "https://goasiantours.com/wp-content/uploads/2025/09/Raja-Ampat-1.webp"
+      },
+      {
+        "name": "Gili Islands",
+        "label": "Gili Islands, Indonesia",
+        "note": "Crystal-clear waters, vibrant reefs",
+        "image": "https://goasiantours.com/wp-content/uploads/2025/09/Gili-Islands-1.webp"
+      },
+      {
+        "name": "Lombok",
+        "label": "Lombok, Indonesia",
+        "note": "Pristine beaches, lush nature",
+        "image": "https://goasiantours.com/wp-content/uploads/2025/09/Lombok-1.webp"
+      },
+      {
+        "name": "Mount Bromo",
+        "label": "Mount Bromo, Indonesia",
+        "note": "Majestic sunrise, volcanic beauty",
+        "image": "https://goasiantours.com/wp-content/uploads/2025/09/Mount-Bromo.webp"
+      },
+      {
+        "name": "Yogyakarta",
+        "label": "Yogyakarta, Indonesia",
+        "note": "Historic temples, rich culture",
+        "image": "https://goasiantours.com/wp-content/uploads/2025/09/Yogyakarta-1.webp"
+      },
+      {
+        "name": "Ubud",
+        "label": "Ubud, Indonesia",
+        "note": "Artistic heart, tranquil vibes",
+        "image": "https://goasiantours.com/wp-content/uploads/2025/09/Ubud-1.webp"
+      },
+      {
+        "name": "Jakarta",
+        "label": "Jakarta, Indonesia",
+        "note": "Dynamic city, cultural fusion",
+        "image": "https://goasiantours.com/wp-content/uploads/2025/09/Jakarta-1.webp"
+      }
+    ],
+    "hero_slides": [
+      "https://goasiantours.com/wp-content/uploads/2025/09/ipoh-2025-09-12t183229219-68c3f7410d342.webp",
+      "https://goasiantours.com/wp-content/uploads/2025/09/ipoh-2025-09-12t184015678-68c3f896766cb.webp",
+      "https://goasiantours.com/wp-content/uploads/2025/09/ipoh-2025-09-12t184322537-68c3f967b124c.webp"
+    ],
+    "hero": "https://goasiantours.com/wp-content/uploads/2025/09/ipoh-2025-09-12t183229219-68c3f7410d342.webp",
+    "reviews_image": "https://goasiantours.com/wp-content/uploads/2025/09/ipoh-2025-09-12t195426646-68c409fd9afea.webp"
+  },
+  {
+    "slug": "japan",
+    "url": "https://goasiantours.com/destinations/japan/",
+    "name": "Japan",
+    "description": "From serene Zen gardens to electric cityscapes, Japan is a land where centuries-old tradition meets cutting-edge modernity. Wander beneath cherry blossoms beside ancient teahouses, then glide aboard a bullet train into luminous skylines. Savor the art of quiet rituals, indulge in world-class cuisine, and explore a culture that transforms the ordinary into the extraordinary. In Japan, every detail tells a story—and every journey feels timeless.",
+    "summary": "Where Zen gardens meet neon skylines. Savor world-class cuisine, ride bullet trains, and explore traditions that turn every moment into a timeless story.",
+    "tagline": "From the quiet stillness of Zen gardens to the neon pulse of futuristic cities, Japan invites you into a world shaped by contrast.",
+    "overview_blurb": "Discover ancient temples, cherry blossoms, luxury ryokans, and Michelin-starred cuisine—all set against the backdrop of futuristic cities.",
+    "places_title": "Best Places to Visit in Japan",
+    "places_intro": "From timeless temples to modern cities, discover Japan’s highlights.",
+    "places": [
+      {
+        "name": "Nikko",
+        "label": "Nikko, Japan",
+        "note": "Shrines in the forest",
+        "image": "https://goasiantours.com/wp-content/uploads/2025/07/nikko-japan-68918fa8a302b.webp"
+      },
+      {
+        "name": "Naoshima",
+        "label": "Naoshima, Japan",
+        "note": "Art island escape",
+        "image": "https://goasiantours.com/wp-content/uploads/2025/07/naoshima-japan-6890922c9418b.webp"
+      },
+      {
+        "name": "Takayama",
+        "label": "Takayama, Japan",
+        "note": "Preserved Edo-era charm",
+        "image": "https://goasiantours.com/wp-content/uploads/2025/07/takayama-japan-6890922edd48c.webp"
+      },
+      {
+        "name": "Kamakura",
+        "label": "Kamakura, Japan",
+        "note": "Temples by the sea",
+        "image": "https://goasiantours.com/wp-content/uploads/2025/07/kamakura-japan-68907d88ace73.webp"
+      },
+      {
+        "name": "Fukuoka",
+        "label": "Fukuoka, Japan",
+        "note": "Coastal city, gourmet scene",
+        "image": "https://goasiantours.com/wp-content/uploads/2025/07/fukuoka-japan-68907d86eb1b6.webp"
+      },
+      {
+        "name": "Hiroshima",
+        "label": "Hiroshima, Japan",
+        "note": "History and island beauty",
+        "image": "https://goasiantours.com/wp-content/uploads/2025/07/hiroshima-japan-68907d88930a7.webp"
+      },
+      {
+        "name": "Sapporo",
+        "label": "Sapporo, Japan",
+        "note": "Snowy peaks and festivals",
+        "image": "https://goasiantours.com/wp-content/uploads/2025/07/sapporo-japan-68907d8c20f79.webp"
+      },
+      {
+        "name": "Nara",
+        "label": "Nara, Japan",
+        "note": "Great Buddha and heritage",
+        "image": "https://goasiantours.com/wp-content/uploads/2025/07/nara-japan-68907d8a66f06.webp"
+      },
+      {
+        "name": "Osaka",
+        "label": "Osaka, Japan",
+        "note": "Culinary and shopping hub",
+        "image": "https://goasiantours.com/wp-content/uploads/2025/07/osaka-japan-68907d8be08b5.webp"
+      },
+      {
+        "name": "Hakone",
+        "label": "Hakone, Japan",
+        "note": "Hot springs and Fuji views",
+        "image": "https://goasiantours.com/wp-content/uploads/2025/07/hakone-japan-68918fa8899ce.webp"
+      }
+    ],
+    "hero_slides": [
+      "https://goasiantours.com/wp-content/uploads/2025/08/japan-hero-3.webp",
+      "https://goasiantours.com/wp-content/uploads/2025/08/japan-hero-1.webp",
+      "https://goasiantours.com/wp-content/uploads/2025/08/japan-hero-2.webp"
+    ],
+    "hero": "https://goasiantours.com/wp-content/uploads/2025/08/japan-hero-3.webp",
+    "reviews_image": "https://goasiantours.com/wp-content/uploads/2025/08/untitled-design-2025-08-12t123737566-689ac52c9e8bd-68a6cb438b6da-1-68a6cbe2415b4.webp"
+  },
+  {
+    "slug": "laos",
+    "url": "https://goasiantours.com/destinations/laos/",
+    "name": "Laos",
+    "description": "Laos unfolds like a hidden gem—where misty mountains meet lush jungles and ancient temples glow with tranquility. Cruise along the mighty Mekong River, stroll through serene villages, and savor flavorful cuisine from local eateries. From the vibrant capital of Vientiane to the peaceful beauty of Luang Prabang, each moment is steeped in culture, tradition, and natural wonder. This is where serenity and adventure meet—elevated with effortless luxury.",
+    "summary": "Laos unfolds like a hidden gem—where misty mountains meet lush jungles and ancient temples glow with tranquility.",
+    "tagline": "Laos unfolds like a hidden gem—where misty mountains meet lush jungles and ancient temples glow with tranquility.",
+    "overview_blurb": null,
+    "places_title": "Best Places to Visit in Laos",
+    "places_intro": "Explore the best places to visit in Laos — from ancient temples to untouched nature.",
+    "places": [
+      {
+        "name": "Thakhek",
+        "label": "Thakhek",
+        "note": "Quiet, charming, rugged",
+        "image": "https://goasiantours.com/wp-content/uploads/2025/10/Thakhek.webp"
+      },
+      {
+        "name": "Mekong River",
+        "label": "Mekong River",
+        "note": "Majestic, life-giving, scenic",
+        "image": "https://goasiantours.com/wp-content/uploads/2025/10/Mekong-River-1.webp"
+      },
+      {
+        "name": "Wat Phu",
+        "label": "Wat Phu",
+        "note": "Ancient, cultural, stunning",
+        "image": "https://goasiantours.com/wp-content/uploads/2025/10/Wat-Phu.webp"
+      },
+      {
+        "name": "Nam Et-Phou Louey National Park",
+        "label": "Nam Et-Phou Louey National Park",
+        "note": "Pristine, wildlife-rich, serene",
+        "image": "https://goasiantours.com/wp-content/uploads/2025/10/Phongsaly.webp"
+      },
+      {
+        "name": "Nong Khiaw",
+        "label": "Nong Khiaw",
+        "note": "Picturesque, remote, adventurous",
+        "image": "https://goasiantours.com/wp-content/uploads/2025/10/Nong-Khiaw.webp"
+      },
+      {
+        "name": "Si Phan Don",
+        "label": "Si Phan Don",
+        "note": "Tranquil, scenic, peaceful",
+        "image": "https://goasiantours.com/wp-content/uploads/2025/10/Si-Phan-Don.webp"
+      },
+      {
+        "name": "Bolaven Plateau",
+        "label": "Bolaven Plateau",
+        "note": "Lush, cool, scenic",
+        "image": "https://goasiantours.com/wp-content/uploads/2025/10/Bolaven-Plateau.webp"
+      },
+      {
+        "name": "Vientiane",
+        "label": "Vientiane",
+        "note": "Peaceful, historic, vibrant",
+        "image": "https://goasiantours.com/wp-content/uploads/2025/10/Vientiane.webp"
+      },
+      {
+        "name": "Plain of Jars",
+        "label": "Plain of Jars",
+        "note": "Mysterious, ancient, fascinating",
+        "image": "https://goasiantours.com/wp-content/uploads/2025/10/Plain-of-Jars.webp"
+      },
+      {
+        "name": "Vang Vien",
+        "label": "Vang Vien",
+        "note": "Scenic, adventurous, breathtaking",
+        "image": "https://goasiantours.com/wp-content/uploads/2025/10/Vang-Vien-2-1.webp"
+      }
+    ],
+    "hero_slides": [
+      "https://goasiantours.com/wp-content/uploads/2025/10/Luang-Prabang-1.webp",
+      "https://goasiantours.com/wp-content/uploads/2025/10/Mekong-River.webp",
+      "https://goasiantours.com/wp-content/uploads/2025/10/Vang-Vien-2.webp",
+      "https://goasiantours.com/wp-content/uploads/2025/10/Vang-Vien-1.webp"
+    ],
+    "hero": "https://goasiantours.com/wp-content/uploads/2025/10/Luang-Prabang-1.webp",
+    "reviews_image": "https://goasiantours.com/wp-content/uploads/2025/10/Testimonials-1-1.webp"
+  },
+  {
+    "slug": "malaysia",
+    "url": "https://goasiantours.com/destinations/malaysia/",
+    "name": "Malaysia",
+    "description": "From misty highland plantations to bustling city streets, Malaysia is a land where lush natural beauty meets vibrant urban energy. Stroll through fragrant spice markets, then ascend gleaming skyscrapers overlooking glittering skylines. Savor the fusion of cultures in world-class cuisine, wander ancient temples and colonial streets, and uncover traditions that turn every moment into a discovery. In Malaysia, every detail captivates—and every journey feels unforgettable.",
+    "summary": "From misty highland plantations to bustling city streets, Malaysia is a land where lush natural beauty meets vibrant urban energy. Stroll through fragrant spice markets, then ascend gleaming skyscrapers overlooking glittering skylines.",
+    "tagline": "From misty highland plantations to bustling city streets, Malaysia is a land where lush natural beauty meets vibrant urban energy.",
+    "overview_blurb": null,
+    "places_title": "Best Places to Visit in Malaysia",
+    "places_intro": "From vibrant cities to lush rainforests, explore Malaysia’s diverse beauty.",
+    "places": [
+      {
+        "name": "Putrajaya",
+        "label": "Putrajaya, Malaysia",
+        "note": "Modern architecture and mosques",
+        "image": "https://goasiantours.com/wp-content/uploads/2025/08/untitled-design-37-688a10c7a92a0.webp"
+      },
+      {
+        "name": "Ipoh",
+        "label": "Ipoh, Malaysia",
+        "note": "Caves, cuisine, colonial sights",
+        "image": "https://goasiantours.com/wp-content/uploads/2025/08/untitled-design-36-688a1050586ed.webp"
+      },
+      {
+        "name": "Perhentian Islands",
+        "label": "Perhentian Islands, Malaysia",
+        "note": "Snorkeling, beaches, turquoise sea",
+        "image": "https://goasiantours.com/wp-content/uploads/2025/08/untitled-design-33-688a0f24a9a81-1.webp"
+      },
+      {
+        "name": "Taman Negara",
+        "label": "Taman Negara, Malaysia",
+        "note": "Rainforest treks and canopy",
+        "image": "https://goasiantours.com/wp-content/uploads/2025/08/untitled-design-32-688a0d695a2ac.webp"
+      },
+      {
+        "name": "Malacca (Melaka)",
+        "label": "Malacca (Melaka), Malaysia",
+        "note": "Colonial charm and history",
+        "image": "https://goasiantours.com/wp-content/uploads/2025/08/untitled-design-31-1-68aec177261e0.webp"
+      },
+      {
+        "name": "Borneo (Sabah)",
+        "label": "Borneo (Sabah), Malaysia",
+        "note": "Wildlife, rainforests, diving",
+        "image": "https://goasiantours.com/wp-content/uploads/2025/08/untitled-design-30-688a0c2ce9b92.webp"
+      },
+      {
+        "name": "Cameron Highlands",
+        "label": "Cameron Highlands, Malaysia",
+        "note": "Tea plantations and cool air",
+        "image": "https://goasiantours.com/wp-content/uploads/2025/08/untitled-design-29-688a093057e40.webp"
+      },
+      {
+        "name": "Penang",
+        "label": "Penang, Malaysia",
+        "note": "Street food and heritage",
+        "image": "https://goasiantours.com/wp-content/uploads/2025/08/untitled-design-28-688a08201fcdd-1.webp"
+      },
+      {
+        "name": "Langkawi",
+        "label": "Langkawi, Malaysia",
+        "note": "Beaches, cable cars, nature",
+        "image": "https://goasiantours.com/wp-content/uploads/2025/08/untitled-design-27-688a070e0c97a.webp"
+      },
+      {
+        "name": "Kuala Lumpur",
+        "label": "Kuala Lumpur, Malaysia",
+        "note": "Iconic towers and shopping",
+        "image": "https://goasiantours.com/wp-content/uploads/2025/08/untitled-design-26-688a06565d4a1.webp"
+      }
+    ],
+    "hero_slides": [
+      "https://goasiantours.com/wp-content/uploads/2025/08/untitled-design-1-68ad2011af7a1.webp",
+      "https://goasiantours.com/wp-content/uploads/2025/08/untitled-design-24-688a00509462d.webp",
+      "https://goasiantours.com/wp-content/uploads/2025/08/untitled-design-25-688a04fba1414.webp",
+      "https://goasiantours.com/wp-content/uploads/2025/08/untitled-design-33-688a0f24a9a81.webp",
+      "https://goasiantours.com/wp-content/uploads/2025/08/untitled-design-100-688a028bd658c.webp"
+    ],
+    "hero": "https://goasiantours.com/wp-content/uploads/2025/08/untitled-design-1-68ad2011af7a1.webp",
+    "reviews_image": "https://goasiantours.com/wp-content/uploads/2025/08/untitled-design-2-68ad3f0774326.webp"
+  },
+  {
+    "slug": "maldives",
+    "url": "https://goasiantours.com/destinations/maldives/",
+    "name": "Maldives",
+    "description": "The Maldives is a tropical paradise where crystal-clear waters meet powder-soft sands, and vibrant coral reefs greet divers in an underwater wonderland. Cruise between pristine islands, indulge in luxurious overwater bungalows, and savour world-class cuisine under the stars. From the serene beauty of secluded beaches to the lively charm of local islands, each moment is a celebration of natural elegance and indulgence. This is where relaxation meets luxury—elevated beyond your dreams.",
+    "summary": "The Maldives is a tropical paradise where crystal-clear waters meet powder-soft sands, and vibrant coral reefs greet divers in an underwater wonderland.",
+    "tagline": "The Maldives is a tropical paradise where crystal-clear waters meet powder-soft sands, and vibrant coral reefs greet divers in an underwater wonderland.",
+    "overview_blurb": null,
+    "places_title": "Best Places to Visit in Maldives",
+    "places_intro": "Explore the best of the Maldives – from vibrant marine life to serene island escapes.",
+    "places": [
+      {
+        "name": "Hanifaru Bay",
+        "label": "Hanifaru Bay",
+        "note": "Manta ray sanctuary",
+        "image": "https://goasiantours.com/wp-content/uploads/2025/09/Hanifaru-Bay.webp"
+      },
+      {
+        "name": "Rangali Island",
+        "label": "Rangali Island",
+        "note": "Overwater villas, luxury",
+        "image": "https://goasiantours.com/wp-content/uploads/2025/09/Rangali-Island.webp"
+      },
+      {
+        "name": "Thulusdhoo Island",
+        "label": "Thulusdhoo Island",
+        "note": "Surf, local charm",
+        "image": "https://goasiantours.com/wp-content/uploads/2025/09/Thulusdhoo-Island.webp"
+      },
+      {
+        "name": "Maafushi Island",
+        "label": "Maafushi Island",
+        "note": "Local culture escape",
+        "image": "https://goasiantours.com/wp-content/uploads/2025/09/Maafushi-Island.webp"
+      },
+      {
+        "name": "Manta Point",
+        "label": "Manta Point",
+        "note": "Majestic manta rays",
+        "image": "https://goasiantours.com/wp-content/uploads/2025/09/Manta-Point.webp"
+      },
+      {
+        "name": "Dhigurah Island",
+        "label": "Dhigurah Island",
+        "note": "Pristine beaches, snorkeling",
+        "image": "https://goasiantours.com/wp-content/uploads/2025/09/Dhigurah-Island.webp"
+      },
+      {
+        "name": "Sun Island",
+        "label": "Sun Island",
+        "note": "Luxurious tropical paradise",
+        "image": "https://goasiantours.com/wp-content/uploads/2025/09/Nalaguraidhoo-Island.webp"
+      },
+      {
+        "name": "Fihalhohi Island",
+        "label": "Fihalhohi Island",
+        "note": "Clear lagoons, beaches",
+        "image": "https://goasiantours.com/wp-content/uploads/2025/09/Fihalhohi-Island.webp"
+      },
+      {
+        "name": "Addu Atoll",
+        "label": "Addu Atoll",
+        "note": "Peaceful coral reefs",
+        "image": "https://goasiantours.com/wp-content/uploads/2025/09/Addu-Atoll.webp"
+      },
+      {
+        "name": "Vaadhoo Island",
+        "label": "Vaadhoo Island",
+        "note": "Glowing sea stars",
+        "image": "https://goasiantours.com/wp-content/uploads/2025/09/Vaadhoo-Island.webp"
+      }
+    ],
+    "hero_slides": [
+      "https://goasiantours.com/wp-content/uploads/2025/09/untitled-design-2025-09-30t131826050-68db682d1b716.webp",
+      "https://goasiantours.com/wp-content/uploads/2025/09/untitled-design-2025-09-30t132159342-68db68ffb6931.webp",
+      "https://goasiantours.com/wp-content/uploads/2025/09/untitled-design-2025-09-30t132518208-68db6a1b2d030.webp",
+      "https://goasiantours.com/wp-content/uploads/2025/09/untitled-design-2025-09-30t133039021-68db6bdcc502f.webp"
+    ],
+    "hero": "https://goasiantours.com/wp-content/uploads/2025/09/untitled-design-2025-09-30t131826050-68db682d1b716.webp",
+    "reviews_image": "https://goasiantours.com/wp-content/uploads/2025/09/untitled-design-2025-09-30t145654883-68db7f5e35f99.webp"
+  },
+  {
+    "slug": "mongolia",
+    "url": "https://goasiantours.com/destinations/mongolia/",
+    "name": "Mongolia",
+    "description": "Mongolia unfolds like an endless canvas—where vast steppes meet rugged mountains and ancient nomadic traditions glow through the landscape. Traverse expansive grasslands, explore timeless monasteries, and savor the flavors of traditional Mongolian cuisine. From the bustling streets of Ulaanbaatar to the serene beauty of the Gobi Desert , each moment is steeped in history, culture, and adventure. This is where nature and heritage intertwine—elevated with effortless luxury.",
+    "summary": "Mongolia unfolds like an endless canvas—where vast steppes meet rugged mountains and ancient nomadic traditions glow through the landscape.",
+    "tagline": "Mongolia unfolds like an endless canvas—where vast steppes meet rugged mountains and ancient nomadic traditions glow through the landscape.",
+    "overview_blurb": null,
+    "places_title": "Best Places to Visit in Mongolia",
+    "places_intro": "Explore the best places to visit in Mongolia — from sacred monasteries to vast, rugged landscapes.",
+    "places": [
+      {
+        "name": "Sukhbaatar Square",
+        "label": "Sukhbaatar Square",
+        "note": "Historical, central, iconic",
+        "image": "https://goasiantours.com/wp-content/uploads/2025/10/Sukhbaatar-Square.webp"
+      },
+      {
+        "name": "Khovd Province",
+        "label": "Khovd Province",
+        "note": "Remote, picturesque, untouched",
+        "image": "https://goasiantours.com/wp-content/uploads/2025/10/Khovd-Province.png"
+      },
+      {
+        "name": "Mongolian Steppe",
+        "label": "Mongolian Steppe",
+        "note": "Vast, traditional, iconic",
+        "image": "https://goasiantours.com/wp-content/uploads/2025/10/Mongolian-Steppe.webp"
+      },
+      {
+        "name": "Baga Gazriin Chuluu",
+        "label": "Baga Gazriin Chuluu",
+        "note": "Mysterious, tranquil, unique",
+        "image": "https://goasiantours.com/wp-content/uploads/2025/10/Baga-Gazriin-Chuluu.webp"
+      },
+      {
+        "name": "Altai Mountains – Majestic, rugged",
+        "label": "Altai Mountains – Majestic, rugged, wild",
+        "note": "Majestic, rugged, wild",
+        "image": "https://goasiantours.com/wp-content/uploads/2025/10/Altai-Mountains.webp"
+      },
+      {
+        "name": "Kharkhorin (Karakorum)",
+        "label": "Kharkhorin (Karakorum)",
+        "note": "Ancient, cultural, sacred",
+        "image": "https://goasiantours.com/wp-content/uploads/2025/10/Kharkhorin.webp"
+      },
+      {
+        "name": "Orkhon Valley",
+        "label": "Orkhon Valley",
+        "note": "Historical, expansive, stunning",
+        "image": "https://goasiantours.com/wp-content/uploads/2025/10/Orkhon-Valley.webp"
+      },
+      {
+        "name": "Terelj National Park",
+        "label": "Terelj National Park",
+        "note": "Scenic, peaceful, adventurous",
+        "image": "https://goasiantours.com/wp-content/uploads/2025/10/Terelj-National-Park.webp"
+      },
+      {
+        "name": "Tsenkher Hot Springs",
+        "label": "Tsenkher Hot Springs",
+        "note": "Relaxing, natural, rejuvenating",
+        "image": "https://goasiantours.com/wp-content/uploads/2025/10/Tsenkher-Hot-Springs.webp"
+      },
+      {
+        "name": "Lake Khövsgöl",
+        "label": "Lake Khövsgöl",
+        "note": "Pristine, serene, breathtaking",
+        "image": "https://goasiantours.com/wp-content/uploads/2025/10/Lake-Khovsgol.webp"
+      }
+    ],
+    "hero_slides": [
+      "https://goasiantours.com/wp-content/uploads/2025/10/Angkor-Wat-scaled.webp",
+      "https://goasiantours.com/wp-content/uploads/2025/10/Bayon-Temple-1.webp",
+      "https://goasiantours.com/wp-content/uploads/2025/10/Phnom-Kulen-1.webp",
+      "https://goasiantours.com/wp-content/uploads/2025/10/Royal-Palace-of-Cambodia-1.webp"
+    ],
+    "hero": "https://goasiantours.com/wp-content/uploads/2025/10/Angkor-Wat-scaled.webp",
+    "reviews_image": "https://goasiantours.com/wp-content/uploads/2025/10/Testimonial-Background.webp"
+  },
+  {
+    "slug": "nepal",
+    "url": "https://goasiantours.com/destinations/nepal/",
+    "name": "nepal",
+    "description": "Nepal unfolds like a mystical tapestry—where towering peaks meet lush valleys, and ancient temples echo with centuries of tradition. Trek through the stunning Himalayas, visit sacred shrines, and immerse yourself in vibrant cultures. From the bustling streets of Kathmandu to the tranquil beauty of Pokhara, every moment is a journey of discovery, adventure, and serenity. This is where nature and heritage intertwine—elevated with effortless elegance.",
+    "summary": "Nepal unfolds like a mystical tapestry—where towering peaks meet lush valleys, and ancient temples echo with centuries of tradition.",
+    "tagline": "Nepal unfolds like a mystical tapestry—where towering peaks meet lush valleys, and ancient temples echo with centuries of tradition.",
+    "overview_blurb": null,
+    "places_title": "Best Places to Visit in Nepal",
+    "places_intro": "From towering peaks to sacred lakes, discover Nepal’s breathtaking beauty.",
+    "places": [
+      {
+        "name": "Balthali Village",
+        "label": "Balthali Village",
+        "note": "Tranquil, rural, scenic",
+        "image": "https://goasiantours.com/wp-content/uploads/2025/09/Balthali-Village.webp"
+      },
+      {
+        "name": "Bandipur",
+        "label": "Bandipur",
+        "note": "Picturesque, traditional, peaceful",
+        "image": "https://goasiantours.com/wp-content/uploads/2025/09/Bandipur.webp"
+      },
+      {
+        "name": "Gosaikunda Lake",
+        "label": "Gosaikunda Lake",
+        "note": "Alpine, sacred, serene",
+        "image": "https://goasiantours.com/wp-content/uploads/2025/09/Gosaikunda-Lake.webp"
+      },
+      {
+        "name": "Boudhanath Stupa",
+        "label": "Boudhanath Stupa",
+        "note": "Sacred, spiritual, peaceful",
+        "image": "https://goasiantours.com/wp-content/uploads/2025/09/Boudhanath-Stupa.webp"
+      },
+      {
+        "name": "Rara Lake",
+        "label": "Rara Lake",
+        "note": "Pristine, tranquil, secluded",
+        "image": "https://goasiantours.com/wp-content/uploads/2025/09/Rara-Lake.webp"
+      },
+      {
+        "name": "Langtang Valley",
+        "label": "Langtang Valley",
+        "note": "Remote, rugged, beautiful",
+        "image": "https://goasiantours.com/wp-content/uploads/2025/09/Langtang-Valley.webp"
+      },
+      {
+        "name": "Lumbini",
+        "label": "Lumbini",
+        "note": "Sacred, peaceful, spiritual",
+        "image": "https://goasiantours.com/wp-content/uploads/2025/09/Lumbini.webp"
+      },
+      {
+        "name": "Annapurna Circuit",
+        "label": "Annapurna Circuit",
+        "note": "Breathtaking, challenging, scenic",
+        "image": "https://goasiantours.com/wp-content/uploads/2025/09/Chitwan-National-Park.webp"
+      },
+      {
+        "name": "Chitwan National Park",
+        "label": "Chitwan National Park",
+        "note": "Wildlife, adventure, jungle",
+        "image": "https://goasiantours.com/wp-content/uploads/2025/09/Chitwan-National-Park.webp"
+      },
+      {
+        "name": "Pokhara",
+        "label": "Pokhara",
+        "note": "Serene, scenic, tranquil",
+        "image": "https://goasiantours.com/wp-content/uploads/2025/09/Pokhara-1.webp"
+      }
+    ],
+    "hero_slides": [
+      "https://goasiantours.com/wp-content/uploads/2025/09/ipoh-2025-09-26t113457560-68d609ed439a0-1.webp",
+      "https://goasiantours.com/wp-content/uploads/2025/09/Mount-Everest-2.webp",
+      "https://goasiantours.com/wp-content/uploads/2025/09/Pokhara-2.webp"
+    ],
+    "hero": "https://goasiantours.com/wp-content/uploads/2025/09/ipoh-2025-09-26t113457560-68d609ed439a0-1.webp",
+    "reviews_image": "https://goasiantours.com/wp-content/uploads/2025/09/ipoh-2025-09-26t103349412-68d5fb97d8bce-2.webp"
+  },
+  {
+    "slug": "philippines",
+    "url": "https://goasiantours.com/destinations/philippines/",
+    "name": "Philippines",
+    "description": "The Philippines unfolds like a tropical paradise—where crystal-clear waters meet white sandy beaches and vibrant coral reefs glow beneath the sun. Cruise through lush islands, stroll along bustling markets, and savor fresh seafood from seaside eateries. From the lively streets of Manila to the tranquil beauty of Palawan, each moment is filled with natural wonders, rich culture, and unforgettable adventure. This is where nature and heritage meet—elevated with effortless luxury.",
+    "summary": "The Philippines unfolds like a tropical paradise—where crystal-clear waters meet white sandy beaches and vibrant coral reefs glow beneath the sun.",
+    "tagline": "The Philippines unfolds like a tropical paradise—where crystal-clear waters meet white sandy beaches and vibrant coral reefs glow beneath the sun.",
+    "overview_blurb": null,
+    "places_title": "Best Places to Visit in Philippines",
+    "places_intro": "Explore the best places to visit in the Philippines — from pristine beaches to historic landmarks.",
+    "places": [
+      {
+        "name": "Mount Pulag (Benguet)",
+        "label": "Mount Pulag (Benguet)",
+        "note": "Majestic, cloud-covered, peaceful",
+        "image": "https://goasiantours.com/wp-content/uploads/2025/10/Mount-Pulag.webp"
+      },
+      {
+        "name": "Tubbataha Reefs Natural Park",
+        "label": "Tubbataha Reefs Natural Park",
+        "note": "Vibrant, diverse, underwater",
+        "image": "https://goasiantours.com/wp-content/uploads/2025/10/Tubbataha-Reefs-Natural-Park-1.webp"
+      },
+      {
+        "name": "Batanes",
+        "label": "Batanes",
+        "note": "Rugged, peaceful, scenic",
+        "image": "https://goasiantours.com/wp-content/uploads/2025/10/Batanes.webp"
+      },
+      {
+        "name": "Vigan (Ilocos Sur)",
+        "label": "Vigan (Ilocos Sur)",
+        "note": "Colonial, charming, preserved",
+        "image": "https://goasiantours.com/wp-content/uploads/2025/10/Vigan.webp"
+      },
+      {
+        "name": "Hundred Islands (Pangasinan)",
+        "label": "Hundred Islands (Pangasinan)",
+        "note": "Picturesque, tropical, relaxing",
+        "image": "https://goasiantours.com/wp-content/uploads/2025/10/Hundred-Islands-Pangasinan.webp"
+      },
+      {
+        "name": "Siquijor Island",
+        "label": "Siquijor Island",
+        "note": "Mystical, tranquil, hidden",
+        "image": "https://goasiantours.com/wp-content/uploads/2025/10/Siquijor-Island.webp"
+      },
+      {
+        "name": "Boracay Island",
+        "label": "Boracay Island",
+        "note": "White sand, paradise",
+        "image": "https://goasiantours.com/wp-content/uploads/2025/10/Boracay-Island.webp"
+      },
+      {
+        "name": "Rice Terraces of Banaue (Ifugao)",
+        "label": "Rice Terraces of Banaue (Ifugao)",
+        "note": "Historic, cultural, spectacular",
+        "image": "https://goasiantours.com/wp-content/uploads/2025/10/Rice-Terraces-of-Banaue.webp"
+      },
+      {
+        "name": "Cebu Island",
+        "label": "Cebu Island",
+        "note": "Vibrant, historic, beautiful",
+        "image": "https://goasiantours.com/wp-content/uploads/2025/10/Cebu-Island.webp"
+      },
+      {
+        "name": "Siargao Island",
+        "label": "Siargao Island",
+        "note": "Surfer’s paradise, laid-back, stunning",
+        "image": "https://goasiantours.com/wp-content/uploads/2025/10/Siargao-Island.webp"
+      }
+    ],
+    "hero_slides": [
+      "https://goasiantours.com/wp-content/uploads/2025/10/Exclusive-offers-just-for-you-1.webp",
+      "https://goasiantours.com/wp-content/uploads/2025/10/Stay-connected-on-special-offers.webp",
+      "https://goasiantours.com/wp-content/uploads/2025/10/Testimonials-1.webp"
+    ],
+    "hero": "https://goasiantours.com/wp-content/uploads/2025/10/Exclusive-offers-just-for-you-1.webp",
+    "reviews_image": "https://goasiantours.com/wp-content/uploads/2025/10/Testimonials-2.webp"
+  },
+  {
+    "slug": "singapore",
+    "url": "https://goasiantours.com/destinations/singapore/",
+    "name": "Singapore",
+    "description": "From misty mountain temples to bustling street markets, Singapore is a journey through contrast. Glide along the Singapore River on a traditional bumboat, then dive into the rhythm of lively cities. Here, tradition and energy create moments that move you.",
+    "summary": "Riverside cruises, vibrant markets, and city energy. Where tradition and modernity create moments to remember.",
+    "tagline": "A sleek city of futuristic skylines, lush gardens, and world-class eats. Small in size, massive in experience.",
+    "overview_blurb": "From futuristic skylines to rich cultural quarters, discover Singapore in style—where cutting-edge architecture, lush gardens, vibrant hawker centres, and a blend of traditions create an experience like no other.",
+    "places_title": "Best Places to Visit in Singapore",
+    "places_intro": "From futuristic skylines to rich cultural quarters, discover Singapore in style—where cutting-edge architecture, lush gardens, vibrant hawker centres, and a blend of traditions create an experience like no other.",
+    "places": [
+      {
+        "name": "Southern Ridges",
+        "label": "Southern Ridges, Singapore",
+        "note": "Hiking, bridges, forest views",
+        "image": "https://goasiantours.com/wp-content/uploads/2025/08/southern-ridges-68907ed56271f.webp"
+      },
+      {
+        "name": "Botanic Gardens",
+        "label": "Botanic Gardens, Singapore",
+        "note": "Nature, lakes, orchids",
+        "image": "https://goasiantours.com/wp-content/uploads/2025/08/Botanic-Gardens-1.webp"
+      },
+      {
+        "name": "Kampong Glam",
+        "label": "Kampong Glam, Singapore",
+        "note": "Mosques, murals, boutiques",
+        "image": "https://goasiantours.com/wp-content/uploads/2025/08/kampong-glam-68907ed292f71.webp"
+      },
+      {
+        "name": "Orchard Road",
+        "label": "Orchard Road, Singapore",
+        "note": "Luxury shopping and cafés",
+        "image": "https://goasiantours.com/wp-content/uploads/2025/08/6-68907ecf59718.webp"
+      },
+      {
+        "name": "Gardens by the Bay",
+        "label": "Gardens by the Bay, Singapore",
+        "note": "Futuristic domes and trees",
+        "image": "https://goasiantours.com/wp-content/uploads/2025/08/gardens-by-the-bay-singapore-68907ed135d28.webp"
+      },
+      {
+        "name": "Little India",
+        "label": "Little India, Singapore",
+        "note": "Colors, spices, culture",
+        "image": "https://goasiantours.com/wp-content/uploads/2025/08/little-india-singapore-68907ed2e1048.webp"
+      },
+      {
+        "name": "Chinatown",
+        "label": "Chinatown, Singapore",
+        "note": "Heritage, food, temples",
+        "image": "https://goasiantours.com/wp-content/uploads/2025/08/chinatown-singapore-68907ecf5618f.webp"
+      },
+      {
+        "name": "Sentosa Island",
+        "label": "Sentosa Island, Singapore",
+        "note": "Beaches, resorts, attractions",
+        "image": "https://goasiantours.com/wp-content/uploads/2025/08/sentosa-island-singapore-68907ed44cf72.webp"
+      },
+      {
+        "name": "Marina Bay",
+        "label": "Marina Bay, Singapore",
+        "note": "Skyline views and gardens",
+        "image": "https://goasiantours.com/wp-content/uploads/2025/08/marina-bay-singapore-68907ed412a5c.webp"
+      }
+    ],
+    "hero_slides": [
+      "https://goasiantours.com/wp-content/uploads/2025/08/untitled-design-12-6889f134f363e.webp",
+      "https://goasiantours.com/wp-content/uploads/2025/08/untitled-design-8-6889ecdfc83ee.webp",
+      "https://goasiantours.com/wp-content/uploads/2025/08/untitled-design-9-6889efdc51475.webp"
+    ],
+    "hero": "https://goasiantours.com/wp-content/uploads/2025/08/untitled-design-12-6889f134f363e.webp",
+    "reviews_image": "https://goasiantours.com/wp-content/uploads/2025/08/untitled-design-2025-08-12t114420716-689abfaee6634.webp"
+  },
+  {
+    "slug": "sri-lanka",
+    "url": "https://goasiantours.com/destinations/sri-lanka/",
+    "name": "Sri Lanka",
+    "description": "Sri Lanka unfolds like a tropical jewel—where golden beaches meet emerald tea plantations and ancient cities echo with timeless legends. Wander through sacred temples, trek misty highlands, and taste fragrant curries infused with island spice. From the wildlife-filled plains of Yala to the cultural heart of Kandy and the coastal charm of Galle, every corner reveals beauty, warmth, and wonder. This is where heritage and hospitality shine through every detail—crafted with effortless elegance.",
+    "summary": "Sri Lanka unfolds like a tropical jewel—where golden beaches meet emerald tea plantations and ancient cities echo with timeless legends. Wander through sacred temples, trek misty highlands, and taste fragrant curries infused with island spice.",
+    "tagline": "Sri Lanka unfolds like a tropical jewel—where golden beaches meet emerald tea plantations and ancient cities echo with timeless legends.",
+    "overview_blurb": null,
+    "places_title": "Best Places to Visit in Sri Lanka",
+    "places_intro": "Explore the best places to visit in Sri Lanka — from ancient temples to stunning beaches.",
+    "places": [
+      {
+        "name": "Polonnaruwa",
+        "label": "Polonnaruwa",
+        "note": "Ancient, ruins, historical",
+        "image": "https://goasiantours.com/wp-content/uploads/2025/09/Polonnaruwa-.webp"
+      },
+      {
+        "name": "Bentota Beach",
+        "label": "Bentota Beach",
+        "note": "Calm, water sports, relaxing",
+        "image": "https://goasiantours.com/wp-content/uploads/2025/09/Bentota-Beach.webp"
+      },
+      {
+        "name": "Adam’s Peak (Sri Pada)",
+        "label": "Adam’s Peak (Sri Pada)",
+        "note": "Sacred, challenging, rewarding",
+        "image": "https://goasiantours.com/wp-content/uploads/2025/09/Adams-Peak.webp"
+      },
+      {
+        "name": "Horton Plains National Park",
+        "label": "Horton Plains National Park",
+        "note": "Scenic, hiking, adventure",
+        "image": "https://goasiantours.com/wp-content/uploads/2025/09/Horton-Plains-National-Park.webp"
+      },
+      {
+        "name": "Anuradhapura",
+        "label": "Anuradhapura",
+        "note": "Ancient, sacred, spiritual",
+        "image": "https://goasiantours.com/wp-content/uploads/2025/09/Anuradhapura-.webp"
+      },
+      {
+        "name": "Mirissa Beach",
+        "label": "Mirissa Beach",
+        "note": "Serene, relaxing, picturesque",
+        "image": "https://goasiantours.com/wp-content/uploads/2025/09/Mirissa-Beach-1.webp"
+      },
+      {
+        "name": "Nuwara Eliya",
+        "label": "Nuwara Eliya",
+        "note": "Cool, scenic, colonial",
+        "image": "https://goasiantours.com/wp-content/uploads/2025/09/Nuwara-Eliya.webp"
+      },
+      {
+        "name": "Yala National Park",
+        "label": "Yala National Park",
+        "note": "Wildlife, adventure, breathtaking",
+        "image": "https://goasiantours.com/wp-content/uploads/2025/09/Yala-National-Park.webp"
+      },
+      {
+        "name": "Galle Fort",
+        "label": "Galle Fort",
+        "note": "Colonial, historic, charming",
+        "image": "https://goasiantours.com/wp-content/uploads/2025/09/Galle-Fort.webp"
+      },
+      {
+        "name": "Kandy",
+        "label": "Kandy",
+        "note": "Cultural, spiritual, serene",
+        "image": "https://goasiantours.com/wp-content/uploads/2025/09/Kandy-.webp"
+      }
+    ],
+    "hero_slides": [
+      "https://goasiantours.com/wp-content/uploads/2025/09/ipoh-2025-09-25t140225896-68d4db1e3241f.webp",
+      "https://goasiantours.com/wp-content/uploads/2025/09/ipoh-2025-09-25t140600513-68d4dbd3128b2.webp",
+      "https://goasiantours.com/wp-content/uploads/2025/09/ipoh-2025-09-25t141218379-68d4dd7ce8164.webp"
+    ],
+    "hero": "https://goasiantours.com/wp-content/uploads/2025/09/ipoh-2025-09-25t140225896-68d4db1e3241f.webp",
+    "reviews_image": "https://goasiantours.com/wp-content/uploads/2025/09/ipoh-2025-09-25t145159594-68d4e69a654e9.webp"
+  },
+  {
+    "slug": "thailand",
+    "url": "https://goasiantours.com/destinations/thailand/",
+    "name": "Thailand",
+    "description": "## GoAsianTours Standard",
+    "summary": null,
+    "tagline": "Where golden temples, tropical beaches, and street food dreams collide. Adventure, culture, and relaxation—all in one epic trip.",
+    "overview_blurb": "From golden temples to tropical shores, explore Thailand’s wonders—from vibrant street markets and ancient ruins to lush jungles, island paradises, and a culture that captivates every traveller’s heart.",
+    "places_title": "Best Places to Visit in Thailand",
+    "places_intro": null,
+    "places": [
+      {
+        "name": "Kanchanaburi",
+        "label": "Kanchanaburi, Thailand",
+        "note": "River, waterfalls, wartime history",
+        "image": "https://goasiantours.com/wp-content/uploads/2025/07/kanchanaburi-thailand-6890b26f0da23.webp"
+      },
+      {
+        "name": "Lampang",
+        "label": "Lampang, Thailand",
+        "note": "Temples, charm, local culture",
+        "image": "https://goasiantours.com/wp-content/uploads/2025/07/lampang-thailand-6890b26f013af.webp"
+      },
+      {
+        "name": "Similan Islands",
+        "label": "Similan Islands, Thailand",
+        "note": "Diving, beaches, crystal water",
+        "image": "https://goasiantours.com/wp-content/uploads/2025/07/hakone-japan-6891bb9196623.webp"
+      },
+      {
+        "name": "Hua Hin",
+        "label": "Hua Hin, Thailand",
+        "note": "Royal beaches and gulf",
+        "image": "https://goasiantours.com/wp-content/uploads/2025/07/hua-hin-thailand-68907e61c3fe3.webp"
+      },
+      {
+        "name": "Pai",
+        "label": "Pai, Thailand",
+        "note": "Slow travel, peaceful escape",
+        "image": "https://goasiantours.com/wp-content/uploads/2025/07/pai-thailand-68907e6374a71.webp"
+      },
+      {
+        "name": "Koh Samui",
+        "label": "Koh Samui, Thailand",
+        "note": "Cliffside villas and spas",
+        "image": "https://goasiantours.com/wp-content/uploads/2025/07/koh-samui-thailand-68907e61e00ee.webp"
+      },
+      {
+        "name": "Ayutthaya",
+        "label": "Ayutthaya, Thailand",
+        "note": "Ancient ruins and history",
+        "image": "https://goasiantours.com/wp-content/uploads/2025/07/ayutthaya-thailand-68907e5f06860.webp"
+      },
+      {
+        "name": "Chiang Rai",
+        "label": "Chiang Rai, Thailand",
+        "note": "White temple and riverside",
+        "image": "https://goasiantours.com/wp-content/uploads/2025/07/chiang-rai-thailand-68907e608a5a1.webp"
+      },
+      {
+        "name": "Krabi",
+        "label": "Krabi, Thailand",
+        "note": "Cliffs, beaches, hidden coves",
+        "image": "https://goasiantours.com/wp-content/uploads/2025/07/krabi-thailand-68907e63752bc.webp"
+      },
+      {
+        "name": "Phuket",
+        "label": "Phuket, Thailand",
+        "note": "Island luxury and yachts",
+        "image": "https://goasiantours.com/wp-content/uploads/2025/07/phuket-thailand-68907e64c5468.webp"
+      }
+    ],
+    "hero_slides": [
+      "https://goasiantours.com/wp-content/uploads/2025/08/1-2.webp",
+      "https://goasiantours.com/wp-content/uploads/2025/08/3-2.webp",
+      "https://goasiantours.com/wp-content/uploads/2025/08/thailand-location-hero-1.webp"
+    ],
+    "hero": "https://goasiantours.com/wp-content/uploads/2025/08/1-2.webp",
+    "reviews_image": "https://goasiantours.com/wp-content/uploads/2025/08/untitled-design-2025-08-12t085623861-689a914d62f55-68a6cb435ef02-1-68a6cbe377025.webp"
+  },
+  {
+    "slug": "vietnam",
+    "url": "https://goasiantours.com/destinations/vietnam/",
+    "name": "Vietnam",
+    "description": "Vietnam unfolds like a living canvas—where emerald rice fields meet limestone peaks and ancient towns glow by lantern light. Cruise through misty bays, stroll colonial boulevards, and savor vibrant street food from the comfort of five-star stays. From the pulse of Ho Chi Minh City to the quiet charm of riverside villages, each moment is steeped in beauty, culture, and authenticity. This is where tradition whispers through every detail—elevated with effortless luxury",
+    "summary": "Emerald fields, misty bays, and lantern-lit streets. Experience vibrant cities, peaceful villages, and culture woven into every detail.",
+    "tagline": "A bold blend of buzzing cities, lush landscapes, and mouthwatering street food. History, adventure, and beauty at every turn.",
+    "overview_blurb": "From the limestone cliffs of Halong Bay to the lantern-lit streets of Hoi An, Vietnam offers a rich tapestry of culture, cuisine, and natural beauty with an elegant twist.",
+    "places_title": "Best Places to Visit in Vietnam",
+    "places_intro": "Explore the best places to visit in Vietnam — from timeless temples to vibrant cities.",
+    "places": [
+      {
+        "name": "Con Dao Islands",
+        "label": "Con Dao Islands, Vietnam",
+        "note": "Secluded beaches and luxury",
+        "image": "https://goasiantours.com/wp-content/uploads/2025/07/con-dao-islands-vietnam-6890b77c8b23c.webp"
+      },
+      {
+        "name": "Mui Ne",
+        "label": "Mui Ne, Vietnam",
+        "note": "Sand dunes and seaside villas",
+        "image": "https://goasiantours.com/wp-content/uploads/2025/07/mui-ne-vietnam-6890b77e42996.webp"
+      },
+      {
+        "name": "Da Nang",
+        "label": "Da Nang, Vietnam",
+        "note": "Beaches, mountains, and marble",
+        "image": "https://goasiantours.com/wp-content/uploads/2025/07/da-nang-vietnam-6890b77c912f0.webp"
+      },
+      {
+        "name": "Mekong Delta",
+        "label": "Mekong Delta, Vietnam",
+        "note": "Floating markets and villages",
+        "image": "https://goasiantours.com/wp-content/uploads/2025/07/mekong-delta-vietnam-68907dddb26f1.webp"
+      },
+      {
+        "name": "Ninh Binh",
+        "label": "Ninh Binh, Vietnam",
+        "note": "Caves, cliffs, and rivers",
+        "image": "https://goasiantours.com/wp-content/uploads/2025/07/ninh-binh-vietnam-68907ddf031c6.webp"
+      },
+      {
+        "name": "Phu Quoc Island",
+        "label": "Phu Quoc Island, Vietnam",
+        "note": "Beaches, yachts, island luxury",
+        "image": "https://goasiantours.com/wp-content/uploads/2025/07/phu-quoc-island-vietnam-68907ddf2aa18.webp"
+      },
+      {
+        "name": "Sapa",
+        "label": "Sapa, Vietnam",
+        "note": "Mountain trails and rice fields",
+        "image": "https://goasiantours.com/wp-content/uploads/2025/07/sapa-vietnam-68907de087e65.webp"
+      },
+      {
+        "name": "Ho Chi Minh City",
+        "label": "Ho Chi Minh City, Vietnam",
+        "note": "Modern life meets history",
+        "image": "https://goasiantours.com/wp-content/uploads/2025/07/ho-chi-minh-city-vietnam-68907ddbbe5ca.webp"
+      },
+      {
+        "name": "Hue",
+        "label": "Hue, Vietnam",
+        "note": "Imperial palaces and tombs",
+        "image": "https://goasiantours.com/wp-content/uploads/2025/07/hue-vietnam-68907ddd63241.webp"
+      },
+      {
+        "name": "Hanoi",
+        "label": "Hanoi, Vietnam",
+        "note": "Timeless streets and culture",
+        "image": "https://goasiantours.com/wp-content/uploads/2025/07/hanoi-vietnam-68907dda60b9d.webp"
+      }
+    ],
+    "hero_slides": [
+      "https://goasiantours.com/wp-content/uploads/2025/08/vietnam-hero-2.webp",
+      "https://goasiantours.com/wp-content/uploads/2025/08/vietnam-hero-3.webp",
+      "https://goasiantours.com/wp-content/uploads/2025/08/vietnam-hero-1.webp"
+    ],
+    "hero": "https://goasiantours.com/wp-content/uploads/2025/08/vietnam-hero-2.webp",
+    "reviews_image": "https://goasiantours.com/wp-content/uploads/2025/08/untitled-design-2025-08-12t095834725-689a9fd9532b1.webp"
+  }
 ]

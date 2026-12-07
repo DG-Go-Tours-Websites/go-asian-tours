@@ -31,10 +31,10 @@
                             @if($a = $photo('gat-about-story-1'))<x-picture :path="$a->path" :alt="$a->alt ?? ''" sizes="(min-width: 1024px) 38rem, 75vw" class="block h-auto w-[79%] lg:h-[34.75rem] lg:w-[38.125rem] lg:object-cover"/>@endif
                             @if($b = $photo('gat-about-story-2'))<x-picture :path="$b->path" :alt="$b->alt ?? ''" sizes="(min-width: 1024px) 37rem, 75vw" class="absolute bottom-0 right-0 block h-auto w-[77%] lg:left-[7.625rem] lg:right-auto lg:h-[31.5625rem] lg:w-[37rem] lg:object-cover"/>@endif
                         </div>
-                        <div class="mobile-center lg:pb-6">
-                            <img src="{{ asset('images/site/ornament-scroll.svg') }}" alt="" width="153" height="88" class="h-auto w-[7.5rem] max-lg:mx-auto" loading="lazy">
+                        <div class="lg:pb-6">
+                            <img src="{{ asset('images/site/ornament-scroll.svg') }}" alt="" width="153" height="88" class="h-auto w-[7.5rem]" loading="lazy">
                             <h3 class="mt-2 font-display text-[1.75rem] font-medium uppercase leading-tight text-brand-pine-dark lg:text-[2.125rem]">{{ $bStory['title'] }}</h3>
-                            <div class="mt-4 max-w-[30.4rem] text-lg leading-normal lg:text-[1.375rem] [&_p+p]:mt-4 max-lg:mx-auto">{!! $bStory['html'] !!}</div>
+                            <div class="mt-4 max-w-[30.4rem] text-lg leading-normal lg:text-[1.375rem] [&_p+p]:mt-4">{!! $bStory['html'] !!}</div>
                             <a href="{{ route('destinations.index') }}" class="mt-12 inline-flex min-h-[4.125rem] min-w-[12.5rem] items-center justify-center gap-6 border border-[#5b5b5b] px-[1.875rem] font-display text-[0.9375rem] font-light uppercase leading-tight text-[#5b5b5b] transition hover:border-brand-copper hover:text-brand-copper-dark">
                                 <span class="max-w-[7rem] text-center">View Locations</span><x-icon name="arrow-right" class="size-4 shrink-0"/></a>
                         </div>
@@ -47,12 +47,12 @@
     @if($bApart)
         <section class="gat-section-grey pb-16 pt-12 lg:pb-[3.8rem] lg:pt-[7.4rem]" aria-labelledby="apart-title">
             <div class="container-x grid items-start gap-12 lg:grid-cols-[1fr_41.25rem] lg:gap-0">
-                <div class="mobile-center lg:pl-[3.75rem] lg:pr-10">
-                    <h2 id="apart-title" class="font-display text-[1.75rem] font-normal uppercase leading-none text-brand-pine-dark lg:text-[2.125rem]">{{ $bApart['title'] }}</h2>
+                <div class="lg:pl-[3.75rem] lg:pr-10">
+                    <h2 id="apart-title" class="max-lg:text-center font-display text-[1.75rem] font-normal uppercase leading-none text-brand-pine-dark lg:text-[2.125rem]">{{ $bApart['title'] }}</h2>
                     <div class="gat-ticks mt-5 max-w-[31.9rem] text-lg leading-[1.25] lg:text-[1.375rem] [&>p+p]:mt-4 max-lg:mx-auto max-lg:text-left">{!! $bApart['html'] !!}</div>
                 </div>
                 @if($c = $photo('gat-about-apart'))
-                    <x-picture :path="$c->path" :alt="$c->alt ?? ''" sizes="(min-width: 1024px) 41rem, 100vw" class="h-[28rem] w-full object-cover sm:h-[36rem] lg:h-[43.75rem]"/>
+                    <x-picture :path="$c->path" :alt="$c->alt ?? ''" sizes="(min-width: 1024px) 41rem, 100vw" class="h-[28rem] w-full object-cover max-lg:order-first sm:h-[36rem] lg:h-[43.75rem]"/>
                 @endif
             </div>
         </section>

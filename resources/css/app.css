@@ -106,6 +106,15 @@
     .gat-prose a { color: var(--color-brand-teal); text-decoration: underline; text-underline-offset: 2px; }
     .gat-prose strong { font-weight: 700; }
     .gat-prose figure img, .gat-prose > img { border-radius: .75rem; width: 100%; max-width: 40rem; height: auto; }
+    /* Terms / Privacy text as on goasiantours.com: full container width, 16px Satoshi, bold sans headings */
+    .gat-legal { color: var(--color-ink); font-size: 1rem; line-height: 1.5; overflow-wrap: anywhere; }
+    .gat-legal > * + * { margin-top: 1rem; }
+    .gat-legal h2, .gat-legal h3, .gat-legal h4 { font-family: var(--font-sans); font-weight: 700; color: var(--color-brand-pine); line-height: 1.1; margin-top: 2.5rem; }
+    .gat-legal h2 { font-size: 1.75rem; } .gat-legal h3 { font-size: 1.5rem; } .gat-legal h4 { font-size: 1.25rem; }
+    .gat-legal > :first-child { margin-top: 0; }
+    .gat-legal ul { list-style: disc; padding-left: 2.5rem; } .gat-legal ol { list-style: decimal; padding-left: 2.5rem; }
+    .gat-legal strong, .gat-legal b { font-weight: 700; }
+    .gat-legal a { color: var(--color-brand-teal); text-decoration: underline; text-underline-offset: 2px; }
     /* About "What Sets Us Apart": h3 + a list with the source's copper tick-box icons */
     .gat-ticks h3 { margin-top: 2rem; font-size: 1.375rem; line-height: 1; font-weight: 500; color: var(--color-brand-pine-dark); }
     .gat-ticks ul { margin-top: 1.5rem; display: grid; gap: .75rem; }

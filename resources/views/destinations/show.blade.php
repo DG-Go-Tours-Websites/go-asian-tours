@@ -55,7 +55,7 @@
 @endif
 
 @include('partials.gat.offer-band')
-@include('partials.gat.testimonials', ['testimonials' => $testimonials])
+@include('partials.gat.testimonials', ['testimonials' => $testimonials, 'reviewsPhoto' => $destination->reviews_image])
 @include('partials.gat.partners')
 @include('partials.gat.articles', ['posts' => $posts])
 @include('partials.gat.request-quote')

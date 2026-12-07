@@ -4,7 +4,7 @@
      $size (title size on desktop in px as on the source: 70 (two lines), 75, 85, 90 (default), 100 or 110), $short (467px tall, Contact). The photo is preloaded. --}}
 @php
     $left = ($align ?? 'center') === 'left';
-    $titleSize = ['70' => 'text-[2.75rem] sm:text-6xl lg:text-[4.375rem] lg:leading-[1.3] lg:max-w-[48rem] lg:mx-auto', '75' => 'text-5xl sm:text-6xl lg:text-[4.6875rem]', '85' => 'text-5xl sm:text-7xl lg:text-[5.3125rem]',
+    $titleSize = ['60' => 'text-[2.5rem] sm:text-5xl lg:text-[3.75rem]', '70' => 'text-[2.75rem] sm:text-6xl lg:text-[4.375rem] lg:leading-[1.3] lg:max-w-[48rem] lg:mx-auto', '75' => 'text-5xl sm:text-6xl lg:text-[4.6875rem]', '85' => 'text-5xl sm:text-7xl lg:text-[5.3125rem]',
         '90' => 'text-[3.25rem] sm:text-7xl lg:text-[5.625rem]', '100' => 'text-[3.25rem] sm:text-7xl lg:text-[6.25rem]', '110' => 'text-[3.25rem] sm:text-7xl lg:text-[6.875rem]'][(string) ($size ?? ($left ? 110 : 90))];
 @endphp
 @if($image)

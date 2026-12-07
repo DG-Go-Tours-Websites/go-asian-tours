@@ -104,7 +104,7 @@ abstract class TaxonomyController extends AdminController
             'package_ids.*' => ['integer', 'exists:packages,id'],
             'seo_title' => ['nullable', 'string', 'max:70'],
             'meta_description' => ['nullable', 'string', 'max:320'],
-        ] + $this->imageRules());
+        ] + $this->imageRules() + (in_array('reviews_image', $this->extraFields(), true) ? $this->imageRules('reviews_image') : []));
 
         $item->fill([
             'name' => $data['name'],
@@ -118,7 +118,8 @@ abstract class TaxonomyController extends AdminController
             'image' => $this->handleImage($request, 'image', $item->image),
         ]);
         foreach ($this->extraFields() as $field) {
-            $item->{$field} = $data[$field] ?? null;
+            // an image field (destinations: the photo behind the reviews) goes through the upload/alt/remove handling
+            $item->{$field} = $field === 'reviews_image' ? $this->handleImage($request, 'reviews_image', $item->reviews_image) : ($data[$field] ?? null);
         }
         $item->save();
 

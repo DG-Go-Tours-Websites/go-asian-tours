@@ -182,6 +182,10 @@ class SourceImport extends Command
             if (! $dest->image || $this->option('refresh')) {
                 $attrs['image'] = $hero[0] ?? $dest->image;
             }
+            // the country page's own photo behind "Our Travelers Say It Best" (none = the standard band photo)
+            if (! empty($d['reviews_image']) && (! $dest->reviews_image || $this->option('refresh'))) {
+                $attrs['reviews_image'] = $this->image($d['reviews_image'], "Reviews band, {$dest->name}");
+            }
             $dest->update($attrs);
             $this->line("  {$d['slug']}: ".count($hero).' hero, '.count($places).' places');
         }

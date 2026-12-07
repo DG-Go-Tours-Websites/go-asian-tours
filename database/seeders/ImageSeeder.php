@@ -58,6 +58,8 @@ class ImageSeeder extends Seeder
         'gat-faq-hero' => 'Cherry trees in blossom around a lantern-lit garden pond and arched bridge at dusk',
         'gat-contact-hero' => 'A woman in a red dress with a paper umbrella walking a woven path through green rice fields to thatched huts',
         'gat-contact-side' => 'A woman in a red dress standing before an ornate pagoda gateway',
+        'gat-privacy-hero' => 'An ornate white marble temple with tiered golden roofs at sunset, framed by a carved gateway',
+        'gat-terms-hero' => 'Longtail boats moored on a sandy beach below forested limestone cliffs',
         'gat-why-thumb' => 'A traveler walking through a stone gateway towards a pagoda at sunrise',
         // gallery
         'gat-gallery-1' => 'A red five-storey pagoda among autumn trees in Kyoto, Japan',

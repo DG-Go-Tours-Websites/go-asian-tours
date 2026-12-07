@@ -1,9 +1,10 @@
 {{-- "Testimonials / Our Travelers Say It Best": review cards on a dark photo band, as on goasiantours.com (avatar, name, five stars,
      the source's "4 days ago" line, the review and "See it on Google"; square arrows top right, bars under the cards).
-     Shows the reviews switched on in Admin > Testimonials, nothing when there are none. Vars: $testimonials, $title (optional) --}}
+     Shows the reviews switched on in Admin > Testimonials, nothing when there are none. Vars: $testimonials, $title (optional), $reviewsPhoto (optional media path) --}}
 @php
     $list = collect($testimonials ?? [])->take(12);
-    $bg = \App\Models\Media::byStem('gat-band-reviews');
+    // a country page passes its own photo ($reviewsPhoto = media path, Admin > Destinations), as on the source
+    $bg = (! empty($reviewsPhoto) ? \App\Models\Media::forPath($reviewsPhoto) : null) ?? \App\Models\Media::byStem('gat-band-reviews');
 @endphp
 @if($list->isNotEmpty())
 <section class="relative isolate overflow-hidden py-20 text-white lg:pb-24 lg:pt-[5.6rem]" aria-labelledby="reviews-title">
