@@ -1,4 +1,4 @@
-// Extract the goscottishtours.com packages (WordPress REST dump) into structured JSON for SourceSiteSeeder.
+// Extract the goasiantours.com packages (WordPress REST dump) into structured JSON for SourceSiteSeeder.
 // Usage: node scripts/source-import/extract-packages.mjs <package-1.json> <tour-type-1.json> <out.json>
 // Text is copied as written (only HTML entities and whitespace are normalised). Nothing is invented.
 import { readFileSync, writeFileSync } from 'node:fs';

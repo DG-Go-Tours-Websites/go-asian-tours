@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Schema;
 
-/** Key/value site settings with config('goscottish.defaults') fallbacks. */
+/** Key/value site settings with config('goasian.defaults') fallbacks. */
 class Setting extends Model
 {
     use \App\Concerns\LogsActivity;
@@ -26,7 +26,7 @@ class Setting extends Model
             $stored = []; // database not migrated yet
         }
 
-        return self::$memo = array_merge(config('goscottish.defaults'), array_filter($stored, fn ($v) => $v !== null && $v !== ''));
+        return self::$memo = array_merge(config('goasian.defaults'), array_filter($stored, fn ($v) => $v !== null && $v !== ''));
     }
 
     public static function get(string $key, mixed $default = null): mixed

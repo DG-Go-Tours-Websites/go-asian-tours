@@ -1,7 +1,7 @@
 {{-- "Your Questions, Answered": native <details> so it works without JavaScript. --}}
 <section class="bg-white bg-[radial-gradient(rgb(0_0_0/0.07)_1px,transparent_1px)] [background-size:14px_14px] py-16 lg:py-24" aria-labelledby="faq-{{ $n }}" id="faq">
     <div class="container-x max-w-3xl">
-        @include('partials.gst.heading', ['id' => "faq-$n", 'eyebrow' => $s['eyebrow'] ?? 'Frequently Asked Question', 'title' => $s['title'] ?? 'Your Questions,', 'accent' => $s['accent'] ?? 'Answered'])
+        @include('partials.gat.heading', ['id' => "faq-$n", 'eyebrow' => $s['eyebrow'] ?? 'Frequently Asked Question', 'title' => $s['title'] ?? 'Your Questions,', 'accent' => $s['accent'] ?? 'Answered'])
         <div class="mt-10 space-y-3">
             @foreach($s['items'] ?? [] as [$q, $a])
                 <details class="group bg-[#f2f2f2]">

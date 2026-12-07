@@ -6,7 +6,7 @@
             @if(! empty($s['image2']))<x-picture :path="$s['image2']" sizes="16rem" class="absolute -bottom-8 -right-4 hidden w-60 rounded-xl border-4 border-white object-cover shadow-xl sm:block"/>@endif
         </div>
         <div>
-            @include('partials.gst.heading', ['id' => "intro-$n", 'eyebrow' => $s['eyebrow'] ?? null, 'title' => $s['title'] ?? '', 'accent' => $s['accent'] ?? null, 'center' => false])
+            @include('partials.gat.heading', ['id' => "intro-$n", 'eyebrow' => $s['eyebrow'] ?? null, 'title' => $s['title'] ?? '', 'accent' => $s['accent'] ?? null, 'center' => false])
             <div class="mt-6 space-y-4 text-[0.98rem] leading-relaxed text-ink">
                 @foreach($s['paras'] ?? [] as $para)<p>{{ $para }}</p>@endforeach
             </div>
@@ -20,7 +20,7 @@
                     @endforeach
                 </ul>
             @endif
-            @if(! empty($s['reasons']))<div class="mt-8 max-w-sm">@include('partials.gst.reasons')</div>@endif
+            @if(! empty($s['reasons']))<div class="mt-8 max-w-sm">@include('partials.gat.reasons')</div>@endif
             @if(! empty($s['button']))<button type="button" class="btn-pill mt-8" @click="$store.modal.show()">{{ $s['button'] }} <x-icon name="arrow-right" class="size-4"/></button>@endif
         </div>
     </div>

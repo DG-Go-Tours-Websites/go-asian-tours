@@ -1,4 +1,4 @@
-{{-- Footer copied from goscottishtours.com (2026-11-30): white with pale saltire shapes (dark navy via .is-dark when the section above it is light, initFooterTone in app.js); Call Now / Email / Address, Quick Links, Pages,
+{{-- Footer copied from goasiantours.com (2026-11-30): white with pale saltire shapes (dark navy via .is-dark when the section above it is light, initFooterTone in app.js); Call Now / Email / Address, Quick Links, Pages,
      logo + blurb; dark bottom bar with red social buttons. --}}
 @php
     $tel = preg_replace('/[^+\d]/', '', $site['phone'] ?? '');

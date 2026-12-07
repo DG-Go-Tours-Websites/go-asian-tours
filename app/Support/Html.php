@@ -5,7 +5,7 @@ namespace App\Support;
 /** Allow-list HTML sanitiser for admin rich text (Trix output). Everything else is removed. */
 class Html
 {
-    // img/figure: only images hosted on this site (src starting /storage/), e.g. photos copied from goscottishtours.com.
+    // img/figure: only images hosted on this site (src starting /storage/), e.g. photos copied from goasiantours.com.
     private const ALLOWED = ['p', 'br', 'strong', 'b', 'em', 'i', 'u', 'ul', 'ol', 'li', 'h2', 'h3', 'h4', 'a', 'blockquote', 'div', 'del', 'figure', 'img'];
 
     public static function clean(?string $html): ?string

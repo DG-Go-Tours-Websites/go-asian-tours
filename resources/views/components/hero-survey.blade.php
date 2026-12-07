@@ -1,4 +1,4 @@
-{{-- Home hero survey, styled like goscottishtours.com: white card with a thick red border, centred question, bordered tiles
+{{-- Home hero survey, styled like goasiantours.com: white card with a thick red border, centred question, bordered tiles
      (flag images when the option icon is an image path). Same Alpine logic (heroQuiz) and the same <x-enquiry-form> as
      <x-hero-quiz>, so every answer still posts to POST /enquiry. --}}
 @php $steps = \App\Models\QuizStep::forQuiz(); $first = $steps[0] ?? null; @endphp

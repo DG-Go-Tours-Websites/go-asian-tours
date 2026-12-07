@@ -1,23 +1,23 @@
 #!/usr/bin/env bash
 # ONE-TIME first install on Hostinger. After this, use scripts/deploy.sh for every change.
 # Usage (from the project root, Git Bash):
-#   GST_SSH_PASSWORD='...' GST_DB_PASSWORD='...' bash scripts/first-deploy.sh
+#   GAT_SSH_PASSWORD='...' GAT_DB_PASSWORD='...' bash scripts/first-deploy.sh
 # Server and database names come from .deploy.env (git-ignored). Passwords only come from the environment and are
 # never written to a local file. The production .env is written on the server only. The admin login is generated
 # here and printed once at the end (change it in Admin > Admin users).
 set -euo pipefail
 cd "$(dirname "$0")/.."
-source .deploy.env   # GST_SSH_HOST, GST_SSH_PORT, GST_SSH_USER, GST_REMOTE_APP, GST_URL, GST_REPO, GST_DB_*
-: "${GST_SSH_PASSWORD:?Set GST_SSH_PASSWORD}" "${GST_DB_PASSWORD:?Set GST_DB_PASSWORD}"
+source .deploy.env   # GAT_SSH_HOST, GAT_SSH_PORT, GAT_SSH_USER, GAT_REMOTE_APP, GAT_URL, GAT_REPO, GAT_DB_*
+: "${GAT_SSH_PASSWORD:?Set GAT_SSH_PASSWORD}" "${GAT_DB_PASSWORD:?Set GAT_DB_PASSWORD}"
 
 ASK="$(mktemp)"; trap 'rm -f "$ASK"' EXIT
-printf '#!/bin/sh\necho "$GST_SSH_PASSWORD"\n' > "$ASK"; chmod +x "$ASK"
-export SSH_ASKPASS="$ASK" SSH_ASKPASS_REQUIRE=force DISPLAY=x GST_SSH_PASSWORD
-SSH=(ssh -p "$GST_SSH_PORT" -o PubkeyAuthentication=no "$GST_SSH_USER@$GST_SSH_HOST")
+printf '#!/bin/sh\necho "$GAT_SSH_PASSWORD"\n' > "$ASK"; chmod +x "$ASK"
+export SSH_ASKPASS="$ASK" SSH_ASKPASS_REQUIRE=force DISPLAY=x GAT_SSH_PASSWORD
+SSH=(ssh -p "$GAT_SSH_PORT" -o PubkeyAuthentication=no "$GAT_SSH_USER@$GAT_SSH_HOST")
 PHP=/opt/alt/php84/usr/bin/php
-URL="${GST_URL%/}"
-DOMAIN_DIR="${GST_REMOTE_APP%/app}"
-ADMIN_EMAIL="${GST_ADMIN_EMAIL:-admin@goscottishtours.com}"
+URL="${GAT_URL%/}"
+DOMAIN_DIR="${GAT_REMOTE_APP%/app}"
+ADMIN_EMAIL="${GAT_ADMIN_EMAIL:-admin@goasiantours.com}"
 ADMIN_PASSWORD="$(openssl rand -base64 18 | tr -d '/+=' | cut -c1-20)"
 
 echo "== build assets"; npm run build >/dev/null
@@ -27,9 +27,9 @@ git push -q origin main
 echo "== clone, configure, install (server)"
 # The production .env goes over stdin and is written on the server only.
 cat <<ENV | "${SSH[@]}" "set -e
-  if [ -e $GST_REMOTE_APP/.git ]; then echo 'App already installed: use scripts/deploy.sh'; exit 1; fi
-  mkdir -p $DOMAIN_DIR && git clone -q $GST_REPO $GST_REMOTE_APP
-  cd $GST_REMOTE_APP && umask 077 && cat > .env && chmod 600 .env
+  if [ -e $GAT_REMOTE_APP/.git ]; then echo 'App already installed: use scripts/deploy.sh'; exit 1; fi
+  mkdir -p $DOMAIN_DIR && git clone -q $GAT_REPO $GAT_REMOTE_APP
+  cd $GAT_REMOTE_APP && umask 077 && cat > .env && chmod 600 .env
   $PHP \$(which composer) install --no-dev -o -n -q
   $PHP artisan key:generate --force
   $PHP artisan migrate --force
@@ -39,7 +39,7 @@ cat <<ENV | "${SSH[@]}" "set -e
   cd $DOMAIN_DIR
   if [ -d public_html ] && [ ! -L public_html ]; then mv public_html public_html.hostinger-default-\$(date +%Y%m%d%H%M%S); fi
   [ -L public_html ] || ln -s app/public public_html"
-APP_NAME="Go Scottish Tours"
+APP_NAME="Go Asian Tours"
 APP_ENV=production
 APP_KEY=
 APP_DEBUG=false
@@ -53,11 +53,11 @@ LOG_CHANNEL=stack
 LOG_STACK=single
 LOG_LEVEL=warning
 DB_CONNECTION=mysql
-DB_HOST=$GST_DB_HOST
+DB_HOST=$GAT_DB_HOST
 DB_PORT=3306
-DB_DATABASE=$GST_DB_DATABASE
-DB_USERNAME=$GST_DB_USERNAME
-DB_PASSWORD="$GST_DB_PASSWORD"
+DB_DATABASE=$GAT_DB_DATABASE
+DB_USERNAME=$GAT_DB_USERNAME
+DB_PASSWORD="$GAT_DB_PASSWORD"
 SESSION_DRIVER=database
 SESSION_LIFETIME=120
 SESSION_ENCRYPT=false
@@ -70,7 +70,7 @@ FILESYSTEM_DISK=public
 QUEUE_CONNECTION=sync
 CACHE_STORE=database
 MAIL_MAILER=log
-MAIL_FROM_ADDRESS="noreply@goscottishtours.com"
+MAIL_FROM_ADDRESS="noreply@goasiantours.com"
 MAIL_FROM_NAME="\${APP_NAME}"
 # Google's public TEST keys until real ones are entered in Admin > reCAPTCHA
 RECAPTCHA_SITE_KEY=6LeIxAcTAAAAAJcZVRqyHh71UMIEGNQ_MXjiZKhI
@@ -80,6 +80,6 @@ GHL_LOCATION_ID=
 ENV
 
 echo "== upload build + cache"
-tar czf - public/build | "${SSH[@]}" "set -e; cd $GST_REMOTE_APP && tar xzf - && $PHP artisan optimize >/dev/null"
+tar czf - public/build | "${SSH[@]}" "set -e; cd $GAT_REMOTE_APP && tar xzf - && $PHP artisan optimize >/dev/null"
 echo "== live check"; curl -s -o /dev/null -w "%{http_code}\n" "$URL/"
 echo "Admin login: $URL/admin  $ADMIN_EMAIL / $ADMIN_PASSWORD  (shown once; change it in Admin > Admin users)"

@@ -1,9 +1,9 @@
 <?php
 
-// Copied from https://goscottishtours.com/group-tours/ (2026-11-30). See selfdrive.php for the format.
+// Copied from https://goasiantours.com/group-tours/ (2026-11-30). See selfdrive.php for the format.
 return [
     'title' => 'Scotland Group Tours',
-    'seo_title' => 'Stress-Free Scotland Group Travel | Go Scottish Tours',
+    'seo_title' => 'Stress-Free Scotland Group Travel | Go Asian Tours',
     'meta_description' => 'Bring your group to Scotland. We handle the logistics, itineraries, and expert guides, so you can focus on making authentic, shared memories together.',
     'sections' => [
         ['type' => 'hero', 'image' => 'src:2026/05/hero-pic-scaled-1.webp', 'eyebrow' => 'Curated Group Tours • Expert-Led Experiences',
@@ -14,7 +14,7 @@ return [
             'pills' => ['214 Scottish Locations', '169+ Group Travelers', '16 Personal Advisors']],
         ['type' => 'intro', 'image' => 'src:2026/05/DISCOVER-SCOTLAND-TOGETHER-scaled.webp', 'eyebrow' => 'Discover Scotland Together',
             'title' => 'Your Group.', 'accent' => 'Unforgettable experiences.',
-            'paras' => ['GoScottish Tours plans seamless group journeys. Zero stress, maximum Scotland. Explore iconic castles and hidden gems with ease.',
+            'paras' => ['GoAsian Tours plans seamless group journeys. Zero stress, maximum Scotland. Explore iconic castles and hidden gems with ease.',
                 'We take the hassle out of group travel. You’ll move through the Highlands and historic cities with ease, enjoying a locally guided journey that combines iconic castles, hidden gems, and scenic backroads without the rigid schedules of standard mass-market tours.'],
             'checks' => [['Customized for Your Group’s Vibe', 'Active exploration or leisurely culture, we tailor every detail to your pace and interests. You are in control.'],
                 ['No Driving. No Stress.', 'We handle all planning and logistics. Your group arrives refreshed and ready to explore without fighting over directions.'],
@@ -45,7 +45,7 @@ return [
                 'Comfortable coaches — Air-conditioned coaches with reclining seats and panoramic Highland views.'],
             'after' => [['Transparent pricing, no surprises', 'Clear, upfront pricing with no hidden fees.']],
             'button' => 'Get Your Exclusive Deal Now!'],
-        ['type' => 'compare', 'image' => 'src:2026/05/small-group-hero-scaled-1.webp', 'eyebrow' => 'The Group Tour Advantage', 'title' => 'Why Travelers Choose', 'accent' => 'Go Scottish Tours',
+        ['type' => 'compare', 'image' => 'src:2026/05/small-group-hero-scaled-1.webp', 'eyebrow' => 'The Group Tour Advantage', 'title' => 'Why Travelers Choose', 'accent' => 'Go Asian Tours',
             'text' => 'Skip the planning and travel with ease. We handle every detail—transport, handpicked stays, and expert local guides—so you simply show up, relax, and experience the real Scotland alongside fellow travelers.',
             'us' => [['Expert Planning', 'Every route crafted by born-and-raised Scottish specialists'], ['Insider Access', 'Private estates, local guides, and doors closed to independent travelers'],
                 ['Effortless Group Travel', 'Set itineraries and guaranteed dates—just pack and go'], ['Transparent Pricing', 'One clear price, no hidden fees, total peace of mind']],
@@ -60,7 +60,7 @@ return [
         ]],
         ['type' => 'reviews', 'eyebrow' => 'Group Tour Reviews', 'title' => 'From Travelers Who got', 'accent' => 'Brilliant Value',
             'text' => 'Real words from travelers who let us shape their journey through the Highlands, the islands, and every quiet road in between.', 'items' => [
-            ['Robert Chen', 'Group Tour • Solo • CA', 'First trip abroad and I was worried about the cost. Booking with Go Scottish Tours was incredible value—we saw Edinburgh, Loch Ness, and Glencoe in one seamless trip. Our individual online payment setup was simple, and absolutely everything was sorted for us.'],
+            ['Robert Chen', 'Group Tour • Solo • CA', 'First trip abroad and I was worried about the cost. Booking with Go Asian Tours was incredible value—we saw Edinburgh, Loch Ness, and Glencoe in one seamless trip. Our individual online payment setup was simple, and absolutely everything was sorted for us.'],
             ['Patricia Thompson', 'Classic Grand Tour • Couple • AUS', 'Travelled with the kids (10 and 13) and they loved every minute. The family discount made it genuinely affordable, and our guide had stories that even my teenagers stayed up for.'],
             ['Mark & Olivia', 'Family Group Tour • UK', 'Traveled with the kids (10 and 13) and they loved every minute. The group organizer discount made it genuinely affordable for our extended family gathering, and our guide had local histories and legends that even my teenagers stayed up for.'],
         ]],

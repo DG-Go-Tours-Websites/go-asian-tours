@@ -2,7 +2,7 @@
 @php $known = ['car', 'pin', 'book', 'headset', 'user', 'clock', 'shield', 'bus', 'check', 'calendar', 'home', 'star', 'diamond', 'chauffeur', 'document']; @endphp
 <section class="saltire bg-white py-16 lg:py-24" aria-labelledby="ft-{{ $n }}">
     <div class="container-x">
-        @include('partials.gst.heading', ['id' => "ft-$n", 'eyebrow' => $s['eyebrow'] ?? null, 'title' => $s['title'] ?? '', 'accent' => $s['accent'] ?? null, 'text' => $s['text'] ?? null])
+        @include('partials.gat.heading', ['id' => "ft-$n", 'eyebrow' => $s['eyebrow'] ?? null, 'title' => $s['title'] ?? '', 'accent' => $s['accent'] ?? null, 'text' => $s['text'] ?? null])
         <div data-carousel="sm" class="-mx-4 mt-12 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-auto sm:grid sm:max-w-6xl sm:grid-cols-2 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-4">
             @foreach($s['items'] ?? [] as $i => [$ic, $t, $sub])
                 <div class="w-[80%] shrink-0 snap-center rounded-md border border-gray-200 bg-white p-5 shadow-sm sm:w-auto">

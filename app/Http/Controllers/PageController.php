@@ -8,7 +8,7 @@ use App\Models\Page;
 use App\Models\Testimonial;
 use App\Support\Seo;
 
-/** About, Contact, Terms, Privacy and the pages copied from goscottishtours.com: all editable in Admin > Pages. */
+/** About, Contact, Terms, Privacy and the pages copied from goasiantours.com: all editable in Admin > Pages. */
 class PageController extends Controller
 {
     private function render(string $key, string $view, string $routeName, array $extra = [])
@@ -79,7 +79,7 @@ class PageController extends Controller
         ]);
     }
 
-    /** /{slug}: a landing page or content page copied from goscottishtours.com (pages.slug). */
+    /** /{slug}: a landing page or content page copied from goasiantours.com (pages.slug). */
     public function show(string $slug)
     {
         $page = Page::where('slug', $slug)->whereIn('template', ['landing', 'content'])->firstOrFail();

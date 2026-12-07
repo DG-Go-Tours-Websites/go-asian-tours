@@ -440,7 +440,7 @@ document.addEventListener('DOMContentLoaded', initFooterTone);
 | step until it fits its column; recalculated when the width changes.
 */
 function fitEyebrows() {
-    const els = [...document.querySelectorAll('.gst-eyebrow')];
+    const els = [...document.querySelectorAll('.gat-eyebrow')];
     if (!els.length) return;
     const fit = () => els.forEach((el) => {
         el.style.fontSize = '';

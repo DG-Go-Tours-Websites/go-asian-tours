@@ -1,9 +1,9 @@
 <?php
 
-// Copied from https://goscottishtours.com/escorted-tours/ (2026-11-30). See selfdrive.php for the format.
+// Copied from https://goasiantours.com/escorted-tours/ (2026-11-30). See selfdrive.php for the format.
 return [
     'title' => 'Scotland Escorted Tours',
-    'seo_title' => 'Scotland Escorted Tours | Go Scottish Tours',
+    'seo_title' => 'Scotland Escorted Tours | Go Asian Tours',
     'meta_description' => 'Explore the Highlands and hidden gems with a local driver-guide. Enjoy a comfortable, authentic Scottish journey tailored to you, far from the crowds.',
     'sections' => [
         ['type' => 'hero', 'image' => 'src:2026/05/hero-image-44-scaled-1.webp', 'eyebrow' => 'Scotland • Escorted Journeys',
@@ -34,14 +34,14 @@ return [
         ['type' => 'custom', 'eyebrow' => 'Your journey, expertly guided', 'title' => 'Looking for the Perfect Tour?', 'accent' => 'Personalized Escorted',
             'text' => 'We create fully customized, expertly guided Scotland experiences built around your interests, travel style, and dates — from Highland castle stays and whisky tastings to dramatic Isle of Skye drives and hidden local gems.',
             'button' => 'Build My Custom Tour'],
-        ['type' => 'why', 'image' => 'src:2026/05/untitled-design-40-6a16b71a33062.webp', 'eyebrow' => 'The Go Scottish Difference',
+        ['type' => 'why', 'image' => 'src:2026/05/untitled-design-40-6a16b71a33062.webp', 'eyebrow' => 'The Go Asian Difference',
             'title' => 'Why Travellers Choose', 'accent' => 'Our Scottish Tours.', 'kicker' => 'Designed for Escorted Travel',
             'lead' => 'Built for the way modern travellers actually want to see Scotland.',
             'paras' => ['Ideal for solo travellers, couples, friends, and families — our escorted tours offer:'],
             'list' => ['Authentic Scottish experiences led by local experts.', 'A relaxed, unrushed pace with time to explore.', 'Meaningful moments beyond the typical highlights.'],
             'after' => [['Supported Every Step of the Way', 'From organized transport to experienced tour leaders, every detail is handled — so you can enjoy Scotland comfortably and confidently.']],
             'button' => 'Get Your Exclusive Deal Now!'],
-        ['type' => 'compare', 'image' => 'src:2026/05/small-group-hero-scaled-1.webp', 'eyebrow' => 'The Escorted Tour Advantage', 'title' => 'Why Travelers Choose', 'accent' => 'Go Scottish Tours',
+        ['type' => 'compare', 'image' => 'src:2026/05/small-group-hero-scaled-1.webp', 'eyebrow' => 'The Escorted Tour Advantage', 'title' => 'Why Travelers Choose', 'accent' => 'Go Asian Tours',
             'text' => 'Travel with an expert by your side from start to finish. Your local guide handles every detail—transport, handpicked stays, and the stories behind every stop—so you simply relax and experience the real Scotland.',
             'us' => [['Expert-Led Every Step', 'A born-and-raised Scottish guide with you from arrival to farewell.'], ['Insider Access', 'Private estates and skip-the-line entry independent travelers can’t get.'],
                 ['Fully Escorted, Fully Handled', 'Set itineraries and guaranteed dates—just pack and go'], ['Transparent Pricing', 'One clear price, no hidden fees, total peace of mind']],
@@ -56,8 +56,8 @@ return [
         ]],
         ['type' => 'reviews', 'eyebrow' => 'Travellers’ Words', 'title' => 'Stories Worth', 'accent' => 'Retelling.',
             'text' => 'Real words from travellers who let us shape their journey through the Highlands, the islands, and every quiet road in between.', 'items' => [
-            ['Brenda Nakdime', 'Verified Traveller · Boston, USA', 'Brian at Go Scottish Tours has gone over the top in helping us plan the trip of our dreams. We highly recommend using this agency to get the most value for your trip planning dollar.'],
-            ['Brittney Harris', 'Verified Traveller · Toronto, CA', 'We are thoroughly impressed with the offerings provided by GoScottishTours. Mr. Roman Shepley has been exceptional to work with. His meticulous arrangements and well-structured itineraries have ensured a seamless planning process.'],
+            ['Brenda Nakdime', 'Verified Traveller · Boston, USA', 'Brian at Go Asian Tours has gone over the top in helping us plan the trip of our dreams. We highly recommend using this agency to get the most value for your trip planning dollar.'],
+            ['Brittney Harris', 'Verified Traveller · Toronto, CA', 'We are thoroughly impressed with the offerings provided by GoAsianTours. Mr. Roman Shepley has been exceptional to work with. His meticulous arrangements and well-structured itineraries have ensured a seamless planning process.'],
             ['Hannele Kormano', '', 'We wanted a big tour of Scotland, and Brian delivered. He kept to our budget and we still had a ton of places to go — Glasgow, hiking up to Skye, a cottage stay for Christmas, and back to Edinburgh. An absolute blast.'],
         ]],
         ['type' => 'features', 'eyebrow' => 'Travel With Confidence', 'title' => 'Explore Scotland —', 'accent' => 'Simple & Secure.',

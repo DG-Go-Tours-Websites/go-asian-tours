@@ -1,1 +1,1 @@
-@include('partials.gst.testimonial-cards', ['testimonials' => $testimonials])
+@include('partials.gat.testimonial-cards', ['testimonials' => $testimonials])

@@ -44,4 +44,4 @@ Licence check done on 2026-11-30 from the Commons file metadata (only CC0, publi
 | `hl-edinburgh-castle.jpg` | [Edinburgh Castle from Esplanade 20211019.jpg](https://commons.wikimedia.org/wiki/File:Edinburgh_Castle_from_Esplanade_20211019.jpg) | Daniel Kraft | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) | Package highlights (and some style tiles, guides, galleries) |
 | `hl-loch-lomond.jpg` | [Loch Lomond sunset 070.jpg](https://commons.wikimedia.org/wiki/File:Loch_Lomond_sunset_070.jpg) | StaraBlazkova | Public domain | Package highlights (and some style tiles, guides, galleries) |
 
-Alt text for every photo is in `ImageSeeder::ALT`. To use photos from goscottishtours.com instead, the owner must first confirm the company holds the rights to them.
+Alt text for every photo is in `ImageSeeder::ALT`. To use photos from goasiantours.com instead, the owner must first confirm the company holds the rights to them.

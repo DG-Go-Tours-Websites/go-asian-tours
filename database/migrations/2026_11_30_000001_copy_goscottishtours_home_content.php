@@ -7,7 +7,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Support\Facades\DB;
 
 /**
- * goscottishtours.com home copy (2026-11-30) on an existing install: the "Would you like to visit?" first question with
+ * goasiantours.com home copy (2026-11-30) on an existing install: the "Would you like to visit?" first question with
  * flag tiles, the three Google reviews instead of the PLACEHOLDER samples, and "Premium Rental Car". Only touches rows
  * that still hold the old seeded values, so admin edits are kept. A fresh install gets the same from the seeders.
  */
@@ -29,8 +29,8 @@ return new class extends Migration
         if (Testimonial::exists() && ! Testimonial::where('is_placeholder', false)->exists()) {
             Testimonial::where('is_placeholder', true)->get()->each->delete();
             $reviews = [
-                ['Bruce Larking', 'The trip " Isles and Glens" was fantastic. From landing in Scotland all through the voyage was seamless. Our tour guide was Matt, in our opinion the best there is in Scotland. He was always feeding us information and historic facts about Scotland. A man who truly cares about the people he guides and a man who knows and loves Scotland. Book this trip through Go Scottish Tours, you will not regret it and have an unforgettable journey.'],
-                ['Joanna Baker', 'Exceptional service from start to finish! Kate at Go Scottish Tours crafted a flawless itinerary for our upcoming trip to Scotland. She even redid the entire itinerary in reverse order so we would be home for our grandson’s birthday! Highly recommend Go Scottish Tours to anyone planning a bucket-list vacation!'],
+                ['Bruce Larking', 'The trip " Isles and Glens" was fantastic. From landing in Scotland all through the voyage was seamless. Our tour guide was Matt, in our opinion the best there is in Scotland. He was always feeding us information and historic facts about Scotland. A man who truly cares about the people he guides and a man who knows and loves Scotland. Book this trip through Go Asian Tours, you will not regret it and have an unforgettable journey.'],
+                ['Joanna Baker', 'Exceptional service from start to finish! Kate at Go Asian Tours crafted a flawless itinerary for our upcoming trip to Scotland. She even redid the entire itinerary in reverse order so we would be home for our grandson’s birthday! Highly recommend Go Asian Tours to anyone planning a bucket-list vacation!'],
                 ['Hannele Kormano', 'We wanted to go on a big tour of Scotland, and boy did Brian deliver! He kept to our budget and we still had a ton of places to go: starting in Glasgow, hiking up to the isle of Skye, a stay in a cottage for Christmas, and swinging back down to Edinburgh. It was my first time in Scotland and it was an absolute blast!'],
             ];
             foreach ($reviews as $i => [$name, $quote]) {

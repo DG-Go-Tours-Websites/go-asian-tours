@@ -10,7 +10,7 @@ use App\Support\Html;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
-/** Pages copied from goscottishtours.com: landing pages (typed sections), content pages, source URL redirects. */
+/** Pages copied from goasiantours.com: landing pages (typed sections), content pages, source URL redirects. */
 class SourcePagesTest extends TestCase
 {
     use RefreshDatabase;

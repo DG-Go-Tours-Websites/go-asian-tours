@@ -1,7 +1,7 @@
-{{-- Full-width photo hero with the red-framed survey, as on every goscottishtours.com page (home, landing and inner pages).
+{{-- Full-width photo hero with the red-framed survey, as on every goasiantours.com page (home, landing and inner pages).
      Vars: $image (media path), $eyebrow, $title, $accent, $titleAfter, $text, $trust (array), $h1 (bool, default true) --}}
 @php
-    $heroMedia = \App\Models\Media::forPath($image ?? null) ?? \App\Models\Media::byStem('gst-hero');
+    $heroMedia = \App\Models\Media::forPath($image ?? null) ?? \App\Models\Media::byStem('gat-hero');
     $trust = $trust ?? ['4.9 · 207+ Reviews', 'Fully Protected', 'Local Scottish Experts'];
     $tag = ($h1 ?? true) ? 'h1' : 'h2';
 @endphp
@@ -15,7 +15,7 @@
     @if($heroMedia)<x-picture :path="$heroMedia->path" priority hires sizes="100vw" class="absolute inset-0 -z-20 h-full w-full object-cover"/>@endif
     <div class="absolute inset-0 -z-10 bg-[#0b2438]/60" aria-hidden="true"></div>
     <div class="container-x max-w-6xl">
-        @if(! empty($eyebrow))<p class="gst-eyebrow on-dark justify-center"><span class="dot"></span>{{ $eyebrow }}</p>@endif
+        @if(! empty($eyebrow))<p class="gat-eyebrow on-dark justify-center"><span class="dot"></span>{{ $eyebrow }}</p>@endif
         <{{ $tag }} id="hero-title" class="mt-3 text-[1.6rem] font-extrabold leading-[1.1] tracking-tight sm:mt-5 sm:text-5xl lg:text-[3.4rem]">
             {{ $title }}
             @if(! empty($accent))<span class="mt-1 block font-normal italic"><span class="underline decoration-brand-red decoration-2 underline-offset-[0.2em]">{{ $accent }}</span></span>@endif

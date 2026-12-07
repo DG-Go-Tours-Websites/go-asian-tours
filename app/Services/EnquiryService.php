@@ -22,7 +22,7 @@ class EnquiryService
     public static function rules(): array
     {
         return [
-            'form_name' => ['required', Rule::in(array_keys(config('goscottish.form_names')))],
+            'form_name' => ['required', Rule::in(array_keys(config('goasian.form_names')))],
             'first_name' => ['required', 'string', 'max:60'],
             'last_name' => ['required', 'string', 'max:60'],
             'email' => ['required', 'email:rfc', 'max:150'],
@@ -56,7 +56,7 @@ class EnquiryService
     /** The exact consent wording shown beside every checkbox, with the legal company name filled in. */
     public static function consentText(): string
     {
-        return str_replace('{company}', Setting::get('company_name'), config('goscottish.consent_text'));
+        return str_replace('{company}', Setting::get('company_name'), config('goasian.consent_text'));
     }
 
     public function create(array $data, Request $request): Enquiry
@@ -91,7 +91,7 @@ class EnquiryService
             // Consent / chargeback evidence
             'consent_given' => true,
             'consent_text' => self::consentText(),
-            'terms_version' => Setting::get('terms_version', config('goscottish.terms_version')),
+            'terms_version' => Setting::get('terms_version', config('goasian.terms_version')),
             'consented_at' => now(),
             'ip_address' => $request->ip(),
             'user_agent' => mb_substr((string) $request->userAgent(), 0, 1000),

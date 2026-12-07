@@ -1,9 +1,9 @@
 <?php
 
-// Copied from https://goscottishtours.com/chauffeur-driven/ (2026-11-30). See selfdrive.php for the format.
+// Copied from https://goasiantours.com/chauffeur-driven/ (2026-11-30). See selfdrive.php for the format.
 return [
     'title' => 'Chauffeur Driven Tours of Scotland',
-    'seo_title' => 'Chauffeur-Driven Tours of Scotland | Go Scottish Tours',
+    'seo_title' => 'Chauffeur-Driven Tours of Scotland | Go Asian Tours',
     'meta_description' => 'Explore Scotland at your pace with a professional local chauffeur. Your itinerary, your schedule—expert driving and local insight included.',
     'sections' => [
         ['type' => 'hero', 'image' => 'src:2026/06/hero-image-49-scaled.webp', 'eyebrow' => 'Professional chauffeurs • Premium vehicles',
@@ -34,7 +34,7 @@ return [
                 'Flexible itineraries & private touring — Stop for photos, explore villages, and travel at your own pace.'],
             'after' => [['Transparent Hourly & Daily Rates', 'Unlike fully bespoke luxury, our chauffeur services have clear hourly and daily pricing — book by the day for an excursion, or by the week for a full multi-day Scotland tour.']],
             'button' => 'Get Your Exclusive Deal Now!'],
-        ['type' => 'compare', 'image' => 'src:2026/05/small-group-hero-scaled-1.webp', 'eyebrow' => 'The Chauffeur-Driven Advantage', 'title' => 'Why Travelers Choose', 'accent' => 'Go Scottish Tours',
+        ['type' => 'compare', 'image' => 'src:2026/05/small-group-hero-scaled-1.webp', 'eyebrow' => 'The Chauffeur-Driven Advantage', 'title' => 'Why Travelers Choose', 'accent' => 'Go Asian Tours',
             'text' => 'Sit back while someone else takes the wheel. Your private chauffeur-guide handles every mile and every detail—luxury transport, handpicked stays, and the stories behind each stop—so you simply relax and watch Scotland roll by.',
             'us' => [['Your Private Chauffeur-Guide', 'A born-and-raised Scot at the wheel, dedicated to your party alone'], ['Travel in Comfort', 'Relax in a luxury vehicle while every mile is taken care of for you'],
                 ['Insider Access', 'Private estates and skip-the-line entry independent travelers can’t get.'], ['Transparent Pricing', 'One clear price, no hidden fees, total peace of mind']],

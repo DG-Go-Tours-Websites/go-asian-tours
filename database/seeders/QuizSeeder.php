@@ -12,7 +12,7 @@ class QuizSeeder extends Seeder
     public function run(): void
     {
         $steps = [
-            ['destination', 'Would you like to visit?', 'tiles', [['Scotland', '/images/site/flag-scotland.png'], ['England', '/images/site/flag-england.png'], ['Wales', '/images/site/flag-wales.png']]],   // goscottishtours.com first question
+            ['destination', 'Would you like to visit?', 'tiles', [['Scotland', '/images/site/flag-scotland.png'], ['England', '/images/site/flag-england.png'], ['Wales', '/images/site/flag-wales.png']]],   // goasiantours.com first question
             ['time_of_year', 'What time of year do you want to travel?', 'tiles', [['Spring', '🌸'], ['Summer', '☀️'], ['Autumn', '🍂'], ['Winter', '❄️']]],
             ['travel_style', 'What is your favourite way to see a new country?', 'tiles', [
                 ['By coach with other travellers', '🚌'], ['Driving yourself', '🚗'], ['With a tour guide driving', '🧭'], ["Don't know", '❓']]],

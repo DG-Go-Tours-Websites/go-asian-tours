@@ -14,15 +14,15 @@ Fields: first/last name*, email*, country (dial code) + phone*, preferred travel
 
 ## Rules enforced on every submission (browser AND server)
 1. **reCAPTCHA v2 checkbox**, verified server-side only after the other fields are valid. Explicit rendering handles several widgets on a page and inside the modal. The script loads lazily on first interaction (keeps pages fast). Unreachable Google or a bad token = rejected (**fails closed**). No JS: a `<noscript>` fallback iframe is included.
-2. **Consent checkbox**: required, unticked, exact wording in `config/goscottish.php`, "Terms and Conditions" and "Privacy Policy" link (new tab) to the pages, `{company}` = legal company name (Admin > Site settings).
+2. **Consent checkbox**: required, unticked, exact wording in `config/goasian.php`, "Terms and Conditions" and "Privacy Policy" link (new tab) to the pages, `{company}` = legal company name (Admin > Site settings).
 3. **Stored with each enquiry**: `consent_given`, `consent_text` (exact wording as rendered), `terms_version`, `consented_at`, `ip_address`, `user_agent`, `page_url`.
 4. CSRF, validation, **honeypot** (`contact_url`), **rate limit** (3/min, 10/hour per IP), text sanitising (tags stripped), inline errors (`aria-live`), success state then redirect to `/thank-you`.
 5. Phone stored **E.164** from the selected country code (leading trunk zeros removed); 8-15 digits total.
 
 ## First-touch / last-touch tracking
 `CaptureTracking` middleware (GET requests only, not admin) writes two encrypted cookies for **30 days**:
-- `gst_ft` first touch: written once (UTMs/click ids if present, else the referrer/landing page).
-- `gst_lt` latest touch: overwritten whenever a visit has tracking parameters or an external referrer.
+- `gat_ft` first touch: written once (UTMs/click ids if present, else the referrer/landing page).
+- `gat_lt` latest touch: overwritten whenever a visit has tracking parameters or an external referrer.
 
 Captured keys: `utm_source, utm_medium, utm_campaign, utm_term, utm_content, gclid, gbraid, wbraid`, plus `referrer`, `landing_page`, `captured_at`. Saved on the enquiry as JSON (`first_touch`, `last_touch`) and `source` (utm_source, else "google-ads" for a gclid, else the referrer host, else "direct"). Both sets go to GoHighLevel on every form (see GHL_INTEGRATION.md).
 Tip for ads: use `?utm_source=google&utm_medium=cpc&utm_campaign={campaignid}&utm_term={keyword}` as the final-URL suffix; Google adds `gclid` automatically when auto-tagging is on.

@@ -2,7 +2,7 @@
 
 namespace App\Support;
 
-/** Blog posts copied from goscottishtours.com link to pages that do not exist here: keep the words, drop the link. */
+/** Blog posts copied from goasiantours.com link to pages that do not exist here: keep the words, drop the link. */
 class DeadLinks
 {
     private const PATHS = [
@@ -19,6 +19,6 @@ class DeadLinks
         }
         $dead = '(?:wp-content/[^"]*|(?:'.implode('|', self::PATHS).')/?(?:[?#][^"]*)?)';
 
-        return preg_replace('~<a\b[^>]*?\bhref="(?:https?://(?:www\.)?goscottishtours\.com)?/'.$dead.'"[^>]*>(.*?)</a>~is', '$1', $html);
+        return preg_replace('~<a\b[^>]*?\bhref="(?:https?://(?:www\.)?goasiantours\.com)?/'.$dead.'"[^>]*>(.*?)</a>~is', '$1', $html);
     }
 }

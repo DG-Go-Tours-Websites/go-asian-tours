@@ -1,9 +1,9 @@
 <?php
 
-// Copied from https://goscottishtours.com/honeymoon/ (2026-11-30). See selfdrive.php for the format.
+// Copied from https://goasiantours.com/honeymoon/ (2026-11-30). See selfdrive.php for the format.
 return [
     'title' => 'Scotland Honeymoon Tours',
-    'seo_title' => 'Scotland Honeymoon Tours | Go Scottish Tours',
+    'seo_title' => 'Scotland Honeymoon Tours | Go Asian Tours',
     'meta_description' => 'Extraordinary experiences for couples who believe love deserves nothing less than perfect. Find the best value Scotland honeymoon tours.',
     'sections' => [
         ['type' => 'hero', 'image' => 'src:2026/05/scotland-tours.webp', 'eyebrow' => 'Scotland · Your Perfect Honeymoon Awaits',
@@ -33,7 +33,7 @@ return [
                 ['pin', 'Fully Planned by Scotland Experts', 'Routes, stays, and experiences carefully arranged before you arrive.'],
                 ['home', 'Romantic Stays You’ll Never Forget', 'Cozy luxury lodges and boutique stays chosen for romance and comfort.']],
             'button' => 'Plan Your Romantic Scotland Journey'],
-        ['type' => 'why', 'image' => 'src:2026/06/hero-image-scaled.webp', 'eyebrow' => 'The Go Scottish Difference',
+        ['type' => 'why', 'image' => 'src:2026/06/hero-image-scaled.webp', 'eyebrow' => 'The Go Asian Difference',
             'title' => 'Why Newlyweds', 'accent' => 'Keep Choosing Us.', 'kicker' => 'Designed for Romance & Togetherness',
             'lead' => 'Built for the most important trip you will ever take together.',
             'paras' => ['Your honeymoon happens once. Every couple that travels with us knows their journey was designed with one single purpose — to exceed every expectation, remove every worry, and give you the space to simply fall deeper in love with each other and this breathtaking country.'],
@@ -41,7 +41,7 @@ return [
                 'Planning from across the Atlantic? Every detail handled before you land.',
                 'No generic itineraries — your pace, your romance, your Scotland.'],
             'button' => 'Start Planning Our Honeymoon'],
-        ['type' => 'compare', 'image' => 'src:2026/05/small-group-hero-scaled-1.webp', 'eyebrow' => 'The Honeymoon Advantage', 'title' => 'Why Travelers Choose', 'accent' => 'Go Scottish Tours',
+        ['type' => 'compare', 'image' => 'src:2026/05/small-group-hero-scaled-1.webp', 'eyebrow' => 'The Honeymoon Advantage', 'title' => 'Why Travelers Choose', 'accent' => 'Go Asian Tours',
             'text' => 'Begin your forever with a journey made for two. We handle every detail—private transport, romantic stays, and unforgettable moments—so you can simply be present with each other and fall in love with Scotland together.',
             'us' => [['Designed for Two', 'A bespoke romantic journey shaped entirely around you as a couple'], ['Effortlessly Handled', 'Every detail arranged in advance—just arrive and savor the moment'],
                 ['Unforgettable Settings', 'Private castle stays, candlelit dinners, and breathtaking Highland views'], ['Transparent Pricing', 'One clear price, no hidden fees, total peace of mind']],
@@ -66,7 +66,7 @@ return [
             ]],
         ['type' => 'reviews', 'eyebrow' => 'Honeymoon Reviews', 'title' => 'From couples who experienced', 'accent' => 'the perfect honeymoon.',
             'text' => 'Real words from newlyweds who let us shape their unforgettable journey through the Highlands, the islands, and every quiet road in between.', 'items' => [
-            ['Sarah & James', 'Bespoke Highland Honeymoon · Couple · USA', 'Our honeymoon was absolutely flawless. From the private castle stay to the stunning scenic drives, GoScottishTours handled every single detail. We didn’t have to stress about a thing, allowing us to just soak in the magic of Scotland together.'],
+            ['Sarah & James', 'Bespoke Highland Honeymoon · Couple · USA', 'Our honeymoon was absolutely flawless. From the private castle stay to the stunning scenic drives, GoAsianTours handled every single detail. We didn’t have to stress about a thing, allowing us to just soak in the magic of Scotland together.'],
             ['Emily & David', 'Romantic Isle of Skye Escape · Couple · CAN', 'Planning a wedding is stressful enough, so handing our honeymoon over to local experts was the best decision we made. The intimate boutique hotels and private tours they arranged were breathtaking. Truly the romantic trip of a lifetime.'],
             ['Jessica & Liam', 'Luxury Scottish Castle Tour · Couple · AUS', 'We wanted a honeymoon that felt exclusive and deeply romantic, and they delivered beyond our wildest expectations. Every single recommendation, from the hidden gem restaurants to the private loch cruise, made us feel like absolute VIPs.'],
         ]],

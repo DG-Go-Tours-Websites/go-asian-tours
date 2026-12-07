@@ -1,4 +1,4 @@
-{{-- Testimonial cards in the goscottishtours.com style: white card, red quote corner, round photo, name, date, stars.
+{{-- Testimonial cards in the goasiantours.com style: white card, red quote corner, round photo, name, date, stars.
      Vars: $testimonials (collection), $limit (default 3), $title (optional heading), $titleTag (h2 default; h1 on /testimonials), $tint (default true: #f1faff next to white sections; false = always white) --}}
 @php $list = $testimonials->take($limit ?? 3); @endphp
 @if($list->isNotEmpty())

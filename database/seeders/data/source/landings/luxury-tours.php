@@ -1,9 +1,9 @@
 <?php
 
-// Copied from https://goscottishtours.com/luxury-tours/ (2026-11-30). See selfdrive.php for the format.
+// Copied from https://goasiantours.com/luxury-tours/ (2026-11-30). See selfdrive.php for the format.
 return [
     'title' => 'Luxury Tours of Scotland',
-    'seo_title' => 'Private Luxury Tours of Scotland | Go Scottish Tours',
+    'seo_title' => 'Private Luxury Tours of Scotland | Go Asian Tours',
     'meta_description' => 'Immerse yourself in Scotland’s splendors while we handle every detail. From castle stays to private guides, simply enjoy the moment.',
     'sections' => [
         ['type' => 'hero', 'image' => 'src:2026/06/hero-bg-luxury-6a1d8ffeac51a-scaled.webp', 'eyebrow' => 'Excellent • 207+ Reviews on Google',
@@ -33,7 +33,7 @@ return [
                 'Expert Local Guides — Discover places and experiences that reveal Scotland’s soul—beyond what any guidebook offers.'],
             'after' => [['Quietly Considered', 'Every element of your journey is anticipated and arranged before you arrive — from the bottle of single malt waiting in your suite to the pre-booked private viewing at the National Galleries.']],
             'button' => 'Get Your Exclusive Deal Now!'],
-        ['type' => 'compare', 'image' => 'src:2026/05/small-group-hero-scaled-1.webp', 'eyebrow' => 'The Luxury Advantage', 'title' => 'Why Travelers Choose', 'accent' => 'Go Scottish Tours',
+        ['type' => 'compare', 'image' => 'src:2026/05/small-group-hero-scaled-1.webp', 'eyebrow' => 'The Luxury Advantage', 'title' => 'Why Travelers Choose', 'accent' => 'Go Asian Tours',
             'text' => 'Indulge in Scotland without lifting a finger. From private castle stays to your own dedicated team, every detail is anticipated and arranged—so you simply arrive, unwind, and savor the extraordinary.',
             'us' => [['Designed Around You', 'A bespoke journey crafted from a blank page to match your every wish'], ['Exclusive Access', 'Private estates, after-hours access, rare experiences'],
                 ['White-Glove Service', 'A dedicated specialist anticipating every detail from first call to farewell'], ['Effortless from Start to Finish', 'Everything arranged in advance—just arrive and indulge']],

@@ -21,10 +21,10 @@ use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Str;
 
 /**
- * Imports the content copied from goscottishtours.com (owner's own site, copied 2026-11-30) from
+ * Imports the content copied from goasiantours.com (owner's own site, copied 2026-11-30) from
  * database/seeders/data/source/*: the 46 packages, the new-design landing pages (landings/*.php), the older
  * content pages (page-content.json), FAQs, team, testimonials and the 94 blog posts. Photos referenced as
- * "src:YYYY/MM/file" are downloaded once from goscottishtours.com/wp-content/uploads (cached in
+ * "src:YYYY/MM/file" are downloaded once from goasiantours.com/wp-content/uploads (cached in
  * storage/app/source-cache) and stored in the media library; Media.original_name keeps the "src:" reference.
  *
  * Idempotent: rows that already exist are left alone (admin edits survive) unless --refresh is given.
@@ -38,9 +38,9 @@ class SourceImport extends Command
         {--refresh : Overwrite rows that already exist}
         {--no-images : Do not download photos (rows are imported without them)}';
 
-    protected $description = 'Import the pages, packages, posts, team and reviews copied from goscottishtours.com';
+    protected $description = 'Import the pages, packages, posts, team and reviews copied from goasiantours.com';
 
-    private const SOURCE = 'https://goscottishtours.com/wp-content/uploads/';
+    private const SOURCE = 'https://goasiantours.com/wp-content/uploads/';
 
     private const DATA = 'database/seeders/data/source/';
 
@@ -225,7 +225,7 @@ class SourceImport extends Command
                 'highlights' => $p['highlights'], 'itinerary' => $itinerary, 'overnights' => $p['overnights'],
                 'inclusions' => $p['includes'], 'exclusions' => [],
                 'is_published' => true, 'is_sample' => false, 'is_featured' => false, 'sort' => 100 + $i,
-                'seo_title' => preg_replace('/\s*\(\d+ Days?\)\s*$/i', '', $p['title']).' | Go Scottish Tours',
+                'seo_title' => preg_replace('/\s*\(\d+ Days?\)\s*$/i', '', $p['title']).' | Go Asian Tours',
                 'meta_description' => Str::limit($paras[0] ?? $p['title'], 155), 'source_url' => $p['url'],
             ];
             $pkg = $existing ?? new Package();
@@ -281,7 +281,7 @@ class SourceImport extends Command
             Page::updateOrCreate(['key' => $key], [
                 'slug' => $tour ? null : $slug, 'template' => 'landing', 'title' => $data['title'],
                 'seo_title' => $data['seo_title'], 'meta_description' => $data['meta_description'],
-                'data' => ['sections' => $this->resolve($data['sections']), 'source' => "https://goscottishtours.com/$slug/"],
+                'data' => ['sections' => $this->resolve($data['sections']), 'source' => "https://goasiantours.com/$slug/"],
                 'content' => null, 'noindex' => false,
             ]);
             $this->line("  $slug");
@@ -314,7 +314,7 @@ class SourceImport extends Command
             Page::updateOrCreate(['key' => $key], [
                 'slug' => $p['slug'], 'template' => 'content', 'title' => $p['title'], 'content' => $body,
                 'data' => ['hero' => $hero, 'packages' => $p['packages'], 'source' => $p['url']],
-                'seo_title' => $p['title'].' | Go Scottish Tours',
+                'seo_title' => $p['title'].' | Go Asian Tours',
                 'meta_description' => Str::limit(trim(preg_replace('/\s+/', ' ', strip_tags(str_replace('</', ' </', (string) $body)))), 155),
                 'noindex' => false,
             ]);
@@ -353,7 +353,7 @@ class SourceImport extends Command
             TeamMember::updateOrCreate(['name' => $t['name']], [
                 'role' => str_contains($t['intro'], 'Senior Travel Consultant') ? 'Senior Travel Consultant' : 'Travel Consultant',
                 'bio' => Str::limit($t['intro'], 400), 'profile' => Html::clean($t['bio']) ?: null,
-                'image' => $this->image($t['photo'], "{$t['name']}, travel consultant at Go Scottish Tours"),
+                'image' => $this->image($t['photo'], "{$t['name']}, travel consultant at Go Asian Tours"),
                 'sort' => $n + 1, 'is_active' => true,
             ]);
         }

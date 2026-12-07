@@ -5,12 +5,12 @@ namespace Tests\Feature;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
-/** The header copies goscottishtours.com: top bar, then Home, Self Drive, Chauffeur Driven, Coach Tours, About (mega menus of photo cards). */
+/** The header copies goasiantours.com: top bar, then Home, Self Drive, Chauffeur Driven, Coach Tours, About (mega menus of photo cards). */
 class MainMenuTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_menu_matches_goscottishtours_order_and_mega_menus(): void
+    public function test_menu_matches_goasiantours_order_and_mega_menus(): void
     {
         $this->seedContent();
         $html = $this->get('/about')->assertOk()->getContent();

@@ -1,6 +1,6 @@
 # Prompt: build a sister site (new country, or content copied from an existing website)
 
-This file holds a prompt you paste into Claude Code to get a new site with **every function and feature of Go Scottish Tours**, but with different content. There are two content modes:
+This file holds a prompt you paste into Claude Code to get a new site with **every function and feature of Go Asian Tours**, but with different content. There are two content modes:
 
 - **Mode 1, new country:** fresh copy, places, packages and images for a country you name (for example Go Greece Tours).
 - **Mode 2, copy an existing website:** the content (pages, tours, FAQs, team, contact details, images) is taken from a website you name (for example your current WordPress site), and rebuilt on this platform.
@@ -18,9 +18,9 @@ Keep this file up to date when features change (CLAUDE.md says so).
 
 ## THE PROMPT (copy everything below this line)
 
-You are building **<<BRAND NAME, e.g. Go Greece Tours>>**, a Google Ads landing-page website for tours in **<<COUNTRY / REGION>>**. It is a sister site of "Go Scottish Tours" and must have the **same features, structure, admin and business rules** listed below. Only the content, branding and imagery change.
+You are building **<<BRAND NAME, e.g. Go Greece Tours>>**, a Google Ads landing-page website for tours in **<<COUNTRY / REGION>>**. It is a sister site of "Go Asian Tours" and must have the **same features, structure, admin and business rules** listed below. Only the content, branding and imagery change.
 
-<<Option A: The existing Go Scottish Tours code is already in this folder. Read `CLAUDE.md` first, keep every feature working, and change content and branding only. Option B: This folder is empty; build everything below.>>
+<<Option A: The existing Go Asian Tours code is already in this folder. Read `CLAUDE.md` first, keep every feature working, and change content and branding only. Option B: This folder is empty; build everything below.>>
 
 ### 0. Project facts (fill in)
 - Brand name: <<...>>   Legal company name: <<...>>   Domain: <<...>>
@@ -34,7 +34,7 @@ You are building **<<BRAND NAME, e.g. Go Greece Tours>>**, a Google Ads landing-
 
 **Content mode (keep ONE):**
 - **Mode 1, new country.** Write fresh starter content for <<COUNTRY>> (section 6). Mark every package `[SAMPLE]` and every unknown fact `[CONFIRM: ...]`.
-- **Mode 2, copy an existing website: <<https://source-site.com>>.** Read the source site page by page (home, about, team, every tour/package, FAQs, contact, blog posts, terms and privacy) and move its content onto this platform: real tour names, itineraries, prices, inclusions, FAQs, team members, contact details, testimonials and blog posts. Rules: copy text faithfully (fix only spelling and obvious formatting), never invent anything the source does not say, keep a list of every source URL you used in `docs/reference/CONTENT_SOURCES.md`, and reuse the source's images **only if the owner confirms they hold the rights** (ask me); otherwise use licensed or AI images and record them in `credits.json`. Anything the platform needs that the source does not have (for example quiz steps, "What to expect" points) gets a `[CONFIRM: ...]` placeholder. Testimonials copied from the source stay hidden until I confirm they are real and current. Reusable pipeline (built for Go Scottish Tours): extract with `scripts/source-import/*` (packages, posts, pages, day photos, `extract-page-content.php` for older page-builder pages), transcribe new-design landing pages into `database/seeders/data/source/landings/{slug}.php` (typed sections: hero, stats, intro, packages, faq, reviews ...), then `php artisan source:import` creates pages (`pages.slug` + `template` landing/content, served at `/{slug}`), packages, posts, team, testimonials and FAQs and downloads the photos once; add 301s from the source URLs.
+- **Mode 2, copy an existing website: <<https://source-site.com>>.** Read the source site page by page (home, about, team, every tour/package, FAQs, contact, blog posts, terms and privacy) and move its content onto this platform: real tour names, itineraries, prices, inclusions, FAQs, team members, contact details, testimonials and blog posts. Rules: copy text faithfully (fix only spelling and obvious formatting), never invent anything the source does not say, keep a list of every source URL you used in `docs/reference/CONTENT_SOURCES.md`, and reuse the source's images **only if the owner confirms they hold the rights** (ask me); otherwise use licensed or AI images and record them in `credits.json`. Anything the platform needs that the source does not have (for example quiz steps, "What to expect" points) gets a `[CONFIRM: ...]` placeholder. Testimonials copied from the source stay hidden until I confirm they are real and current. Reusable pipeline (built for Go Asian Tours): extract with `scripts/source-import/*` (packages, posts, pages, day photos, `extract-page-content.php` for older page-builder pages), transcribe new-design landing pages into `database/seeders/data/source/landings/{slug}.php` (typed sections: hero, stats, intro, packages, faq, reviews ...), then `php artisan source:import` creates pages (`pages.slug` + `template` landing/content, served at `/{slug}`), packages, posts, team, testimonials and FAQs and downloads the photos once; add 301s from the source URLs.
 
 ### 1. Stack and conventions
 - Laravel 12 (PHP 8.2+), server-rendered Blade, Tailwind CSS v4 via Vite, Alpine.js, MySQL (SQLite only for tests). No SPA, keep JavaScript small. Develop on XAMPP (Windows). Keep it conventional: a skeleton the team will iterate on.
@@ -93,7 +93,7 @@ You are building **<<BRAND NAME, e.g. Go Greece Tours>>**, a Google Ads landing-
 - Keep: compiled CSS inlined in the public layout, hero photo preloaded, fonts preloaded, server-rendered first quiz question, videos never on phones, lazy below-the-fold images, one query for home photos. Do not put `sr-only` text inside carousels (it confuses LCP).
 
 ### 8. Deployment
-- `scripts/deploy.sh "message"`: builds assets, commits, pushes, then over SSH pulls, installs Composer dependencies without dev packages, runs migrations, imports/re-encodes seed images, caches config/routes/views and checks the live URL returns 200. The SSH password comes from an environment variable (`GST_SSH_PASSWORD`-style) and is never written to disk or the repo; host details live in a git-ignored `.deploy.env`. Data migrations must be safe on an existing site. Document it in `docs/reference/DEPLOYMENT.md`. Deploy after every finished change.
+- `scripts/deploy.sh "message"`: builds assets, commits, pushes, then over SSH pulls, installs Composer dependencies without dev packages, runs migrations, imports/re-encodes seed images, caches config/routes/views and checks the live URL returns 200. The SSH password comes from an environment variable (`GAT_SSH_PASSWORD`-style) and is never written to disk or the repo; host details live in a git-ignored `.deploy.env`. Data migrations must be safe on an existing site. Document it in `docs/reference/DEPLOYMENT.md`. Deploy after every finished change.
 
 ### 9. How to work
 1. Read the folder (and `CLAUDE.md` in Option A) and write a short plan. In Mode 2, first list every page of the source site you will copy and show me that list.
@@ -106,7 +106,7 @@ You are building **<<BRAND NAME, e.g. Go Greece Tours>>**, a Google Ads landing-
 
 ## Checklist for Option A (copying this repo)
 
-- Rename `config/goscottish.php` and every `goscottish.` reference to the new brand; brand name, legal company name, domain; `.env` (`APP_NAME`, `APP_URL`, new database, new `APP_KEY` via `php artisan key:generate`).
+- Rename `config/goasian.php` and every `goasian.` reference to the new brand; brand name, legal company name, domain; `.env` (`APP_NAME`, `APP_URL`, new database, new `APP_KEY` via `php artisan key:generate`).
 - Logo mark and wordmark, favicon, colours and fonts in `resources/css/app.css` (and the font preload list in `Seo::fontPreloads()`).
 - The decorative country map component (`scotland-map` here): new outline and route for the new country.
 - Seeders, migrations that add data, and seed images: tour types, destinations, packages, posts, FAQs, quiz options (budget currency), team, partners, how-it-works, reasons-why, `credits.json`, `ImageSeeder::ALT`.

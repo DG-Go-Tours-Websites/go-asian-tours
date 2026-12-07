@@ -1,4 +1,4 @@
-// Extract goscottishtours.com pages (REST dumps) into pages.json: slug, title, cleaned HTML body, word count, image URLs.
+// Extract goasiantours.com pages (REST dumps) into pages.json: slug, title, cleaned HTML body, word count, image URLs.
 // Usage: node scripts/source-import/extract-pages.mjs <out.json> <pages-*.json ...>
 import { readFileSync, writeFileSync } from 'node:fs';
 const [out, ...files] = process.argv.slice(2);
@@ -10,7 +10,7 @@ const clean = (h) => {
   h = h.replace(/<img[^>]*>/gi, '');                                    // inline images are dropped (featured image is kept)
   h = h.replace(/<(\/?)(h1|h2)(\s[^>]*)?>/gi, '<$1h2>').replace(/<(\/?)(h3|h4|h5|h6)(\s[^>]*)?>/gi, '<$1h3>');
   h = h.replace(/<(\/?)(p|ul|ol|li|strong|b|em|i|blockquote|br)(\s[^>]*)?>/gi, (m, c, t) => `<${c}${t.toLowerCase() === 'b' ? 'strong' : t.toLowerCase() === 'i' ? 'em' : t.toLowerCase()}>`);
-  h = h.replace(/<a\s[^>]*href="([^"]+)"[^>]*>/gi, (m, href) => `<a href="${href.replace(/^https?:\/\/(www\.)?goscottishtours\.com/i, '')}">`);
+  h = h.replace(/<a\s[^>]*href="([^"]+)"[^>]*>/gi, (m, href) => `<a href="${href.replace(/^https?:\/\/(www\.)?goasiantours\.com/i, '')}">`);
   h = h.replace(/<(?!\/?(h2|h3|p|ul|ol|li|strong|em|blockquote|br|a)\b)[^>]+>/gi, '');   // unwrap everything else
   h = ent(h).replace(/<p>\s*<\/p>|<h[23]>\s*<\/h[23]>|<li>\s*<\/li>/g, '').replace(/[ \t]+/g, ' ').replace(/\s*\n\s*/g, '\n').replace(/\n{2,}/g, '\n').trim();
   return h;

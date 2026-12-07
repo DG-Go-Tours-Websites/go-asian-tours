@@ -1,4 +1,4 @@
-{{-- Meet The Team, laid out like goscottishtours.com/travel-agents: consultant cards (photo, name, intro) with a
+{{-- Meet The Team, laid out like goasiantours.com/travel-agents: consultant cards (photo, name, intro) with a
      "See More" profile pop-up. People: Admin > Team; intro text: Admin > Pages > Meet Our Team. --}}
 @extends('layouts.inner', ['sidebar' => false])
 
@@ -6,7 +6,7 @@
     <div class="text-center">
         <h1 class="text-3xl font-extrabold text-brand-blue sm:text-4xl">Travel Agents</h1>
         <p class="mt-2 text-lg text-ink-soft">Always near you</p>
-        @if(trim(strip_tags($content)) !== '' && ! str_contains($content, '[PLACEHOLDER'))<div class="gst-prose mx-auto mt-5 max-w-3xl">{!! $content !!}</div>@endif
+        @if(trim(strip_tags($content)) !== '' && ! str_contains($content, '[PLACEHOLDER'))<div class="gat-prose mx-auto mt-5 max-w-3xl">{!! $content !!}</div>@endif
     </div>
     @if($members->isNotEmpty())
         <div x-data="{ open: null }" @keydown.escape.window="open = null" x-effect="document.body.classList.toggle('overflow-hidden', open !== null)">
@@ -43,7 +43,7 @@
                         <div class="p-6 sm:p-8">
                             <h3 id="member-{{ $m->id }}-name" class="text-2xl font-bold text-brand-blue sm:text-3xl">{{ $fullName }}</h3>
                             @if($m->role)<p class="mt-1 text-xs font-bold uppercase tracking-[0.16em] text-ink-soft">{{ $m->role }}</p>@endif
-                            <div class="gst-prose mt-5 text-[0.95rem]">
+                            <div class="gat-prose mt-5 text-[0.95rem]">
                                 @if($profile !== '' && str_contains($profile, '<')){!! \App\Support\Html::clean($profile) !!}
                                 @else @foreach(preg_split('/\R{2,}/', trim(($profile ?: (string) $m->bio))) as $para)@if($para !== '')<p>{{ $para }}</p>@endif @endforeach @endif
                             </div>

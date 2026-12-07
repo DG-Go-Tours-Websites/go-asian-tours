@@ -1,4 +1,4 @@
-{{-- Package card in the goscottishtours.com home-carousel style: photo with a review badge, navy body, "From $was" + price + "% OFF",
+{{-- Package card in the goasiantours.com home-carousel style: photo with a review badge, navy body, "From $was" + price + "% OFF",
      PACKAGE INCLUSIONS (the tour type's list, saltire bullets), GET A QUOTE / MORE INFO. --}}
 @props(['package'])
 @php

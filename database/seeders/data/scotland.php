@@ -1,7 +1,7 @@
 <?php
 
 /*
- * Go Scottish Tours starter catalogue, used by CatalogSeeder. Places and travel facts are real and general; every
+ * Go Asian Tours starter catalogue, used by CatalogSeeder. Places and travel facts are real and general; every
  * package is a SAMPLE (is_sample = true): prices, hotels, inclusions and pace are placeholders to confirm in
  * Admin > Packages (listed in docs/reference/CONTENT_TO_CONFIRM.md). Images are seed-image stems
  * (database/seed-images/{stem}.jpg, credited in credits.json).

@@ -195,7 +195,7 @@ class PackageController extends AdminController
                 ->map(fn ($h) => ['title' => trim($h['title']), 'text' => trim((string) ($h['text'] ?? '')), 'image' => ($h['image'] ?? null) ?: null])->values()->all(),
             'inclusions' => $this->lines($data['inclusions'] ?? ''),
             'exclusions' => $this->lines($data['exclusions'] ?? ''),
-            // day photos (copied from goscottishtours.com) are not edited in the form: keep them when the day keeps its title
+            // day photos (copied from goasiantours.com) are not edited in the form: keep them when the day keeps its title
             'itinerary' => collect($data['itinerary'] ?? [])->filter(fn ($d) => filled($d['title'] ?? null))
                 ->map(fn ($d) => array_filter(['title' => $d['title'], 'body' => $d['body'] ?? '',
                     'images' => collect($package->itinerary ?? [])->firstWhere('title', $d['title'])['images'] ?? null], fn ($v) => $v !== null))->values()->all(),

@@ -1,10 +1,10 @@
 <?php
 
-// Copied from https://goscottishtours.com/selfdrive/ (2026-11-30). Text as written on the source; images are source uploads
+// Copied from https://goasiantours.com/selfdrive/ (2026-11-30). Text as written on the source; images are source uploads
 // ("src:" paths, imported by `php artisan source:import`). Section types: see resources/views/landing/sections/*.
 return [
     'title' => 'Self Drive Tours of Scotland',
-    'seo_title' => 'Self-Drive Tours of Scotland | Go Scottish Tours',
+    'seo_title' => 'Self-Drive Tours of Scotland | Go Asian Tours',
     'meta_description' => 'A fully planned self-drive through Scotland’s most iconic routes. Hotels booked. Car ready. Route mapped. You just drive, discover, and enjoy.',
     'sections' => [
         ['type' => 'hero', 'image' => 'src:2026/06/hero-image-46-scaled.webp', 'eyebrow' => 'Scotland · Explore Scotland',
@@ -35,7 +35,7 @@ return [
                 'Insider route guide — printed booklet plus digital maps with the stops locals love.'],
             'after' => [['Help When You Need It', 'A support line direct to our Edinburgh team — for restaurant recommendations, last-minute changes, or whatever Scotland throws at you along the way.']],
             'button' => 'Get Your Exclusive Deal Now!'],
-        ['type' => 'compare', 'image' => 'src:2026/05/small-group-hero-scaled-1.webp', 'eyebrow' => 'The Self-Drive Advantage', 'title' => 'Why Travelers Choose', 'accent' => 'Go Scottish Tours',
+        ['type' => 'compare', 'image' => 'src:2026/05/small-group-hero-scaled-1.webp', 'eyebrow' => 'The Self-Drive Advantage', 'title' => 'Why Travelers Choose', 'accent' => 'Go Asian Tours',
             'text' => 'The freedom of the open road, with none of the planning headaches. We map your route, book your stays, and hand you the keys—so you simply drive, explore, and discover Scotland at your own pace.',
             'us' => [['Total Freedom, Zero Planning', 'Your route mapped out in full, so you just drive and explore'], ['Handpicked Stays & Car', 'Quality hotels and the right vehicle, all booked and read'],
                 ['Expert Route Guides', 'Turn-by-turn itineraries plus local tips on hidden gems and best stops'], ['Transparent Pricing', 'One clear price, no hidden fees, total peace of mind']],

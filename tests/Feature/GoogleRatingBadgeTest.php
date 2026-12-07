@@ -24,7 +24,7 @@ class GoogleRatingBadgeTest extends TestCase
 
     public function test_the_badge_shows_only_when_switched_on_with_a_rating(): void
     {
-        // default: the rating goscottishtours.com shows from its Google profile (4.9, 207+ reviews)
+        // default: the rating goasiantours.com shows from its Google profile (4.9, 207+ reviews)
         $this->get('/')->assertOk()->assertSee('Excellent Rated')->assertSee('207+ verified reviews');
 
         Setting::put('google_rating_enabled', '0'); Setting::flush();   // switched off: hidden everywhere

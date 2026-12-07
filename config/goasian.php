@@ -2,7 +2,7 @@
 
 /*
 |--------------------------------------------------------------------------
-| Go Scottish Tours: brand-level configuration
+| Go Asian Tours: brand-level configuration
 |--------------------------------------------------------------------------
 | Anything an editor should change lives in the `settings` table (Admin >
 | Site settings). The values below are the defaults used until it is set.
@@ -42,19 +42,19 @@ return [
 
     // Default site settings (override in admin).
     'defaults' => [
-        'brand_name' => 'Go Scottish Tours',
-        'company_name' => 'Go Scottish Tours',   // [CONFIRM: legal company name] (Admin > Site settings)
+        'brand_name' => 'Go Asian Tours',
+        'company_name' => 'Go Asian Tours',   // [CONFIRM: legal company name] (Admin > Site settings)
         'tagline' => 'Castles, glens and islands, planned for you',
-        'phone' => '+18662177652',          // from goscottishtours.com
+        'phone' => '+18662177652',          // from goasiantours.com
         'phone_display' => '+1 866-217-7652',
-        'email' => 'info@goscottishtours.com',
+        'email' => 'info@goasiantours.com',
         'address' => 'Kilroys House, Patrick Street, Mullingar, Co. Westmeath, N91 N6CW',
         'facebook_url' => '',
         'instagram_url' => '',
         'youtube_url' => '',
         'notification_emails' => '',
         'gtm_id' => '',
-        'google_rating_enabled' => '1',   // ON with the rating goscottishtours.com shows from its Google Business Profile (4.9, 207+ reviews, 2026-11-30): [CONFIRM] keep it current
+        'google_rating_enabled' => '1',   // ON with the rating goasiantours.com shows from its Google Business Profile (4.9, 207+ reviews, 2026-11-30): [CONFIRM] keep it current
         'google_rating' => '4.9',
         'google_reviews_count' => '207',
         'google_reviews_url' => '',
@@ -62,7 +62,7 @@ return [
         'recaptcha_secret_key' => '',
         'modal_discount_percent' => '',
         'footer_text' => 'Tailor-made Scotland vacations for US travelers. Choose a self-drive, chauffeur-driven or small-group coach tour of Edinburgh, the Highlands and the islands, planned around your dates, group and budget. Get a free, no-obligation quote in under a minute.',
-        'default_meta_title' => 'Go Scottish Tours | Self Drive, Chauffeur and Coach Tours of Scotland',
+        'default_meta_title' => 'Go Asian Tours | Self Drive, Chauffeur and Coach Tours of Scotland',
         'default_meta_description' => 'Self drive, chauffeur driven and coach tours of Edinburgh, the Isle of Skye, Loch Ness, Glen Coe and St Andrews. Get a free quote in 30 seconds.',
         'default_og_image' => '',
         'logo' => '',

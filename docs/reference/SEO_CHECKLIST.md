@@ -8,7 +8,7 @@
 - Images: WebP, `srcset`, width/height set (no layout shift), lazy below the fold, hero preloaded, alt text mandatory in admin. Fonts self-hosted, `font-display: swap`, preloaded. About 30 KB gzipped JS and 15 KB CSS (brotli) on public pages. reCAPTCHA loads only when a form is used.
 - Security headers, HTTPS HSTS header when served over HTTPS, `.htaccess` compression and long caching for `/build`.
 
-## Lighthouse (Go Scottish Tours, first run 2026-11-30, Lighthouse 12, Chrome headless)
+## Lighthouse (Go Asian Tours, first run 2026-11-30, Lighthouse 12, Chrome headless)
 **Nothing below 90.** Local copy behind `scripts/lighthouse-proxy.mjs`, seeded with the 37 Commons photos.
 
 | Page | Size | Perf | A11y | Best practices | SEO | LCP |
@@ -31,7 +31,7 @@ MySQL must be running (XAMPP) for the local copy to render. Run each mobile test
 **What was fixed (everything that scored under 90 or lost points):**
 - Accessibility (home 96): the "Itineraries" and counter blocks were `<dl>`s with the `<dd>` before the `<dt>`. Now `<dt>` then `<dd>`, shown value-over-label with `flex-col-reverse`.
 - SEO (home 92): 21 "More info" links had no descriptive text. They now read "Explore Self Drive" (tour types) and "View details" (packages).
-- Header logo link: `aria-label` ("Go Scottish Tours home") did not contain the visible text; it is now the plain brand name.
+- Header logo link: `aria-label` ("Go Asian Tours home") did not contain the visible text; it is now the plain brand name.
 - Signature cards: image `sizes` match the new mobile carousel width.
 - Package page: preload for the first gallery photo.
 - Gotcha found on the way: do **not** put `sr-only` (absolutely positioned) text inside the home page carousels. It made Chrome report an off-screen card photo as the LCP element and the mobile score fell to 61-88. Use visible descriptive text or `aria-label` for names instead (but Lighthouse `link-text` only reads visible text).
@@ -41,7 +41,7 @@ MySQL must be running (XAMPP) for the local copy to render. Run each mobile test
 ## Before launch
 - [ ] Replace every `[CONFIRM: ...]`, SAMPLE and PLACEHOLDER item (CONTENT_TO_CONFIRM.md).
 - [ ] Real **reCAPTCHA keys** (domain registered), test keys removed.
-- [ ] Legal company name confirmed (default "Go Scottish Tours"; it appears in the consent text).
+- [ ] Legal company name confirmed (default "Go Asian Tours"; it appears in the consent text).
 - [ ] Terms and Privacy **reviewed by a lawyer**; bump the terms version.
 - [ ] Phone/email/address set; notification emails set and a real enquiry email received.
 - [ ] GTM ID set; conversion fires once on `/thank-you` (Tag Assistant). GHL: `ghl:setup`, `ghl:test`, one live enquiry appears with UTMs.

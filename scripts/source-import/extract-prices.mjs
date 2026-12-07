@@ -1,4 +1,4 @@
-// Read "TITLE (N Days) From $WAS $NOW" cards from saved goscottishtours.com pages and add price_was / price_from to packages.json.
+// Read "TITLE (N Days) From $WAS $NOW" cards from saved goasiantours.com pages and add price_was / price_from to packages.json.
 // Usage: node scripts/source-import/extract-prices.mjs <packages.json> <page1.html> [page2.html ...]
 import { readFileSync, writeFileSync } from 'node:fs';
 const [pkgFile, ...pages] = process.argv.slice(2);

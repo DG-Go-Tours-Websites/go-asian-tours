@@ -2,7 +2,7 @@
 
 @section('content')
 @php $base = trim(preg_replace('/\s+tours$/i', '', $type->name)); @endphp
-@include('partials.gst.survey-hero', [
+@include('partials.gat.survey-hero', [
     'image' => $type->image, 'eyebrow' => null, 'title' => $base, 'accent' => 'Tours of Scotland', 'titleAfter' => null,
     'text' => e((string) $type->summary), 'trust' => null, 'h1' => true,
 ])

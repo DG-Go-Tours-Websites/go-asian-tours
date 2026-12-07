@@ -74,14 +74,14 @@ class GhlIntegrationTest extends TestCase
         $this->assertSame('m', $v['utm_device']);
         $this->assertSame('777', $v['utm_adcreative']);
         $this->assertSame('1t2', $v['utm_adposition']);
-        $this->assertSame(config('goscottish.form_names')['hero_quiz'].' (/packages/mosel-valley)', $v['form_source']);
+        $this->assertSame(config('goasian.form_names')['hero_quiz'].' (/packages/mosel-valley)', $v['form_source']);
         $this->assertArrayHasKey('utm_device', GhlFields::all());
         $this->assertArrayHasKey('form_source', GhlFields::all());
     }
 
     public function test_google_ads_value_track_parameters_are_captured_into_the_tracking_cookie(): void
     {
-        $this->assertContains('utm_device', config('goscottish.tracking_keys'));
+        $this->assertContains('utm_device', config('goasian.tracking_keys'));
         $response = $this->get('/?utm_source=google&utm_device=m&utm_adcreative=123&utm_adposition=1t1');
         $touch = json_decode(\Illuminate\Support\Facades\Cookie::getQueuedCookies()[0]->getValue() ?? '', true) ?: [];
         $this->assertSame('m', $touch['utm_device'] ?? null);
@@ -109,13 +109,13 @@ class GhlIntegrationTest extends TestCase
         $this->assertSame('bing', $values['UTM Source Last']);          // latest touch kept separately
         $this->assertSame('GCLID-1', $values['GCLID First']);
         $this->assertSame('GCLID-2', $values['GCLID Last']);
-        $this->assertSame(config('goscottish.form_names')[$form], $values[GhlFields::FORM_NAME]);
+        $this->assertSame(config('goasian.form_names')[$form], $values[GhlFields::FORM_NAME]);
         $this->assertSame('Yes', $values[GhlFields::CONSENT_GIVEN]);
         $this->assertSame('v1', $values[GhlFields::CONSENT_VERSION]);
         $this->assertSame('Cochem', $values['Quiz: Destination']);
         $this->assertStringContainsString('budget: $2K per person', $values[GhlFields::QUIZ_FULL]);
         $this->assertSame('Mosel Valley', $values[GhlFields::PACKAGE]);
-        $this->assertContains(config('goscottish.form_names')[$form], (new GhlPayloadBuilder())->tags($this->enquiry($form)));
+        $this->assertContains(config('goasian.form_names')[$form], (new GhlPayloadBuilder())->tags($this->enquiry($form)));
     }
 
     public static function forms(): array

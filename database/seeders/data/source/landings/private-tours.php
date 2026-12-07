@@ -1,9 +1,9 @@
 <?php
 
-// Copied from https://goscottishtours.com/private-tours/ (2026-11-30). See selfdrive.php for the format.
+// Copied from https://goasiantours.com/private-tours/ (2026-11-30). See selfdrive.php for the format.
 return [
     'title' => 'Private Tours of Scotland',
-    'seo_title' => 'Private & Bespoke Scotland Vacations | Go Scottish Tours',
+    'seo_title' => 'Private & Bespoke Scotland Vacations | Go Asian Tours',
     'meta_description' => 'Explore Scotland on your terms with a dedicated local guide and custom itineraries. No compromises—just your own private adventure.',
     'sections' => [
         ['type' => 'hero', 'image' => 'src:2026/06/hero-image-48-scaled.webp', 'eyebrow' => 'Scotland · Your Next Adventure Awaits',
@@ -45,7 +45,7 @@ return [
                 'Meaningful local experiences — Whisky tastings, Highland drives, historic castles, and hidden gems.'],
             'after' => [['Stress-free from start to finish', 'We take care of the details before you arrive — from accommodations and sightseeing to restaurant recommendations, local guides, and seamless day-to-day planning — so you can simply enjoy Scotland at your own pace.']],
             'button' => 'Experience Scotland Your Way'],
-        ['type' => 'compare', 'image' => 'src:2026/05/small-group-hero-scaled-1.webp', 'eyebrow' => 'The Private Tour Advantage', 'title' => 'Why Travelers Choose', 'accent' => 'Go Scottish Tours',
+        ['type' => 'compare', 'image' => 'src:2026/05/small-group-hero-scaled-1.webp', 'eyebrow' => 'The Private Tour Advantage', 'title' => 'Why Travelers Choose', 'accent' => 'Go Asian Tours',
             'text' => 'Your Scotland, designed entirely around you. Your own private guide, your own pace, your own itinerary—no fixed schedules, no other travelers, just an experience shaped completely to you.',
             'us' => [['Designed Around You', 'Every detail built from a blank page to match your interests and pace'], ['Your Private Guide', 'A born-and-raised Scottish driver-guide dedicated to your party alone'],
                 ['Exclusive Access', 'Private estates, after-hours visits, and doors closed to the public'], ['Transparent Pricing', 'One clear price, no hidden fees, total peace of mind']],

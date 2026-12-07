@@ -1,7 +1,7 @@
 {{-- Three photo cards ("Three unforgettable self-drive journeys", "Choose your travel style" ...). A carousel on phones. --}}
 <section class="bg-brand-sky-light py-16 lg:py-24" aria-labelledby="jr-{{ $n }}">
     <div class="container-x">
-        @include('partials.gst.heading', ['id' => "jr-$n", 'eyebrow' => $s['eyebrow'] ?? null, 'title' => $s['title'] ?? '', 'accent' => $s['accent'] ?? null, 'text' => $s['text'] ?? null])
+        @include('partials.gat.heading', ['id' => "jr-$n", 'eyebrow' => $s['eyebrow'] ?? null, 'title' => $s['title'] ?? '', 'accent' => $s['accent'] ?? null, 'text' => $s['text'] ?? null])
         <div data-carousel="md" class="-mx-4 mt-12 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:mx-auto md:grid md:max-w-6xl md:grid-cols-3 md:gap-5 md:overflow-visible md:px-0 md:pb-0">
             @foreach($s['items'] ?? [] as $it)
                 <article class="flex w-[85%] shrink-0 snap-center flex-col overflow-hidden rounded-lg bg-white shadow-lg md:w-auto">

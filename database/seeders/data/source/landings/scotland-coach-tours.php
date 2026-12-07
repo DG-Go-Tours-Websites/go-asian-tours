@@ -1,10 +1,10 @@
 <?php
 
-// Copied from https://goscottishtours.com/scotland-coach-tours/ (2026-11-30). See selfdrive.php for the format.
+// Copied from https://goasiantours.com/scotland-coach-tours/ (2026-11-30). See selfdrive.php for the format.
 // The source lists some self-drive itineraries in its coach grid; kept as on the source.
 return [
     'title' => 'Scotland Coach Tours',
-    'seo_title' => 'Scotland Coach Tours | Go Scottish Tours',
+    'seo_title' => 'Scotland Coach Tours | Go Asian Tours',
     'meta_description' => 'Fully guided coach tours through Scotland’s most iconic destinations. Expert guides, comfortable accommodations and all transportation included.',
     'sections' => [
         ['type' => 'hero', 'image' => 'src:2026/06/hero-image-57-scaled.webp', 'eyebrow' => 'Scotland · Your Next Adventure Awaits',
@@ -35,7 +35,7 @@ return [
                 'Expert Scottish driver-guides — entertaining commentary on every leg of the journey.'],
             'after' => [['Lowest Price in Our Range', 'Enjoy Scotland’s top destinations, guided experiences, transportation, and quality accommodations — all in one seamless journey at exceptional value.']],
             'button' => 'Get Your Exclusive Deal Now!'],
-        ['type' => 'compare', 'image' => 'src:2026/05/small-group-hero-scaled-1.webp', 'eyebrow' => 'The Coach Tour Advantage', 'title' => 'Why Travelers Choose', 'accent' => 'Go Scottish Tours',
+        ['type' => 'compare', 'image' => 'src:2026/05/small-group-hero-scaled-1.webp', 'eyebrow' => 'The Coach Tour Advantage', 'title' => 'Why Travelers Choose', 'accent' => 'Go Asian Tours',
             'text' => 'All the highlights, none of the hassle. Settle into a comfortable coach with an expert guide who handles every detail—transport, handpicked stays, and the stories behind every stop—so you simply relax and see the best of Scotland.',
             'us' => [['Expert-Led Every Step', 'A born-and-raised Scottish guide bringing every stop to life'], ['All the Highlights', 'Scotland’s iconic castles, lochs, and landscapes on one seamless route'],
                 ['Sit Back & Relax', 'Comfortable coach travel with everything planned—just pack and go'], ['Great Value, One Price', 'Transport, stays, and guiding included, with no hidden fees']],

@@ -1,9 +1,9 @@
 <?php
 
-// Copied from https://goscottishtours.com/scotland-and-ireland-tours/ (2026-11-30). See selfdrive.php for the format.
+// Copied from https://goasiantours.com/scotland-and-ireland-tours/ (2026-11-30). See selfdrive.php for the format.
 return [
     'title' => 'Scotland and Ireland Tours',
-    'seo_title' => 'Scotland & Ireland Coach Tours | Go Scottish Tours',
+    'seo_title' => 'Scotland & Ireland Coach Tours | Go Asian Tours',
     'meta_description' => 'Fully guided coach tours through the most iconic destinations of Scotland and Ireland. Expert guides, comfortable accommodations and all transportation included.',
     'sections' => [
         ['type' => 'hero', 'image' => 'src:2026/06/hero-image-56-scaled.webp', 'eyebrow' => 'Scotland & Ireland Coach Tours',

@@ -10,13 +10,13 @@ use Symfony\Component\HttpFoundation\Response;
 /**
  * Stores first-touch and last-touch attribution (UTMs, click ids, referrer,
  * landing page) in cookies for 30 days so every enquiry can carry them.
- *   gst_ft: first touch, written once.   gst_lt: latest touch, overwritten.
+ *   gat_ft: first touch, written once.   gat_lt: latest touch, overwritten.
  */
 class CaptureTracking
 {
-    public const FIRST = 'gst_ft';
+    public const FIRST = 'gat_ft';
 
-    public const LAST = 'gst_lt';
+    public const LAST = 'gat_lt';
 
     public function handle(Request $request, Closure $next): Response
     {
@@ -27,7 +27,7 @@ class CaptureTracking
         }
 
         $params = [];
-        foreach (config('goscottish.tracking_keys') as $key) {
+        foreach (config('goasian.tracking_keys') as $key) {
             $value = $request->query($key);
             if (is_string($value) && $value !== '') {
                 $params[$key] = mb_substr(strip_tags($value), 0, 255);
@@ -47,7 +47,7 @@ class CaptureTracking
             ];
         }
 
-        $minutes = (int) config('goscottish.tracking_days') * 1440;
+        $minutes = (int) config('goasian.tracking_days') * 1440;
 
         if (! $request->cookie(self::FIRST)) {
             $first = $touch ?? ['referrer' => null, 'landing_page' => mb_substr($request->fullUrl(), 0, 500), 'captured_at' => now()->toIso8601String()];

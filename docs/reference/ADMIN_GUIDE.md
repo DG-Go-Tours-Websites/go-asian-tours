@@ -1,6 +1,6 @@
 # Admin guide (for non-developers)
 
-Log in at **/admin** (for example `https://goscottishtours.com/admin`) with the email and password you were given. Five wrong attempts in a minute locks the login for a minute. Search engines are told never to list the admin.
+Log in at **/admin** (for example `https://goasiantours.com/admin`) with the email and password you were given. Five wrong attempts in a minute locks the login for a minute. Search engines are told never to list the admin.
 
 Dangerous buttons (delete) ask you to **click twice**.
 

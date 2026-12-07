@@ -18,10 +18,10 @@ class AppServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
-        // Enquiry forms: per-IP limits (minute and hour). Tune in config/goscottish.php.
+        // Enquiry forms: per-IP limits (minute and hour). Tune in config/goasian.php.
         RateLimiter::for('enquiries', fn (Request $request) => [
-            Limit::perMinute((int) config('goscottish.rate_limit_per_minute'))->by($request->ip()),
-            Limit::perHour((int) config('goscottish.rate_limit_per_hour'))->by($request->ip()),
+            Limit::perMinute((int) config('goasian.rate_limit_per_minute'))->by($request->ip()),
+            Limit::perHour((int) config('goasian.rate_limit_per_hour'))->by($request->ip()),
         ]);
 
         // Admin login: 5 attempts per minute per email+IP.

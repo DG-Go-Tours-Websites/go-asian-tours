@@ -1,31 +1,31 @@
 @php
-    // Header copied from goscottishtours.com (2026-11-30): transparent top bar (email, phone, "Get $1,000 off", Start Your Adventure)
+    // Header copied from goasiantours.com (2026-11-30): transparent top bar (email, phone, "Get $1,000 off", Start Your Adventure)
     // + logo and menu (Home, Self Drive, Chauffeur Driven, Coach Tours, About) with pale-blue mega menus of photo cards.
     $m = fn (string $stem) => \App\Models\Media::byStem($stem)?->path;
     $menus = [
         'self' => ['Self Drive', route('tours.show', 'self-drive'), [
-            ['Scotland Tours', route('tours.show', 'self-drive'), 'gst-mega-scotland', 'Experience the best of Scotland with expertly curated tours showcasing its castles, lochs, Highlands, and vibrant cities — all designed for effortless, memorable travel.'],
-            ['England Tours', url('/england'), 'gst-mega-england', 'Discover England’s timeless charm with curated tours through historic cities, royal landmarks, and picturesque countryside — crafted for comfort, culture, and unforgettable experiences.'],
-            ['Wales Tours', url('/wales'), 'gst-mega-wales', 'Explore Wales with immersive tours through its rugged coastlines, ancient castles, and charming villages — blending breathtaking scenery with rich Celtic heritage.'],
+            ['Scotland Tours', route('tours.show', 'self-drive'), 'gat-mega-scotland', 'Experience the best of Scotland with expertly curated tours showcasing its castles, lochs, Highlands, and vibrant cities — all designed for effortless, memorable travel.'],
+            ['England Tours', url('/england'), 'gat-mega-england', 'Discover England’s timeless charm with curated tours through historic cities, royal landmarks, and picturesque countryside — crafted for comfort, culture, and unforgettable experiences.'],
+            ['Wales Tours', url('/wales'), 'gat-mega-wales', 'Explore Wales with immersive tours through its rugged coastlines, ancient castles, and charming villages — blending breathtaking scenery with rich Celtic heritage.'],
         ]],
         'chauffeur' => ['Chauffeur Driven', route('tours.show', 'chauffeur-driven'), [
-            ['Scotland Tours', route('tours.show', 'chauffeur-driven'), 'gst-mega-ch-scotland', 'Experience the best of Scotland with expertly curated tours showcasing its castles, lochs, Highlands, and vibrant cities — all designed for effortless, memorable travel.'],
-            ['England Tours', url('/england-chauffeur-driven'), 'gst-mega-ch-england', 'Discover England’s timeless charm with curated tours through historic cities, royal landmarks, and picturesque countryside — crafted for comfort, culture, and unforgettable experiences.'],
-            ['Wales Tours', url('/wales-chauffeur-driven'), 'gst-mega-ch-wales', 'Explore Wales with immersive tours through its rugged coastlines, ancient castles, and charming villages — blending breathtaking scenery with rich Celtic heritage.'],
-            ['Private Escorted Tours', url('/private-escorted'), 'gst-mega-terms', 'Travel with your own private guide and driver, with every day planned around your group.'],
+            ['Scotland Tours', route('tours.show', 'chauffeur-driven'), 'gat-mega-ch-scotland', 'Experience the best of Scotland with expertly curated tours showcasing its castles, lochs, Highlands, and vibrant cities — all designed for effortless, memorable travel.'],
+            ['England Tours', url('/england-chauffeur-driven'), 'gat-mega-ch-england', 'Discover England’s timeless charm with curated tours through historic cities, royal landmarks, and picturesque countryside — crafted for comfort, culture, and unforgettable experiences.'],
+            ['Wales Tours', url('/wales-chauffeur-driven'), 'gat-mega-ch-wales', 'Explore Wales with immersive tours through its rugged coastlines, ancient castles, and charming villages — blending breathtaking scenery with rich Celtic heritage.'],
+            ['Private Escorted Tours', url('/private-escorted'), 'gat-mega-terms', 'Travel with your own private guide and driver, with every day planned around your group.'],
         ]],
         'coach' => ['Coach Tours', route('tours.show', 'coach-tours'), [
-            ['Scotland and Ireland Tours', url('/scotland-and-ireland-tours'), 'gst-mega-edinburgh', 'Combine the highlights of Scotland and Ireland on one guided coach journey.'],
-            ['Scotland Tours', url('/scotland-coach-tours'), 'gst-mega-inveraray', 'Coach tours in Scotland: guided small-group journeys through the Highlands, islands and cities.'],
+            ['Scotland and Ireland Tours', url('/scotland-and-ireland-tours'), 'gat-mega-edinburgh', 'Combine the highlights of Scotland and Ireland on one guided coach journey.'],
+            ['Scotland Tours', url('/scotland-coach-tours'), 'gat-mega-inveraray', 'Coach tours in Scotland: guided small-group journeys through the Highlands, islands and cities.'],
         ]],
         'about' => ['About', route('about'), [
-            ['About Us', route('about'), 'gst-mega-edinburgh', 'Welcome to GoScottishTours, your gateway to exploring Scotland’s majestic landscapes and rich heritage.'],
-            ['Meet The Team', route('team'), 'gst-mega-team', 'Meet the Scottish travel experts who’ll plan your trip.'],
-            ['Testimonial', route('testimonials'), 'gst-mega-testimonial', 'Hear from travellers who’ve experienced the magic of our tours and discovered why exploring with us is the journey of a lifetime.'],
-            ['Terms and Conditions', route('terms'), 'gst-mega-terms', 'Read our Terms and Conditions to understand the guidelines, policies, and important information for booking and travelling with us.'],
+            ['About Us', route('about'), 'gat-mega-edinburgh', 'Welcome to GoAsianTours, your gateway to exploring Scotland’s majestic landscapes and rich heritage.'],
+            ['Meet The Team', route('team'), 'gat-mega-team', 'Meet the Scottish travel experts who’ll plan your trip.'],
+            ['Testimonial', route('testimonials'), 'gat-mega-testimonial', 'Hear from travellers who’ve experienced the magic of our tours and discovered why exploring with us is the journey of a lifetime.'],
+            ['Terms and Conditions', route('terms'), 'gat-mega-terms', 'Read our Terms and Conditions to understand the guidelines, policies, and important information for booking and travelling with us.'],
         ]],
     ];
-    // Coach Tours menu: link list beside the cards, as on goscottishtours.com (labels as written there; slug => label).
+    // Coach Tours menu: link list beside the cards, as on goasiantours.com (labels as written there; slug => label).
     $coachBox = ['Explore More of Scotland with Our Exclusive Tours!', [
         'the-emerald-highland-experience' => 'The Emerald & Highland Experience',
         'signature-scotland-at-leisure-self-drive' => 'Signature Scotland at Leisure (14 Days)',

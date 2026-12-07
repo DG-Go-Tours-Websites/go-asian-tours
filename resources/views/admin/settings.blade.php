@@ -11,7 +11,7 @@
         <x-admin.field name="brand_name" label="Brand name" :value="$site['brand_name']" required/>
         <x-admin.field name="company_name" label="Legal company name" :value="$site['company_name']" required help="Used in the consent text next to every form, in the footer and in the legal pages. Must be the real legal entity."/>
         <x-admin.field name="tagline" label="Tagline" :value="$site['tagline']" class="sm:col-span-2"/>
-        <x-admin.field name="terms_version" label="Terms version label" :value="\App\Models\Setting::get('terms_version', config('goscottish.terms_version'))" help="Stored with every enquiry. Change it whenever the Terms, Privacy Policy or consent wording changes."/>
+        <x-admin.field name="terms_version" label="Terms version label" :value="\App\Models\Setting::get('terms_version', config('goasian.terms_version'))" help="Stored with every enquiry. Change it whenever the Terms, Privacy Policy or consent wording changes."/>
         <x-admin.field name="modal_discount_percent" label="Modal offer: save up to X%" type="number" :value="$site['modal_discount_percent']" help="Leave blank unless you have a real offer. Blank shows a neutral heading instead."/>
         <x-admin.image name="logo" label="Logo" :current="$site['logo']" :alt-required="false" class="sm:col-span-1"/>
         <x-admin.image name="favicon" label="Favicon (square works best)" :current="$site['favicon']" :alt-required="false"/>

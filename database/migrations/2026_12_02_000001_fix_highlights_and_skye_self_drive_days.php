@@ -4,7 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Support\Facades\DB;
 
 /**
- * "Scottish Highlands and Skye" (self drive) was titled "(8 Days)" on goscottishtours.com while its itinerary
+ * "Scottish Highlands and Skye" (self drive) was titled "(8 Days)" on goasiantours.com while its itinerary
  * has 10 days. Owner asked to correct it (2026-12-02): 10 days, 9 nights.
  */
 return new class extends Migration

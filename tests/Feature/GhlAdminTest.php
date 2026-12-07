@@ -83,10 +83,10 @@ class GhlAdminTest extends TestCase
                 ->push(['customFields' => []])         // test: none exist
                 ->push(['customFields' => []])         // setup: list
                 ->push(['customField' => ['id' => 'x']]), // setup: create (repeated below)
-            '*/locations/ve9EPM428h8vShlRW1KT' => Http::response(['location' => ['name' => 'Go Scottish Sub-account']]),
+            '*/locations/ve9EPM428h8vShlRW1KT' => Http::response(['location' => ['name' => 'Go Asian Sub-account']]),
         ]);
 
-        $this->post('/admin/gohighlevel/test')->assertSessionHas('ghl_messages', fn ($m) => str_contains(implode(' ', $m), 'Go Scottish Sub-account') && str_contains(implode(' ', $m), (string) count(GhlFields::all())));
+        $this->post('/admin/gohighlevel/test')->assertSessionHas('ghl_messages', fn ($m) => str_contains(implode(' ', $m), 'Go Asian Sub-account') && str_contains(implode(' ', $m), (string) count(GhlFields::all())));
         Http::assertSent(fn ($r) => $r->hasHeader('Authorization', 'Bearer '.self::TOKEN));
     }
 

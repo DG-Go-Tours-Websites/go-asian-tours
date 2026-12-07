@@ -86,7 +86,7 @@
                       :x-value="$modal ? '$store.modal.prefill' : null"/>
     @endif
 
-    {{-- Required consent: unticked by default. Wording is fixed in config/goscottish.php --}}
+    {{-- Required consent: unticked by default. Wording is fixed in config/goasian.php --}}
     <div>
         <div class="flex items-start gap-3 {{ $modal ? 'max-sm:gap-2' : '' }}">
             <input id="{{ $formId }}-consent" type="checkbox" name="consent" value="1" required class="mt-1 h-5 w-5 shrink-0 accent-brand-red"

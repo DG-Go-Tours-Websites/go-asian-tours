@@ -1,13 +1,13 @@
 # Deployment: Hostinger shared / Business web hosting (hPanel)
 
-> Not yet performed: nothing here has been run against a real Hostinger account. Hostinger options vary by plan, so check each step against your hPanel. Hosting for this site is not set up yet. Note: goscottishtours.com currently serves the existing WordPress site, so decide where this Laravel site goes (new hosting, a subdomain or a replacement of the WordPress site) before the first deploy.
+> Not yet performed: nothing here has been run against a real Hostinger account. Hostinger options vary by plan, so check each step against your hPanel. Hosting for this site is not set up yet. Note: goasiantours.com currently serves the existing WordPress site, so decide where this Laravel site goes (new hosting, a subdomain or a replacement of the WordPress site) before the first deploy.
 
-## Go Scottish Tours on Hostinger (quick path)
+## Go Asian Tours on Hostinger (quick path)
 Server: same Hostinger account as Go Germany Tours, temporary domain `molten-steelblue-moose-27.hostingersite.com`, app in `~/domains/<domain>/app`, `public_html` symlinked to `app/public` (the Hostinger default folder is kept as `public_html.hostinger-default-<date>`). Details (no passwords) in the git-ignored `.deploy.env`.
-- **First install, once:** `GST_SSH_PASSWORD=... GST_DB_PASSWORD=... bash scripts/first-deploy.sh` (clones from GitHub, writes the production `.env` on the server only, composer install, key, migrate, seed incl. the 37 photos, storage link, public_html symlink, uploads `public/build`, caches; prints a generated admin login once). Production starts with `QUEUE_CONNECTION=sync`, `MAIL_MAILER=log` and Google test reCAPTCHA keys: set real ones before ads.
-- **Every change after that:** `bash scripts/deploy.sh "message"`. It logs in with the SSH key `~/.ssh/hostinger_ed25519` (one key for the whole Hostinger account, public half added in hPanel > Advanced > SSH Access > SSH keys); set `GST_SSH_KEY` for another key file, or `GST_SSH_PASSWORD=...` to use a password instead.
-- **Content copied from goscottishtours.com** (46 packages, landing pages, inner pages, 94 posts, team, testimonials, FAQs): `deploy.sh` starts `php artisan source:import` in the background after every deploy (log: `storage/logs/source-import.log`). It only creates what is missing (admin edits survive) and holds a lock so runs never overlap. The first run on a new server downloads ~900 photos from goscottishtours.com/wp-content/uploads and encodes them, so it takes a while; the pages fill in as it goes. Re-copy a part on purpose with `php artisan source:import --only=landings --refresh` (parts: packages, landings, pages, faqs, team, testimonials, posts).
-- When the real domain is ready, change `APP_URL` in the server `.env` and `GST_URL` in `.deploy.env`.
+- **First install, once:** `GAT_SSH_PASSWORD=... GAT_DB_PASSWORD=... bash scripts/first-deploy.sh` (clones from GitHub, writes the production `.env` on the server only, composer install, key, migrate, seed incl. the 37 photos, storage link, public_html symlink, uploads `public/build`, caches; prints a generated admin login once). Production starts with `QUEUE_CONNECTION=sync`, `MAIL_MAILER=log` and Google test reCAPTCHA keys: set real ones before ads.
+- **Every change after that:** `bash scripts/deploy.sh "message"`. It logs in with the SSH key `~/.ssh/hostinger_ed25519` (one key for the whole Hostinger account, public half added in hPanel > Advanced > SSH Access > SSH keys); set `GAT_SSH_KEY` for another key file, or `GAT_SSH_PASSWORD=...` to use a password instead.
+- **Content copied from goasiantours.com** (46 packages, landing pages, inner pages, 94 posts, team, testimonials, FAQs): `deploy.sh` starts `php artisan source:import` in the background after every deploy (log: `storage/logs/source-import.log`). It only creates what is missing (admin edits survive) and holds a lock so runs never overlap. The first run on a new server downloads ~900 photos from goasiantours.com/wp-content/uploads and encodes them, so it takes a while; the pages fill in as it goes. Re-copy a part on purpose with `php artisan source:import --only=landings --refresh` (parts: packages, landings, pages, faqs, team, testimonials, posts).
+- When the real domain is ready, change `APP_URL` in the server `.env` and `GAT_URL` in `.deploy.env`.
 
 ## Before you start
 
@@ -19,7 +19,7 @@ Server: same Hostinger account as Go Germany Tours, temporary domain `molten-ste
 hPanel > Databases > MySQL Databases: create database + user, note the names (they are prefixed, e.g. `u123_ggt`).
 
 ## 2. Upload the code
-Put the whole project **outside the public web root**, e.g. `/home/uXXXX/domains/goscottishtours.com/app/`, so `.env` and `vendor` are never web-accessible.
+Put the whole project **outside the public web root**, e.g. `/home/uXXXX/domains/goasiantours.com/app/`, so `.env` and `vendor` are never web-accessible.
 Point the domain at the project's `public` folder using one of:
 - **Best**: hPanel > Websites > (domain) > Advanced > *Change document root* to `.../app/public` (if your plan offers it).
 - Otherwise: replace `public_html` with a symlink to `app/public` over SSH (`rm -r public_html && ln -s app/public public_html`).
@@ -29,10 +29,10 @@ Upload with Git (SSH `git clone`), SFTP, or a zip. Exclude `node_modules`, `.env
 
 ## 3. Production `.env` (create on the server)
 ```
-APP_NAME="Go Scottish Tours"
+APP_NAME="Go Asian Tours"
 APP_ENV=production
 APP_DEBUG=false
-APP_URL=https://goscottishtours.com
+APP_URL=https://goasiantours.com
 APP_KEY=                      # php artisan key:generate --force
 LOG_LEVEL=warning
 DB_CONNECTION=mysql
@@ -47,9 +47,9 @@ MAIL_MAILER=smtp              # Hostinger mailbox SMTP details
 MAIL_HOST=smtp.hostinger.com
 MAIL_PORT=465
 MAIL_SCHEME=smtps
-MAIL_USERNAME=noreply@goscottishtours.com
+MAIL_USERNAME=noreply@goasiantours.com
 MAIL_PASSWORD=...
-MAIL_FROM_ADDRESS=noreply@goscottishtours.com
+MAIL_FROM_ADDRESS=noreply@goasiantours.com
 RECAPTCHA_SITE_KEY=           # REAL keys from google.com/recaptcha (v2 checkbox). Remove the test keys!
 RECAPTCHA_SECRET_KEY=
 GHL_API_TOKEN=                # leave blank until ready
@@ -77,14 +77,14 @@ Admin > Site settings: legal company name, phone, email, address, notification e
 ## 6. Queue worker and scheduler (shared hosting = cron)
 Shared hosting cannot keep a worker running, so use cron (hPanel > Advanced > Cron Jobs), **every minute**:
 ```
-* * * * * cd /home/uXXXX/domains/goscottishtours.com/app && /usr/bin/php artisan queue:work --stop-when-empty --max-time=50 --tries=3 >> /dev/null 2>&1
-* * * * * cd /home/uXXXX/domains/goscottishtours.com/app && /usr/bin/php artisan schedule:run >> /dev/null 2>&1
+* * * * * cd /home/uXXXX/domains/goasiantours.com/app && /usr/bin/php artisan queue:work --stop-when-empty --max-time=50 --tries=3 >> /dev/null 2>&1
+* * * * * cd /home/uXXXX/domains/goasiantours.com/app && /usr/bin/php artisan schedule:run >> /dev/null 2>&1
 ```
 Use the PHP binary path hPanel shows for your PHP version. Enquiry emails and GHL syncs run within about a minute of the submission. The app currently defines **no scheduled tasks**, so the second line is harmless and ready for when some are added. (On a VPS use Supervisor: `php artisan queue:work --sleep=3 --tries=3`.) If the queue is not running, enquiries are still saved; only email/CRM are delayed.
 
 ## 7. After going live
 - HTTPS on (hPanel > SSL, force HTTPS). `.htaccess` already adds compression and 1-year caching for `/build` assets.
-- Submit `https://goscottishtours.com/sitemap.xml` in Google Search Console.
+- Submit `https://goasiantours.com/sitemap.xml` in Google Search Console.
 - Run the checks in SEO_CHECKLIST.md and test one real enquiry end to end (email + admin + GHL).
 - Backups: hPanel backups plus a regular MySQL dump.
 - GHL: add the token/location to `.env`, `php artisan config:cache`, `php artisan ghl:setup`, `php artisan ghl:test`.

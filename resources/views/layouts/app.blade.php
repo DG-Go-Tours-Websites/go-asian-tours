@@ -30,7 +30,7 @@
     @if($faviconMedia)
         <link rel="icon" href="{{ $faviconMedia->url(min($faviconMedia->widths)) }}" type="image/webp">
     @else
-        {{-- the goscottishtours.com favicon (saltire shield), copied 2026-11-30 --}}
+        {{-- the goasiantours.com favicon (saltire shield), copied 2026-11-30 --}}
         <link rel="icon" href="{{ asset('images/site/favicon.png') }}" type="image/png">
         <link rel="apple-touch-icon" href="{{ asset('images/site/favicon.png') }}">
     @endif

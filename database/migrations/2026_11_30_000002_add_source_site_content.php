@@ -5,7 +5,7 @@ use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
 /**
- * Schema for the pages, packages and reviews copied from goscottishtours.com (`php artisan source:import`):
+ * Schema for the pages, packages and reviews copied from goasiantours.com (`php artisan source:import`):
  * pages get a public slug and a template (landing = typed sections in data.sections, content = rich text page),
  * packages can be outside Scotland (destination optional, region), carry overnights and day photos,
  * testimonials keep their photo.

@@ -46,7 +46,7 @@
     <div class="rounded-xl bg-white p-5 shadow" x-data="{ copied: false }">
         <h2 class="text-xl">Set it up (about 3 minutes, no Google Cloud needed)</h2>
         <ol class="mt-3 list-decimal space-y-2 pl-5 text-sm text-ink-soft">
-            <li>Sign in to the Google account (your Gmail) that should own the sheet, and create a new blank <b>Google Sheet</b>. Name it, for example, "Go Scottish Tours enquiries".</li>
+            <li>Sign in to the Google account (your Gmail) that should own the sheet, and create a new blank <b>Google Sheet</b>. Name it, for example, "Go Asian Tours enquiries".</li>
             <li>In the sheet open <b>Extensions &rarr; Apps Script</b>.</li>
             <li>Delete the sample code and paste the script below. Click <b>Save</b>.</li>
             <li>Click <b>Deploy &rarr; New deployment</b>, choose the gear and <b>Web app</b>. Set <b>Execute as: Me</b> and <b>Who has access: Anyone</b>. Click <b>Deploy</b>.</li>

@@ -2,7 +2,7 @@
 
 @section('content')
 @php $heroImg = ($type?->image) ?: $types->first(fn ($t) => $t->image)?->image; @endphp
-@include('partials.gst.survey-hero', [
+@include('partials.gat.survey-hero', [
     'image' => $heroImg, 'eyebrow' => null, 'title' => 'Scotland', 'accent' => 'Tour Packages', 'titleAfter' => null,
     'text' => e('Self drive, chauffeur driven and coach tours. Filter by tour type or destination, then ask for a quote.'), 'trust' => null, 'h1' => true,
 ])

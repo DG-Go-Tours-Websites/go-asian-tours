@@ -1,4 +1,4 @@
-{{-- Package page, laid out like goscottishtours.com/package/*: survey hero, title + description, day-by-day accordion
+{{-- Package page, laid out like goasiantours.com/package/*: survey hero, title + description, day-by-day accordion
      with two photos per day, Highlights / Overnights / Package Includes tabs; sidebar with the price and quote form,
      "More reasons to choose us" and the quiz / past-customer prompts; related trips, testimonials, Contact Us Today. --}}
 @extends('layouts.inner', ['heroImage' => $package->images->first()?->path])
@@ -14,7 +14,7 @@
         <p class="mt-6 rounded-xl border-2 border-brand-gold bg-brand-sky-light p-4 font-bold">SAMPLE package: itinerary, inclusions and pricing are placeholders and will be replaced.</p>
     @endif
 
-    <div class="gst-prose mt-6 text-[1.02rem]">{!! $package->description !!}</div>
+    <div class="gat-prose mt-6 text-[1.02rem]">{!! $package->description !!}</div>
 
     @if($package->itinerary)
         <section class="mt-10" aria-labelledby="itinerary">
@@ -97,8 +97,8 @@
     @if($related->isNotEmpty())
         <section class="bg-brand-sky-light py-16" aria-labelledby="related">
             <div class="container-x">
-                @include('partials.gst.heading', ['id' => 'related', 'eyebrow' => 'Signature Journeys', 'title' => 'You may also', 'accent' => 'like these trips'])
-                <div class="mx-auto mt-10 grid max-w-6xl gap-5 sm:grid-cols-2 lg:grid-cols-3">@foreach($related as $p)<x-gst-trip-card :package="$p"/>@endforeach</div>
+                @include('partials.gat.heading', ['id' => 'related', 'eyebrow' => 'Signature Journeys', 'title' => 'You may also', 'accent' => 'like these trips'])
+                <div class="mx-auto mt-10 grid max-w-6xl gap-5 sm:grid-cols-2 lg:grid-cols-3">@foreach($related as $p)<x-gat-trip-card :package="$p"/>@endforeach</div>
             </div>
         </section>
     @endif

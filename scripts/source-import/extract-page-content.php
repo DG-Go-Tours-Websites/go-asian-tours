@@ -1,6 +1,6 @@
 <?php
 
-// Extracts the main content of goscottishtours.com pages that use the older page layout (survey hero + content column +
+// Extracts the main content of goasiantours.com pages that use the older page layout (survey hero + content column +
 // "More reasons to choose us" sidebar) into database/seeders/data/source/page-content.json.
 // Per page: hero title lines, clean body HTML (images as "src:YYYY/MM/file" placeholders, imported later), the packages
 // the page links to (in order). Also collects every testimonial card and the travel consultants (team) on the way.
@@ -8,7 +8,7 @@
 // "Contact Us Today" block, buttons, popups, header/footer.
 // Usage: php scripts/source-import/extract-page-content.php [slug ...]
 
-$base = 'https://goscottishtours.com/';
+$base = 'https://goasiantours.com/';
 $out = __DIR__.'/../../database/seeders/data/source/page-content.json';
 $slugs = array_slice($argv, 1) ?: [
     'about-us', 'contact-us', 'frequently-asked-questions', 'terms-and-conditions', 'privacy-policy', 'testimonial', 'guest-reviews-ratings',
@@ -51,7 +51,7 @@ function localHref(string $href): ?string
     if ($href === '' || str_starts_with($href, '#') || str_contains($href, 'elementor-action') || str_contains($href, 'email-protection')) {
         return null;
     }
-    $href = preg_replace('~^https?://(www\.)?goscottishtours\.com~i', '', $href);
+    $href = preg_replace('~^https?://(www\.)?goasiantours\.com~i', '', $href);
 
     return preg_match('~^(/|https?://|mailto:|tel:)~i', $href) ? $href : null;
 }
@@ -207,7 +207,7 @@ $team = [];
 foreach ($slugs as $slug) {
     $html = fetchPage($base.$slug.'/');
     $title = preg_match('~<title>(.*?)</title>~s', $html, $tm) ? $tm[1] : $slug;
-    $title = trim(html_entity_decode(preg_replace('/\s*[–|-]\s*GoScottishTours.*$/u', '', $title), ENT_QUOTES | ENT_HTML5, 'UTF-8'));
+    $title = trim(html_entity_decode(preg_replace('/\s*[–|-]\s*GoAsianTours.*$/u', '', $title), ENT_QUOTES | ENT_HTML5, 'UTF-8'));
     // libxml closes Elementor's page wrapper early on this markup, so parse only the slice between the page marker and the
     // footer (popups, used for the team bios, come after the footer and are appended).
     $start = strrpos(substr($html, 0, (int) strpos($html, 'data-elementor-type="wp-page"')), '<div');
@@ -246,7 +246,7 @@ foreach ($slugs as $slug) {
             removeAll($popXp, './/script|.//style|.//svg|.//button', $p);
             $pops[$p->getAttribute('data-elementor-id')] = blocks($p);
         }
-        preg_match_all('~<img[^>]+src="https://goscottishtours\.com/wp-content/uploads/(20\d\d/\d\d/[^"/]+\.(?:webp|jpe?g|png))"[\s\S]{0,1500}?<h2[^>]*>([^<]+)</h2>([\s\S]{0,2500}?)popup%3Aopen%26settings%3D([A-Za-z0-9%]+)"[\s\S]{0,1500}?email-protection#([0-9a-f]+)"~', $mainHtml, $cards, PREG_SET_ORDER);
+        preg_match_all('~<img[^>]+src="https://goasiantours\.com/wp-content/uploads/(20\d\d/\d\d/[^"/]+\.(?:webp|jpe?g|png))"[\s\S]{0,1500}?<h2[^>]*>([^<]+)</h2>([\s\S]{0,2500}?)popup%3Aopen%26settings%3D([A-Za-z0-9%]+)"[\s\S]{0,1500}?email-protection#([0-9a-f]+)"~', $mainHtml, $cards, PREG_SET_ORDER);
         foreach ($cards as [, $src, $name, $intro, $set, $hex]) {
             $id = json_decode(base64_decode(urldecode($set)), true)['id'] ?? null;
             $key = hexdec(substr($hex, 0, 2));   // Cloudflare email obfuscation: first byte is the XOR key

@@ -38,7 +38,7 @@ class DashboardController extends Controller
         $byDay = $period->groupBy(fn ($e) => $e->created_at->toDateString())->map->count();
         $perDay = collect(range(0, $days - 1))->mapWithKeys(fn ($i) => [$k = $from->copy()->addDays($i)->toDateString() => $byDay[$k] ?? 0]);
 
-        $statuses = config('goscottish.statuses');
+        $statuses = config('goasian.statuses');
         $pipeline = collect($statuses)->map(fn ($label, $key) => ['label' => $label, 'count' => $period->where('status', $key)->count()]);
 
         $fromAds = $period->filter(fn ($e) => $this->isGoogleAds($e))->count();

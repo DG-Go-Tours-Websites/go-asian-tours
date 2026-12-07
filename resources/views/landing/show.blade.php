@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-{{-- Landing pages copied from goscottishtours.com (tour-type pages, honeymoon, luxury, private, escorted, group, small-group,
+{{-- Landing pages copied from goasiantours.com (tour-type pages, honeymoon, luxury, private, escorted, group, small-group,
      coach sub-pages). Content lives in pages.data.sections (Admin > Pages; seeded by `php artisan source:import` from
      database/seeders/data/source/landings/*.php); one partial per section type in landing/sections. --}}
 @section('content')

@@ -1,4 +1,4 @@
-{{-- Blog post, laid out like the goscottishtours.com posts: article + "More reasons to choose us" sidebar (no photo hero),
+{{-- Blog post, laid out like the goasiantours.com posts: article + "More reasons to choose us" sidebar (no photo hero),
      then Contact Us Today. --}}
 @extends('layouts.app')
 @section('solid_header', '1')
@@ -16,11 +16,11 @@
             $t = preg_replace('/[^a-z]/', '', strtolower($post->title));
             $body = preg_replace_callback('~^\s*<h[1-3]>(.*?)</h[1-3]>~s', fn ($m) => preg_replace('/[^a-z]/', '', strtolower(strip_tags($m[1]))) === $t ? '' : $m[0], (string) $post->body);
         @endphp
-        <div class="gst-prose mt-8">{!! $body !!}</div>
+        <div class="gat-prose mt-8">{!! $body !!}</div>
         <p class="mt-10"><button type="button" class="btn btn-primary" @click="$store.modal.show()">Get Free Quote</button></p>
     </article>
-    @include('partials.gst.sidebar')
+    @include('partials.gat.sidebar')
 </div>
-@include('partials.gst.contact-today')
+@include('partials.gat.contact-today')
 @endsection
 @section('flush_footer', '1')

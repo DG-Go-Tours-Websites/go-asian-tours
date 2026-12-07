@@ -135,7 +135,7 @@
                     <td class="p-3"><a class="font-bold underline" href="{{ route('admin.enquiries.show', $e) }}">{{ $e->fullName() }}</a><span class="block text-xs text-ink-soft">{{ $e->email }}</span></td>
                     <td class="p-3">{{ $e->formLabel() }}</td>
                     <td class="p-3">{{ $e->source ?: 'direct' }}</td>
-                    <td class="p-3"><span class="rounded-full px-2.5 py-0.5 text-xs font-bold {{ $statusPill[$e->status] ?? 'bg-gray-100' }}">{{ config('goscottish.statuses')[$e->status] ?? $e->status }}</span></td>
+                    <td class="p-3"><span class="rounded-full px-2.5 py-0.5 text-xs font-bold {{ $statusPill[$e->status] ?? 'bg-gray-100' }}">{{ config('goasian.statuses')[$e->status] ?? $e->status }}</span></td>
                 </tr>
             @empty
                 <tr><td colspan="5" class="p-4 text-ink-soft">No enquiries yet.</td></tr>

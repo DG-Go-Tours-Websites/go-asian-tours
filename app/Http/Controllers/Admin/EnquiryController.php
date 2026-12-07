@@ -43,7 +43,7 @@ class EnquiryController extends Controller
     public function update(Request $request, Enquiry $enquiry)
     {
         $data = $request->validate([
-            'status' => ['required', 'in:'.implode(',', array_keys(config('goscottish.statuses')))],
+            'status' => ['required', 'in:'.implode(',', array_keys(config('goasian.statuses')))],
             'internal_notes' => ['nullable', 'string', 'max:5000'],
         ]);
         $enquiry->update($data);
@@ -94,7 +94,7 @@ class EnquiryController extends Controller
     /** form_name => label, for every form that is configured or already has enquiries. */
     private function formOptions(): array
     {
-        $forms = config('goscottish.form_names');
+        $forms = config('goasian.form_names');
         foreach (Enquiry::query()->distinct()->pluck('form_name') as $name) {
             $forms[$name] ??= $name;
         }

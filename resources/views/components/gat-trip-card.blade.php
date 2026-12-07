@@ -1,4 +1,4 @@
-{{-- Package card from the goscottishtours.com tour-type pages: photo, "Custom built itinerary", title, Google stars,
+{{-- Package card from the goasiantours.com tour-type pages: photo, "Custom built itinerary", title, Google stars,
      PACKAGE INCLUSIONS (2x2 with icons, from the tour type), price with the old "From" price crossed out, quote + more info. --}}
 @props(['package'])
 @php

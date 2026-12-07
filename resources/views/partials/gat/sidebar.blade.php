@@ -1,8 +1,8 @@
-{{-- Right-hand column of goscottishtours.com inner pages: "More reasons to choose us" box, take-the-quiz and
+{{-- Right-hand column of goasiantours.com inner pages: "More reasons to choose us" box, take-the-quiz and
      speak-to-a-past-customer prompts. Text copied from the source (2026-11-30); the claims are listed in CONTENT_TO_CONFIRM.md. --}}
 <aside class="space-y-10" aria-label="Why book with us">
     @yield('sidebar_top')
-    @include('partials.gst.reasons')
+    @include('partials.gat.reasons')
     <div>
         <h2 class="text-[0.95rem] font-extrabold uppercase leading-snug text-ink">Which way of touring Scotland best suits your personality</h2>
         <p class="mt-3 text-[0.95rem] text-ink-soft">Take our quiz and find out which suits you best!</p>

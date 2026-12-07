@@ -10,7 +10,7 @@ return new class extends Migration
 
     public function up(): void
     {
-        // Go Germany data fix: not needed on a fresh Go Scottish install.
+        // Go Germany data fix: not needed on a fresh Go Asian install.
     }
 
     public function down(): void

@@ -1,9 +1,9 @@
 <?php
 
-// Copied from https://goscottishtours.com/coach-tours/ (2026-11-30). See selfdrive.php for the format.
+// Copied from https://goasiantours.com/coach-tours/ (2026-11-30). See selfdrive.php for the format.
 return [
     'title' => 'Coach Tours of Scotland',
-    'seo_title' => 'Coach Tours of Scotland | Go Scottish Tours',
+    'seo_title' => 'Coach Tours of Scotland | Go Asian Tours',
     'meta_description' => 'Experience the best of Scotland without the stress of driving or planning. Travel in comfort, enjoy expert local insights, and explore breathtaking scenery.',
     'sections' => [
         ['type' => 'hero', 'image' => 'src:2026/06/hero-image-57-scaled.webp', 'eyebrow' => 'Scotland · Your Next Adventure Awaits',
@@ -16,9 +16,9 @@ return [
             'reasons' => true],
         ['type' => 'cards', 'eyebrow' => 'Signature Journeys', 'title' => 'Our Most-Loved', 'accent' => 'Coach Journeys', 'items' => [
             ['image' => 'src:2023/11/360_F_185677680_t7WJvGNdCX18ChK9hwiYpneNusUtvqSf.jpg', 'title' => 'Scotland Tours', 'url' => '/scotland-coach-tours',
-                'text' => 'Explore the best of Scotland on our fully escorted coach tours. From historic castles to the stunning Highlands, enjoy expert-guided journeys with hassle-free travel and breathtaking views. Experience Scotland in comfort with GoScottishTours.'],
+                'text' => 'Explore the best of Scotland on our fully escorted coach tours. From historic castles to the stunning Highlands, enjoy expert-guided journeys with hassle-free travel and breathtaking views. Experience Scotland in comfort with GoAsianTours.'],
             ['image' => 'src:2023/11/360_F_127944046_0J6one1uvlhwDuyJvcLy7lYBqRH21SZs.jpg', 'title' => 'Scotland and Ireland', 'url' => '/scotland-and-ireland-tours',
-                'text' => 'Explore the best of Scotland and Ireland on our expert-guided coach tours. Experience historic sites, breathtaking landscapes, charming villages, local culture, and seamless travel with local insights at GoScottishTours.'],
+                'text' => 'Explore the best of Scotland and Ireland on our expert-guided coach tours. Experience historic sites, breathtaking landscapes, charming villages, local culture, and seamless travel with local insights at GoAsianTours.'],
         ]],
         ['type' => 'google_reviews', 'eyebrow' => 'Coach Tour Reviews', 'title' => 'Real Travelers. Real Stories.', 'accent' => 'Real Results.'],
         ['type' => 'contact_today'],

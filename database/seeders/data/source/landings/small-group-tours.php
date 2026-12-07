@@ -1,9 +1,9 @@
 <?php
 
-// Copied from https://goscottishtours.com/small-group-tours/ (2026-11-30). See selfdrive.php for the format.
+// Copied from https://goasiantours.com/small-group-tours/ (2026-11-30). See selfdrive.php for the format.
 return [
     'title' => 'Small Group Tours in Scotland',
-    'seo_title' => 'Best Value Small Group Tours in Scotland | Go Scottish Tours',
+    'seo_title' => 'Best Value Small Group Tours in Scotland | Go Asian Tours',
     'meta_description' => 'Skip the crowds. Explore Scotland like an insider with your group. Enjoy expert local guides, remote landscapes, and genuine connection with people you love.',
     'sections' => [
         ['type' => 'hero', 'image' => 'src:2026/06/hero-image-47-scaled.webp', 'eyebrow' => 'Expert-led small-group tours • Customize your departure',
@@ -14,7 +14,7 @@ return [
             'pills' => ['214 Scottish Locations', '129+ Small-Group Travelers', '16 Personal Advisors']],
         ['type' => 'intro', 'image' => 'src:2026/05/DISCOVER-SCOTLAND-IN-SMALL-GROUPS-scaled.webp', 'eyebrow' => 'Discover Scotland in small groups',
             'title' => 'Small groups.', 'accent' => 'Bigger experiences.',
-            'paras' => ['Go Scottish Tours offers intimate small-group journeys. Less crowd, more Scotland. Explore hidden gems and iconic castles.',
+            'paras' => ['Go Asian Tours offers intimate small-group journeys. Less crowd, more Scotland. Explore hidden gems and iconic castles.',
                 'With a maximum of just 12 guests, you’ll move through the Highlands and historic cities with ease. Our locally guided journeys combine iconic castles, hidden gems, scenic backroads, and spontaneous moments that larger bus tours simply can’t offer.'],
             'checks' => [['Intimate Travel, Genuine Connection', 'Move through Scotland with your own people—no strangers, no large groups, just your curated experience with your like-minded group.'],
                 ['No Driving. No Stress.', 'We handle all planning, scheduling, and logistics. Travel in a comfortable mini-coach and simply sit back to watch the dramatic Scottish landscapes unfold.'],

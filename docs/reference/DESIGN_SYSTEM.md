@@ -5,8 +5,8 @@ Hand-built with Tailwind CSS v4. **Every brand-specific value lives in one place
 ## Tokens (`resources/css/app.css`)
 | Token | Value | Use |
 |---|---|---|
-| `--color-brand-navy` | `#072F47` loch navy (goscottishtours.com) | text, header/footer, hero overlay, dark sections |
-| `--color-brand-red` | `#CB4C46` CTA red (goscottishtours.com "Get instant quote") | primary buttons (white text 4.5:1) |
+| `--color-brand-navy` | `#072F47` loch navy (goasiantours.com) | text, header/footer, hero overlay, dark sections |
+| `--color-brand-red` | `#CB4C46` CTA red (goasiantours.com "Get instant quote") | primary buttons (white text 4.5:1) |
 | `--color-brand-gold` | `#FFB000` gold | secondary buttons, badges, accents, map outline (navy text) |
 | `--color-brand-blue` | `#046CAC` Atlantic blue | links, focus ring on fields, section rule |
 | `--color-brand-sky` / `-light` | `#E7F6FF` / `#F1FAFF` pale sky | cards' borders, chips, light panels |
@@ -55,6 +55,6 @@ Mobile first; sections use `py-16 sm:py-20`; content in `.container-x`; side gut
 1. Change the colour/font tokens in `@theme`. If you change fonts: `npm i @fontsource-variable/<font>`, update the two `@font-face` blocks and the preload list in `App\Support\Seo::fontPreloads()`.
 2. Check contrast of text-on-colour pairs (AA 4.5:1 normal, 3:1 large). Keep one dark colour for text, one strong action colour for buttons.
 3. Admin > Site settings: brand name, legal company name, logo, favicon, default SEO.
-4. Change seeders (`CatalogSeeder`, `QuizSeeder`, `ContentSeeder`, `PagesSeeder`) and `config/goscottish.php` defaults; replace `database/seed-images/` + `credits.json`, update `ImageSeeder` mapping and the destinations in the hero quiz question.
+4. Change seeders (`CatalogSeeder`, `QuizSeeder`, `ContentSeeder`, `PagesSeeder`) and `config/goasian.php` defaults; replace `database/seed-images/` + `credits.json`, update `ImageSeeder` mapping and the destinations in the hero quiz question.
 5. The `.flag-rule` under section headings (blue + red) and the decorative country map (`components/scotland-map.blade.php`, generated from Natural Earth 1:50m map units) are brand-specific: swap them for another country.
 6. Run `npm run build` and `php artisan test`.

@@ -1,11 +1,11 @@
 @extends('layouts.app')
 
-{{-- Home page copied from goscottishtours.com (design, layout and text, 2026-11-30). Sections in the source order:
+{{-- Home page copied from goasiantours.com (design, layout and text, 2026-11-30). Sections in the source order:
      hero + survey, promises, about, signature tour types, organizer discount, 3 package carousels, adventure counters,
      travel with confidence, reviews, best of Scotland photo strip, how it works, let's plan, early-bird band. --}}
 @php
     $media = fn (string $stem) => \App\Models\Media::byStem($stem);
-    $hero = $media('gst-hero') ?? \App\Models\Media::forPath($page->data['hero_image'] ?? null);
+    $hero = $media('gat-hero') ?? \App\Models\Media::forPath($page->data['hero_image'] ?? null);
     $byType = $packages->groupBy(fn ($p) => $p->tourType?->slug);
     $cardIcons = ['self-drive' => 'car', 'coach-tours' => 'bus', 'chauffeur-driven' => 'diamond'];
     $cardSub = ['self-drive' => 'Custom Built Itinerary', 'coach-tours' => 'Guided Group Tour', 'chauffeur-driven' => 'Custom Built Itinerary'];
@@ -14,7 +14,7 @@
         'coach-tours' => 'Join fellow travelers on an expertly guided journey through Scotland’s most iconic sights.',
         'chauffeur-driven' => 'Relax in luxury with a personal driver-guide for a tailored Scottish adventure.',
     ];
-    $cardImg = ['self-drive' => 'gst-type-self-drive', 'coach-tours' => 'gst-type-coach', 'chauffeur-driven' => 'gst-type-chauffeur'];
+    $cardImg = ['self-drive' => 'gat-type-self-drive', 'coach-tours' => 'gat-type-coach', 'chauffeur-driven' => 'gat-type-chauffeur'];
     $rows = [
         ['self-drive', 'Freedom & Flexibility', 'Self-Drive'],
         ['chauffeur-driven', 'Enjoy Comfort & Luxury', 'Chauffeur Driven'],
@@ -38,7 +38,7 @@
     <x-video-bg src="hero.mp4" class="absolute inset-0 -z-[15] h-full w-full object-cover"/>
     <div class="absolute inset-0 -z-10 bg-[#0b2438]/55" aria-hidden="true"></div>
     <div class="container-x max-w-6xl">
-        <p class="gst-eyebrow on-dark justify-center"><span class="dot"></span>Authentic Scotland Experiences</p>
+        <p class="gat-eyebrow on-dark justify-center"><span class="dot"></span>Authentic Scotland Experiences</p>
         <h1 id="hero-title" class="mt-3 text-[1.6rem] font-extrabold uppercase leading-[1.08] tracking-tight sm:mt-5 sm:text-5xl lg:text-[3.6rem]">
             Find the best value vacation
             <span class="mt-1 block font-normal italic"><span class="underline decoration-brand-red decoration-2 underline-offset-[0.2em]">Trip to Scotland</span></span>
@@ -76,7 +76,7 @@
 <section class="bg-brand-sky-light py-16 lg:py-24" aria-labelledby="about-title">
     <div class="container-x grid items-center gap-8 lg:grid-cols-2 lg:gap-16">
         <div class="relative aspect-[3/2] max-h-[37rem] overflow-hidden sm:aspect-[16/10] lg:mx-0 lg:aspect-square" x-data="{ s: 0 }" x-init="setInterval(() => s = (s + 1) % 3, 4500)">
-            @foreach(['gst-about-1', 'gst-about-2', 'gst-about-3'] as $n => $stem)
+            @foreach(['gat-about-1', 'gat-about-2', 'gat-about-3'] as $n => $stem)
                 @if($m = $media($stem))
                     <div class="absolute inset-0 transition-opacity duration-1000" :class="s === {{ $n }} ? 'opacity-100' : 'opacity-0'" @if($n) aria-hidden="true" @endif>
                         <x-picture :path="$m->path" sizes="(min-width: 1024px) 42rem, 100vw" class="h-full w-full object-cover"/>
@@ -85,10 +85,10 @@
             @endforeach
         </div>
         <div class="text-center lg:text-left">
-            <p class="gst-eyebrow"><span class="dot"></span>Discover Scotland</p>
-            <h2 id="about-title" class="gst-h2 mt-4">A <span class="gst-accent">Scotland trip</span><br>that's truly yours</h2>
+            <p class="gat-eyebrow"><span class="dot"></span>Discover Scotland</p>
+            <h2 id="about-title" class="gat-h2 mt-4">A <span class="gat-accent">Scotland trip</span><br>that's truly yours</h2>
             <div class="mt-6 space-y-4 text-[0.95rem] leading-relaxed text-ink-soft">
-                <p>Go Scottish Tours is a Scottish-founded travel company offering expertly planned Scotland vacation packages, including self-drive, chauffeur-driven, and coach tours.</p>
+                <p>Go Asian Tours is a Scottish-founded travel company offering expertly planned Scotland vacation packages, including self-drive, chauffeur-driven, and coach tours.</p>
                 <p>Perfect for families, couples, honeymooners, friends, and special occasions, our tours deliver a comfortable, stress-free way to explore Scotland, from historic cities and castles to the dramatic Highlands.</p>
                 <p>Created by a local Scottish team, each itinerary combines iconic highlights with authentic experiences for a seamless journey.</p>
             </div>
@@ -101,9 +101,9 @@
 <section class="saltire saltire-left-only bg-white py-16 lg:py-24" aria-labelledby="sig-title">
     <div class="container-x max-w-[1438px]">
         <div class="mx-auto max-w-3xl text-center">
-            <p class="gst-eyebrow justify-center"><span class="dot"></span>Signature Vacation</p>
-            <h2 id="sig-title" class="gst-h2 mt-4">Our most-loved <span class="gst-accent">Scotland Tours</span></h2>
-            <p class="mt-5 text-[0.95rem] leading-relaxed text-ink-soft">Choose the travel style that suits you—each carefully designed for comfort, ease, and memorable experiences. At <span class="text-ink">Go Scottish Tours</span>, we offer three incredible ways to experience the beauty of <span class="text-ink">Scotland</span>, making it easy for you and your loved ones to travel your way.</p>
+            <p class="gat-eyebrow justify-center"><span class="dot"></span>Signature Vacation</p>
+            <h2 id="sig-title" class="gat-h2 mt-4">Our most-loved <span class="gat-accent">Scotland Tours</span></h2>
+            <p class="mt-5 text-[0.95rem] leading-relaxed text-ink-soft">Choose the travel style that suits you—each carefully designed for comfort, ease, and memorable experiences. At <span class="text-ink">Go Asian Tours</span>, we offer three incredible ways to experience the beauty of <span class="text-ink">Scotland</span>, making it easy for you and your loved ones to travel your way.</p>
         </div>
         <div data-carousel="md" class="-mx-4 mt-12 flex snap-x snap-mandatory gap-5 overflow-x-auto px-4 pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:mx-auto md:grid md:max-w-none md:grid-cols-3 md:overflow-visible md:px-0">
             @foreach($tourOrder as $slug)
@@ -151,8 +151,8 @@
         <div class="container-x">
             <div class="mobile-center flex flex-wrap items-end justify-between gap-6">
                 <div>
-                    <p class="gst-eyebrow"><span class="dot"></span>{{ $eyebrow }}</p>
-                    <h2 id="row-{{ $slug }}" class="gst-h2 mt-3">{{ $label }} <span class="gst-accent">Tours Packages</span></h2>
+                    <p class="gat-eyebrow"><span class="dot"></span>{{ $eyebrow }}</p>
+                    <h2 id="row-{{ $slug }}" class="gat-h2 mt-3">{{ $label }} <span class="gat-accent">Tours Packages</span></h2>
                 </div>
                 <dl class="flex gap-10 text-center">
                     @foreach([[$list->count(), 'Itineraries', ''], [4, 'Star Hotels', ''], [100, 'Tailored', '%']] as [$v, $l, $suf])
@@ -162,7 +162,7 @@
             </div>
             <div data-carousel="all" class="mt-10 flex snap-x snap-mandatory gap-3 overflow-x-auto pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
                 @foreach($list as $p)
-                    <x-gst-package-card :package="$p" class="w-[85%] shrink-0 snap-start sm:w-[calc(50%-0.4rem)] lg:w-[calc(33.333%-0.5rem)]"/>
+                    <x-gat-package-card :package="$p" class="w-[85%] shrink-0 snap-start sm:w-[calc(50%-0.4rem)] lg:w-[calc(33.333%-0.5rem)]"/>
                 @endforeach
             </div>
         </div>
@@ -170,14 +170,14 @@
 @endforeach
 
 {{-- 9. START YOUR SCOTLAND ADVENTURE: fixed photo (lg+), dark navy overlay, glass counters --}}
-@php $adv = $media('gst-band-adventure'); @endphp
+@php $adv = $media('gat-band-adventure'); @endphp
 {{-- Fixed background (like background-attachment: fixed) from lg up: the photo is position:fixed and the section's
      clip-path clips it to the band. Phones keep a normal scrolling photo (cheaper, iOS ignores fixed backgrounds). --}}
 <section class="relative isolate overflow-hidden py-24 text-center text-white [clip-path:inset(0)]" aria-labelledby="adv-title" data-video-root>
     @if($adv)<div class="absolute inset-0 -z-20 lg:fixed" aria-hidden="true"><x-picture :path="$adv->path" alt="" hires sizes="100vw" class="h-full w-full object-cover"/></div>@endif
     <div class="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgb(11_36_56/0.62),rgb(11_36_56/0.48)_50%,rgb(11_36_56/0.62))]" aria-hidden="true"></div>
     <div class="container-x max-w-5xl">
-        <p class="gst-eyebrow on-dark justify-center"><span class="dot"></span>Scotland · Your next adventure awaits</p>
+        <p class="gat-eyebrow on-dark justify-center"><span class="dot"></span>Scotland · Your next adventure awaits</p>
         <h2 id="adv-title" class="mt-4 text-3xl font-extrabold sm:text-5xl">Start Your Scotland Adventure<span class="mt-1 block font-normal italic"><span class="underline decoration-brand-red decoration-2 underline-offset-[0.2em]">Book Your Dream Tour Today!</span></span></h2>
         <dl class="mx-auto mt-12 grid max-w-5xl grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-5">
             @foreach([[214, 'pin', 'Scottish Locations'], [149, 'car', 'Scotland Tours'], [12, 'user', 'Personal Advisors'], [7, 'clock', 'Days Support']] as [$v, $ic, $l])
@@ -196,8 +196,8 @@
     <div class="pointer-events-none absolute inset-0 mx-auto max-w-[1390px]" aria-hidden="true"><x-shield-saltire id="conf-shield" class="discount-shield-left !top-3/4"/></div>
     <div class="container-x relative grid max-w-[1278px] items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,33rem)] lg:gap-[4.5rem]">
         <div class="mobile-center">
-            <p class="gst-eyebrow"><span class="dot"></span>Travel with confidence</p>
-            <h2 id="conf-title" class="mt-4 text-[2.1rem] font-bold leading-[1.15] tracking-[-0.015em] lg:text-[3.0625rem]">Discover Scotland —<span class="block"><span class="gst-accent plain">stress-free &amp; unforgettable.</span></span></h2>
+            <p class="gat-eyebrow"><span class="dot"></span>Travel with confidence</p>
+            <h2 id="conf-title" class="mt-4 text-[2.1rem] font-bold leading-[1.15] tracking-[-0.015em] lg:text-[3.0625rem]">Discover Scotland —<span class="block"><span class="gat-accent plain">stress-free &amp; unforgettable.</span></span></h2>
             <p class="mt-5 text-lg font-medium leading-[1.55] lg:text-[1.1875rem] text-ink">Everything is taken care of, from expert local guides and comfortable transport to carefully selected accommodations and seamless daily planning. Simply relax and enjoy the journey.</p>
             <p class="mt-6 text-base font-light leading-[1.55] text-ink lg:text-[1.0625rem]">Experience Scotland’s iconic landscapes, historic castles, and hidden gems without the hassle of organizing every detail yourself.</p>
             <button type="button" class="btn-pill mt-8" @click="$store.modal.show()">Start Planning Your Scottish Adventure</button>
@@ -223,8 +223,8 @@
     <div class="container-x">
         <div class="mobile-center flex flex-wrap items-end justify-between gap-8">
             <div class="max-w-xl">
-                <p class="gst-eyebrow on-dark"><span class="dot"></span>Travellers' words</p>
-                <h2 id="reviews-title" class="gst-h2 mt-3 !text-white">Stories worth <span class="gst-accent on-dark">retelling</span>.</h2>
+                <p class="gat-eyebrow on-dark"><span class="dot"></span>Travellers' words</p>
+                <h2 id="reviews-title" class="gat-h2 mt-3 !text-white">Stories worth <span class="gat-accent on-dark">retelling</span>.</h2>
                 <p class="mt-4 font-semibold">Real words from travellers who let us shape their journey through the Highlands, the islands, and every quiet road in between.</p>
             </div>
             @if(($site['google_rating_enabled'] ?? '0') === '1' && ($site['google_rating'] ?? ''))
@@ -253,18 +253,18 @@
 {{-- 12. DISCOVER THE BEST OF SCOTLAND: photo strip --}}
 <section class="bg-white py-16 lg:py-24" aria-labelledby="places-title">
     <div class="container-x text-center">
-        <p class="gst-eyebrow justify-center"><span class="dot"></span>Begin your journey</p>
-        <h2 id="places-title" class="gst-h2 mt-4">Discover the <span class="gst-accent">Best of Scotland</span></h2>
+        <p class="gat-eyebrow justify-center"><span class="dot"></span>Begin your journey</p>
+        <h2 id="places-title" class="gat-h2 mt-4">Discover the <span class="gat-accent">Best of Scotland</span></h2>
         <p class="mx-auto mt-4 max-w-2xl text-[0.95rem] text-ink-soft">A closer look at the breathtaking landscapes, rich culture, and unforgettable moments that await on our expertly guided journeys.</p>
     </div>
-    @include('partials.gst.marquee', ['items' => collect($places)->map(fn ($p) => [$media($p[0])?->path, $p[1]])->all()])
+    @include('partials.gat.marquee', ['items' => collect($places)->map(fn ($p) => [$media($p[0])?->path, $p[1]])->all()])
 </section>
 
 {{-- 13. HOW IT WORKS --}}
 <section class="bg-[radial-gradient(at_12%_8%,rgb(4_108_172/0.32),transparent_55%),radial-gradient(at_88%_92%,rgb(203_76_70/0.16),transparent_55%),linear-gradient(#0b2438,#061a29)] py-16 text-center text-white lg:py-24" aria-labelledby="how-title">
     <div class="container-x max-w-6xl">
-        <p class="gst-eyebrow on-dark justify-center"><span class="dot"></span>How it works</p>
-        <h2 id="how-title" class="gst-h2 mt-4 !text-white">Three steps to <span class="gst-accent on-dark">your Scotland tour.</span></h2>
+        <p class="gat-eyebrow on-dark justify-center"><span class="dot"></span>How it works</p>
+        <h2 id="how-title" class="gat-h2 mt-4 !text-white">Three steps to <span class="gat-accent on-dark">your Scotland tour.</span></h2>
         <p class="mt-4 font-semibold">Enjoy a stress-free Scottish journey with every detail expertly arranged.</p>
         <ol data-carousel="md" data-carousel-light class="-mx-4 mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:mx-0 md:mt-14 md:grid md:grid-cols-3 md:gap-5 md:overflow-visible md:px-0">
             @foreach([['home', 'Get Your Free Quote', 'Share your travel preferences and receive a personalized itinerary and price within 24 hours.'],
@@ -286,21 +286,21 @@
 {{-- 14. LET'S PLAN --}}
 <section class="saltire bg-[#e7f6ff] py-16 text-center lg:py-20" aria-labelledby="plan-title">
     <div class="container-x max-w-3xl">
-        <p class="gst-eyebrow justify-center"><span class="dot"></span>Begin your journey</p>
-        <h2 id="plan-title" class="gst-h2 mt-4">Let's plan your<span class="block"><span class="gst-accent">Scotland journey.</span></span></h2>
+        <p class="gat-eyebrow justify-center"><span class="dot"></span>Begin your journey</p>
+        <h2 id="plan-title" class="gat-h2 mt-4">Let's plan your<span class="block"><span class="gat-accent">Scotland journey.</span></span></h2>
         <p class="mt-5 text-[0.95rem] text-ink">Tell us how you’d like to travel, and our Scotland specialists will create an unforgettable journey tailored to your interests, pace, and budget.</p>
         <button type="button" class="btn-pill mt-8" data-title="Ask us a question" data-prefill="Question about a Scotland tour: " @click="$store.modal.show({form:'package_question', ...$el.dataset})">Ask a question — we’ll reply within 24 hours <x-icon name="arrow-right" class="size-4"/></button>
     </div>
 </section>
 
 {{-- 15. EARLY-BIRD PRICING --}}
-@php $eb = $media('gst-band-earlybird'); @endphp
+@php $eb = $media('gat-band-earlybird'); @endphp
 <section class="relative isolate overflow-hidden py-24 text-white lg:py-32" aria-labelledby="eb-title">
     @if($eb)<x-picture :path="$eb->path" sizes="100vw" class="absolute inset-0 -z-20 h-full w-full object-cover object-bottom"/>@endif
     <div class="absolute inset-0 -z-10 bg-gradient-to-r from-[#22394d]/95 via-[#22394d]/70 to-transparent max-lg:bg-[#22394d]/70" aria-hidden="true"></div>
     <div class="container-x">
         <div class="mobile-center max-w-md">
-            <p class="gst-eyebrow on-dark"><span class="dot"></span>Early-bird pricing</p>
+            <p class="gat-eyebrow on-dark"><span class="dot"></span>Early-bird pricing</p>
             <h2 id="eb-title" class="mt-4 text-4xl font-extrabold leading-tight sm:text-5xl">Lock in Your<span class="block font-normal italic"><span class="underline decoration-brand-red decoration-2 underline-offset-[0.2em]">Next Adventure.</span></span></h2>
             <p class="mt-5 font-semibold leading-relaxed">Secure your dream Scotland journey before our February window closes, and experience premium, stress-free travel for considerably less.</p>
             <button type="button" class="btn-pill mt-8" data-title="Early-bird pricing" data-prefill="I'd like to know how to save with early-bird pricing." @click="$store.modal.show({form:'package_quote', ...$el.dataset})">Learn how to save up to 25%</button>

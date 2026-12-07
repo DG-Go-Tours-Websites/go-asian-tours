@@ -1,4 +1,4 @@
-{{-- Faint shield saltire decoration, as on goscottishtours.com. Position it with .discount-shield-left / -right. --}}
+{{-- Faint shield saltire decoration, as on goasiantours.com. Position it with .discount-shield-left / -right. --}}
 @props(['id'])
 <svg {{ $attributes->class('discount-shield') }} viewBox="0 0 200 200" aria-hidden="true" focusable="false">
     <clipPath id="{{ $id }}"><path d="M100,8 L180,30 V110 Q180,160 100,192 Q20,160 20,110 V30 Z"/></clipPath>

@@ -1,10 +1,10 @@
-# Go Scottish Tours
+# Go Asian Tours
 
-Google Ads landing-page site for the **Go Scottish Tours** brand (GoTour family): Laravel 12, Blade, Tailwind v4, Alpine, MySQL, custom admin at `/admin`. Targets US travelers (USD).
+Google Ads landing-page site for the **Go Asian Tours** brand (GoTour family): Laravel 12, Blade, Tailwind v4, Alpine, MySQL, custom admin at `/admin`. Targets US travelers (USD).
 
 ## Get it running (Windows + XAMPP)
 
-Start **MySQL** in the XAMPP control panel, create an empty database `go_scottish_tours` (phpMyAdmin or `mysql -u root -e "CREATE DATABASE go_scottish_tours CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci"`), then:
+Start **MySQL** in the XAMPP control panel, create an empty database `go_asian_tours` (phpMyAdmin or `mysql -u root -e "CREATE DATABASE go_asian_tours CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci"`), then:
 
 ```powershell
 composer setup          # installs PHP + JS deps, creates .env, key, migrates + seeds, links storage, builds assets
@@ -14,7 +14,7 @@ php artisan serve       # http://127.0.0.1:8000   (admin: /admin)
 
 Live-reload CSS/JS while editing: `npm run dev` in a second terminal.
 
-Full local guide (php.ini extensions, `goscottishtours.test` virtual host, mail, queue, troubleshooting): [docs/reference/LOCAL_XAMPP.md](docs/reference/LOCAL_XAMPP.md).
+Full local guide (php.ini extensions, `goasiantours.test` virtual host, mail, queue, troubleshooting): [docs/reference/LOCAL_XAMPP.md](docs/reference/LOCAL_XAMPP.md).
 
 ## Docs
 

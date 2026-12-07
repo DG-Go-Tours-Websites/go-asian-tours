@@ -32,6 +32,6 @@ class Enquiry extends Model
 
     public function formLabel(): string
     {
-        return config('goscottish.form_names.'.$this->form_name, $this->form_name);
+        return config('goasian.form_names.'.$this->form_name, $this->form_name);
     }
 }

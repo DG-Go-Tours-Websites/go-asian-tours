@@ -1,4 +1,4 @@
-{{-- Contact Us, laid out like goscottishtours.com/contact-us: survey hero, contact information boxes left, the enquiry form
+{{-- Contact Us, laid out like goasiantours.com/contact-us: survey hero, contact information boxes left, the enquiry form
      in an orange frame right, Google Maps link, testimonials. Contact details: Admin > Site settings. --}}
 @extends('layouts.inner', ['sidebar' => false, 'contactToday' => false])
 
@@ -18,7 +18,7 @@
     <div class="grid items-start gap-12 lg:grid-cols-2">
         <div>
             <h2 class="text-center text-3xl font-extrabold text-brand-blue">Contact Information</h2>
-            @if(trim(strip_tags($content)) !== '' && ! str_contains($content, 'Sometimes it'))<div class="gst-prose mt-4">{!! $content !!}</div>@endif
+            @if(trim(strip_tags($content)) !== '' && ! str_contains($content, 'Sometimes it'))<div class="gat-prose mt-4">{!! $content !!}</div>@endif
             <ul class="mt-6 space-y-4">
                 @foreach($boxes as [$ic, $label, $value, $href])
                     <li>

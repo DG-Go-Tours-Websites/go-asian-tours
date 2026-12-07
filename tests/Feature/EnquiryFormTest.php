@@ -140,7 +140,7 @@ class EnquiryFormTest extends TestCase
         $this->assertTrue($e->consent_given);
         $this->assertSame(EnquiryService::consentText(), $e->consent_text);
         $this->assertStringContainsString('Acme Travel GmbH', $e->consent_text);
-        $this->assertSame(config('goscottish.terms_version'), $e->terms_version);
+        $this->assertSame(config('goasian.terms_version'), $e->terms_version);
         $this->assertNotNull($e->consented_at);
         $this->assertSame('127.0.0.1', $e->ip_address);
         $this->assertSame('PHPUnit-Agent/1.0', $e->user_agent);
@@ -152,22 +152,22 @@ class EnquiryFormTest extends TestCase
     {
         $res = $this->get('/?utm_source=google&utm_medium=cpc&utm_campaign=spring&gclid=ABC123&gbraid=GB1');
 
-        $first = json_decode($res->getCookie('gst_ft')->getValue(), true);
-        $last = json_decode($res->getCookie('gst_lt')->getValue(), true);
+        $first = json_decode($res->getCookie('gat_ft')->getValue(), true);
+        $last = json_decode($res->getCookie('gat_lt')->getValue(), true);
         foreach ([$first, $last] as $touch) {
             $this->assertSame('google', $touch['utm_source']);
             $this->assertSame('ABC123', $touch['gclid']);
             $this->assertSame('GB1', $touch['gbraid']);
             $this->assertStringContainsString('gclid=ABC123', $touch['landing_page']);
         }
-        $this->assertEqualsWithDelta(30 * 24 * 3600, $res->getCookie('gst_ft')->getExpiresTime() - time(), 120);
+        $this->assertEqualsWithDelta(30 * 24 * 3600, $res->getCookie('gat_ft')->getExpiresTime() - time(), 120);
     }
 
     public function test_the_saved_enquiry_carries_the_first_and_last_touch_from_the_request(): void
     {
         $request = \Illuminate\Http\Request::create('/enquiry', 'POST', [], [
-            'gst_ft' => json_encode(['utm_source' => 'google', 'gclid' => 'ABC123', 'landing_page' => 'https://x.test/?gclid=ABC123']),
-            'gst_lt' => json_encode(['utm_source' => 'bing', 'utm_campaign' => 'later']),
+            'gat_ft' => json_encode(['utm_source' => 'google', 'gclid' => 'ABC123', 'landing_page' => 'https://x.test/?gclid=ABC123']),
+            'gat_lt' => json_encode(['utm_source' => 'bing', 'utm_campaign' => 'later']),
         ]);
         $data = $this->payload(['form_name' => 'hero_quiz']);
         $data['phone_country'] = 'US';

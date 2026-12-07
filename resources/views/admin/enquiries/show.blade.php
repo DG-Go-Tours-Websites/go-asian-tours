@@ -53,7 +53,7 @@
     <form method="POST" action="{{ route('admin.enquiries.update', $e) }}" class="bg-white rounded-xl shadow p-5 space-y-4">
         @csrf @method('PUT')
         <h2 class="text-xl">Status and notes</h2>
-        <x-admin.field name="status" label="Status" type="select" :options="config('goscottish.statuses')" :value="$e->status"/>
+        <x-admin.field name="status" label="Status" type="select" :options="config('goasian.statuses')" :value="$e->status"/>
         <x-admin.field name="internal_notes" label="Internal notes" type="textarea" :value="$e->internal_notes" :rows="6" help="Only staff see these."/>
         <button class="btn btn-primary w-full">Save</button>
     </form>

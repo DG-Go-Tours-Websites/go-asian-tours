@@ -1,4 +1,4 @@
-{{-- Blog, laid out like goscottishtours.com/blogs: survey hero, latest post large with the next four listed beside it,
+{{-- Blog, laid out like goasiantours.com/blogs: survey hero, latest post large with the next four listed beside it,
      then the rest in a grid; testimonials and Contact Us Today. Posts: Admin > Posts (copied by `php artisan source:import`). --}}
 @extends('layouts.inner', ['sidebar' => false])
 

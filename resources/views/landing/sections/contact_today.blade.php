@@ -1,1 +1,1 @@
-@include('partials.gst.contact-today')
+@include('partials.gat.contact-today')

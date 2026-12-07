@@ -1,7 +1,7 @@
 {{-- "How it works": three steps on a dark background. --}}
 <section class="bg-[radial-gradient(at_12%_8%,rgb(4_108_172/0.32),transparent_55%),radial-gradient(at_88%_92%,rgb(203_76_70/0.16),transparent_55%),linear-gradient(#0b2438,#061a29)] py-16 text-center text-white lg:py-24" aria-labelledby="st-{{ $n }}">
     <div class="container-x max-w-6xl">
-        @include('partials.gst.heading', ['id' => "st-$n", 'eyebrow' => $s['eyebrow'] ?? 'How it works', 'title' => $s['title'] ?? '', 'accent' => $s['accent'] ?? null, 'text' => $s['text'] ?? null, 'dark' => true])
+        @include('partials.gat.heading', ['id' => "st-$n", 'eyebrow' => $s['eyebrow'] ?? 'How it works', 'title' => $s['title'] ?? '', 'accent' => $s['accent'] ?? null, 'text' => $s['text'] ?? null, 'dark' => true])
         <ol data-carousel="md" data-carousel-light class="-mx-4 mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:mx-0 md:mt-14 md:grid md:grid-cols-3 md:gap-5 md:overflow-visible md:px-0">
             @foreach($s['items'] ?? [] as $i => [$t, $sub])
                 <li class="w-[85%] shrink-0 snap-center rounded-lg border border-white/10 md:w-auto bg-[radial-gradient(circle,transparent_20%,#072f47_100%),repeating-linear-gradient(45deg,rgb(255_255_255/0.03)_0_1px,transparent_1px_20px)] px-6 py-10">

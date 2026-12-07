@@ -13,16 +13,16 @@ class PagesSeeder extends Seeder
 
         $pages = [
             'home' => ['title' => 'Home', 'content' => null, 'data' => [],
-                'seo_title' => 'Go Scottish Tours | Self Drive, Chauffeur and Coach Tours of Scotland',
+                'seo_title' => 'Go Asian Tours | Self Drive, Chauffeur and Coach Tours of Scotland',
                 'meta_description' => 'Self drive, chauffeur driven and coach tours of Edinburgh, the Isle of Skye, Loch Ness, Glen Coe and St Andrews. Get a free quote in 30 seconds.'],
-            'about' => ['title' => 'About Go Scottish Tours', 'content' => '<p>Go Scottish Tours plans Scotland vacations for travelers from the United States, from Edinburgh\'s Old Town to the glens of the Highlands and the islands of the west coast.</p>'
+            'about' => ['title' => 'About Go Asian Tours', 'content' => '<p>Go Asian Tours plans Scotland vacations for travelers from the United States, from Edinburgh\'s Old Town to the glens of the Highlands and the islands of the west coast.</p>'
                 .'<p>Choose how you want to travel: drive yourself, relax with a chauffeur, or join a coach tour. Tell us what you have in mind and we will send a tailored quote.</p>'
                 .'<p>[CONFIRM: company story, years in business, team, accreditation and licence details]</p>',
-                'seo_title' => 'About Go Scottish Tours', 'meta_description' => 'Learn about Go Scottish Tours and how we plan self drive, chauffeur driven and coach vacations in Scotland.'],
+                'seo_title' => 'About Go Asian Tours', 'meta_description' => 'Learn about Go Asian Tours and how we plan self drive, chauffeur driven and coach vacations in Scotland.'],
             'team' => ['title' => 'Meet Our Team', 'content' => '<p>[CONFIRM: introduce the team. Add the real name, role and a short bio of each person, ideally with a photo, here in Admin > Pages > Meet Our Team.]</p><h2>[PLACEHOLDER: Team member name]</h2><p><em>[PLACEHOLDER: role]</em></p><p>[PLACEHOLDER: short bio]</p><h2>[PLACEHOLDER: Team member name]</h2><p><em>[PLACEHOLDER: role]</em></p><p>[PLACEHOLDER: short bio]</p><h2>[PLACEHOLDER: Team member name]</h2><p><em>[PLACEHOLDER: role]</em></p><p>[PLACEHOLDER: short bio]</p>', 'data' => [],
-                'seo_title' => 'Meet Our Team | Go Scottish Tours', 'meta_description' => 'Meet the people who plan your Scotland vacation at Go Scottish Tours.'],
+                'seo_title' => 'Meet Our Team | Go Asian Tours', 'meta_description' => 'Meet the people who plan your Scotland vacation at Go Asian Tours.'],
             'contact' => ['title' => 'Contact Us', 'content' => '<p>Tell us about your trip and we will come back to you with a personalised quote. Fill in the form and a member of the team will be in touch.</p>',
-                'seo_title' => 'Contact Go Scottish Tours', 'meta_description' => 'Contact Go Scottish Tours for a free, no-obligation quote on your Scotland vacation.'],
+                'seo_title' => 'Contact Go Asian Tours', 'meta_description' => 'Contact Go Asian Tours for a free, no-obligation quote on your Scotland vacation.'],
             'terms' => ['title' => 'Terms and Conditions', 'content' => $banner.<<<'HTML'
 <p>These Terms and Conditions apply to your use of this website and to enquiries made through it. They are provided by {company}.</p>
 <h2>1. Enquiries and quotes</h2>
@@ -37,7 +37,7 @@ class PagesSeeder extends Seeder
 <p>[CONFIRM: limitation of liability and governing law]</p>
 <h2>6. Contact</h2>
 <p>Questions about these terms can be sent to us through the contact page.</p>
-HTML, 'seo_title' => 'Terms and Conditions', 'meta_description' => 'Terms and Conditions for enquiries and bookings with Go Scottish Tours.'],
+HTML, 'seo_title' => 'Terms and Conditions', 'meta_description' => 'Terms and Conditions for enquiries and bookings with Go Asian Tours.'],
             'privacy' => ['title' => 'Privacy Policy', 'content' => $banner.<<<'HTML'
 <p>This Privacy Policy explains how {company} collects and uses personal information when you use this website or send an enquiry.</p>
 <h2>1. Information we collect</h2>
@@ -52,7 +52,7 @@ HTML, 'seo_title' => 'Terms and Conditions', 'meta_description' => 'Terms and Co
 <p>We use cookies to keep forms secure and to remember the campaign that brought you here for up to 30 days. [CONFIRM: cookie and consent banner requirements for target markets]</p>
 <h2>6. Contact</h2>
 <p>Contact {company} through the contact page about any privacy question.</p>
-HTML, 'seo_title' => 'Privacy Policy', 'meta_description' => 'How Go Scottish Tours collects, uses and protects your personal information.'],
+HTML, 'seo_title' => 'Privacy Policy', 'meta_description' => 'How Go Asian Tours collects, uses and protects your personal information.'],
             'thank-you' => ['title' => 'Thank you', 'content' => null, 'data' => [], 'seo_title' => 'Thank you for your enquiry', 'meta_description' => '', 'noindex' => true],
         ];
 

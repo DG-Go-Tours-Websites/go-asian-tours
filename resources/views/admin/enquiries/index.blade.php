@@ -12,7 +12,7 @@
         <div><label class="field-label" for="x-from">From date</label><input id="x-from" type="date" name="from" value="{{ request('from') }}" class="field-input"></div>
         <div><label class="field-label" for="x-to">To date</label><input id="x-to" type="date" name="to" value="{{ request('to') }}" class="field-input"></div>
         <div><label class="field-label" for="x-status">Status</label>
-            <select id="x-status" name="status" class="field-input"><option value="">All statuses</option>@foreach(config('goscottish.statuses') as $k => $v)<option value="{{ $k }}" @selected(request('status') === $k)>{{ $v }}</option>@endforeach</select></div>
+            <select id="x-status" name="status" class="field-input"><option value="">All statuses</option>@foreach(config('goasian.statuses') as $k => $v)<option value="{{ $k }}" @selected(request('status') === $k)>{{ $v }}</option>@endforeach</select></div>
         <div><label class="field-label" for="x-source">Source</label>
             <select id="x-source" name="source" class="field-input"><option value="">All sources</option>@foreach($sources as $s)<option @selected(request('source') === $s)>{{ $s }}</option>@endforeach</select></div>
         <fieldset class="sm:col-span-2 lg:col-span-4">
@@ -31,7 +31,7 @@
 <form method="GET" class="bg-white rounded-xl shadow p-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-6 items-end">
     <div class="lg:col-span-2"><label class="field-label" for="q">Search</label><input id="q" name="q" value="{{ request('q') }}" class="field-input" placeholder="Name, email, phone, package"></div>
     <div><label class="field-label" for="status">Status</label>
-        <select id="status" name="status" class="field-input"><option value="">All</option>@foreach(config('goscottish.statuses') as $k => $v)<option value="{{ $k }}" @selected(request('status') === $k)>{{ $v }}</option>@endforeach</select></div>
+        <select id="status" name="status" class="field-input"><option value="">All</option>@foreach(config('goasian.statuses') as $k => $v)<option value="{{ $k }}" @selected(request('status') === $k)>{{ $v }}</option>@endforeach</select></div>
     <div><label class="field-label" for="source">Source</label>
         <select id="source" name="source" class="field-input"><option value="">All</option>@foreach($sources as $s)<option @selected(request('source') === $s)>{{ $s }}</option>@endforeach</select></div>
     <div><label class="field-label" for="form">Form</label>
@@ -52,7 +52,7 @@
                 <td class="p-3">{{ $e->email }}<br>{{ $e->phone_e164 }}</td>
                 <td class="p-3">{{ $e->formLabel() }}@if($e->package_name)<br><span class="text-ink-soft">{{ $e->package_name }}</span>@endif</td>
                 <td class="p-3">{{ $e->source }}</td>
-                <td class="p-3"><span class="inline-block rounded-full px-2 py-0.5 font-bold {{ $e->status === 'new' ? 'bg-brand-gold' : 'bg-gray-200' }}">{{ config('goscottish.statuses')[$e->status] ?? $e->status }}</span></td>
+                <td class="p-3"><span class="inline-block rounded-full px-2 py-0.5 font-bold {{ $e->status === 'new' ? 'bg-brand-gold' : 'bg-gray-200' }}">{{ config('goasian.statuses')[$e->status] ?? $e->status }}</span></td>
                 <td class="p-3">{{ $e->ghl_status }}</td>
             </tr>
         @empty

@@ -4,7 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Support\Facades\DB;
 
 /**
- * Prices for the 46 packages copied from goscottishtours.com (2026-12-01): [current "from" price, old crossed-out price].
+ * Prices for the 46 packages copied from goasiantours.com (2026-12-01): [current "from" price, old crossed-out price].
  * Read from the package cards on the source listing pages (England, Wales, Scotland coach, Scotland & Ireland,
  * chauffeur, group, large-group, self-drive pages); the package pages themselves show no price.
  * The cards show the old price crossed out and a "% OFF" badge when the old price is higher.

@@ -1,4 +1,4 @@
-// Extract goscottishtours.com blog posts (REST dump) into posts.json: title, date, category, excerpt, cleaned HTML body,
+// Extract goasiantours.com blog posts (REST dump) into posts.json: title, date, category, excerpt, cleaned HTML body,
 // featured image URL (resolved through /wp-json/wp/v2/media). Copy is kept as written; only page-builder markup is removed.
 // Usage: node scripts/source-import/extract-posts.mjs <out.json> <categories.json> <posts-1.json> [posts-2.json ...]
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -15,7 +15,7 @@ const clean = (h) => {
   h = h.replace(/<img[^>]*>/gi, '');                                    // inline images are dropped (featured image is kept)
   h = h.replace(/<(\/?)(h1|h2)(\s[^>]*)?>/gi, '<$1h2>').replace(/<(\/?)(h3|h4|h5|h6)(\s[^>]*)?>/gi, '<$1h3>');
   h = h.replace(/<(\/?)(p|ul|ol|li|strong|b|em|i|blockquote|br)(\s[^>]*)?>/gi, (m, c, t) => `<${c}${t.toLowerCase() === 'b' ? 'strong' : t.toLowerCase() === 'i' ? 'em' : t.toLowerCase()}>`);
-  h = h.replace(/<a\s[^>]*href="([^"]+)"[^>]*>/gi, (m, href) => `<a href="${href.replace(/^https?:\/\/(www\.)?goscottishtours\.com/i, '')}">`);
+  h = h.replace(/<a\s[^>]*href="([^"]+)"[^>]*>/gi, (m, href) => `<a href="${href.replace(/^https?:\/\/(www\.)?goasiantours\.com/i, '')}">`);
   h = h.replace(/<(?!\/?(h2|h3|p|ul|ol|li|strong|em|blockquote|br|a)\b)[^>]+>/gi, '');   // unwrap everything else
   h = ent(h).replace(/<p>\s*<\/p>|<h[23]>\s*<\/h[23]>|<li>\s*<\/li>/g, '').replace(/[ \t]+/g, ' ').replace(/\s*\n\s*/g, '\n').replace(/\n{2,}/g, '\n').trim();
   return h;
@@ -25,7 +25,7 @@ const text = (h) => ent(h.replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
 const ids = [...new Set(posts.map((p) => p.featured_media).filter(Boolean))];
 const media = {};
 for (let i = 0; i < ids.length; i += 100) {
-  const r = await fetch(`https://goscottishtours.com/wp-json/wp/v2/media?per_page=100&include=${ids.slice(i, i + 100).join(',')}&_fields=id,source_url,alt_text,media_details`, { headers: UA });
+  const r = await fetch(`https://goasiantours.com/wp-json/wp/v2/media?per_page=100&include=${ids.slice(i, i + 100).join(',')}&_fields=id,source_url,alt_text,media_details`, { headers: UA });
   for (const m of await r.json()) media[m.id] = { url: m.source_url, alt: m.alt_text || '', w: m.media_details?.width || null };
 }
 

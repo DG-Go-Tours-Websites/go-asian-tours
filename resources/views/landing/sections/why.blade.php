@@ -2,7 +2,7 @@
 <section class="bg-[linear-gradient(135deg,#0b2438,#14213d_60%,#2a2238)] py-16 text-white lg:py-24" aria-labelledby="why-{{ $n }}">
     <div class="container-x grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
         <div>
-            @include('partials.gst.heading', ['id' => "why-$n", 'eyebrow' => $s['eyebrow'] ?? null, 'title' => $s['title'] ?? '', 'accent' => $s['accent'] ?? null, 'center' => false, 'dark' => true])
+            @include('partials.gat.heading', ['id' => "why-$n", 'eyebrow' => $s['eyebrow'] ?? null, 'title' => $s['title'] ?? '', 'accent' => $s['accent'] ?? null, 'center' => false, 'dark' => true])
             @if(! empty($s['kicker']))<p class="mt-5 text-[0.7rem] font-bold uppercase tracking-[0.2em] text-white/70">{{ $s['kicker'] }}</p>@endif
             @if(! empty($s['lead']))<p class="mt-3 text-lg font-semibold leading-relaxed">{{ $s['lead'] }}</p>@endif
             @foreach($s['paras'] ?? [] as $para)<p class="mt-3 text-[0.95rem] leading-relaxed text-white/85">{{ $para }}</p>@endforeach
