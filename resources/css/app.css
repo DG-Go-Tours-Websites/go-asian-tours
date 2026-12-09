@@ -106,11 +106,22 @@
     .gat-prose a { color: var(--color-brand-teal); text-decoration: underline; text-underline-offset: 2px; }
     .gat-prose strong { font-weight: 700; }
     .gat-prose figure img, .gat-prose > img { border-radius: .75rem; width: 100%; max-width: 40rem; height: auto; }
+    /* Article text as on goasiantours.com: 16/24px Satoshi, bold sans headings (h2 32px, h3 28px), photos 800px wide in the text */
+    .gat-article { color: var(--color-ink); font-size: 1rem; line-height: 1.5; overflow-wrap: break-word; }
+    .gat-article p { margin: 0 0 .9rem; }
+    .gat-article h2, .gat-article h3, .gat-article h4 { font-family: var(--font-sans); font-weight: 700; line-height: 1.2; text-transform: none; color: var(--color-ink); margin: .5rem 0 1rem; }
+    .gat-article h2 { font-size: 2rem; } .gat-article h3 { font-size: 1.75rem; } .gat-article h4 { font-size: 1.5rem; }
+    .gat-article ul, .gat-article ol { margin: 0 0 .9rem; padding-left: 2.5rem; } .gat-article ul { list-style: disc; } .gat-article ol { list-style: decimal; }
+    .gat-article strong { font-weight: 700; }
+    .gat-article a { color: var(--color-brand-teal); text-decoration: underline; }
+    .gat-article img { display: inline-block; max-width: 100%; height: auto; vertical-align: middle; }
+    .gat-article blockquote { margin: 0 0 .9rem; border-left: 3px solid var(--color-brand-copper); padding-left: 1rem; font-style: italic; }
     /* Terms / Privacy text as on goasiantours.com: full container width, 16px Satoshi, bold sans headings */
     .gat-legal { color: var(--color-ink); font-size: 1rem; line-height: 1.5; overflow-wrap: anywhere; }
-    .gat-legal > * + * { margin-top: 1rem; }
-    .gat-legal h2, .gat-legal h3, .gat-legal h4 { font-family: var(--font-sans); font-weight: 700; color: var(--color-brand-pine); line-height: 1.1; margin-top: 2.5rem; }
-    .gat-legal h2 { font-size: 1.75rem; } .gat-legal h3 { font-size: 1.5rem; } .gat-legal h4 { font-size: 1.25rem; }
+    .gat-legal > * + * { margin-top: .9rem; }
+    .gat-legal h2, .gat-legal h3, .gat-legal h4 { font-family: var(--font-sans); font-weight: 700; color: var(--color-brand-pine); line-height: 1; margin-top: 2.1rem; }
+    .gat-legal :is(h2, h3, h4) + * { margin-top: 1.25rem; }
+    .gat-legal h2 { font-size: 1.75rem; } .gat-legal h3 { font-size: 1.5rem; } .gat-legal h4, .gat-legal .gat-legal-sub { font-size: 1.25rem; }
     .gat-legal > :first-child { margin-top: 0; }
     .gat-legal ul { list-style: disc; padding-left: 2.5rem; } .gat-legal ol { list-style: decimal; padding-left: 2.5rem; }
     .gat-legal strong, .gat-legal b { font-weight: 700; }
@@ -161,6 +172,13 @@
     .field-input:focus { border-color: var(--color-brand-teal); outline: none; box-shadow: 0 0 0 3px rgb(57 100 101 / .3); }
     .field-input[aria-invalid='true'] { border-color: var(--color-brand-copper); }
     .field-error { color: var(--color-brand-copper-dark); font-size: .875rem; font-weight: 700; margin-top: .25rem; }
+    /* Full-size forms as on goasiantours.com (contact: 20px labels; package Enquire Now .gat-form-lg: 24px labels, rounded fields) */
+    .gat-form .field-label { font-size: 1.25rem; line-height: 1; font-weight: 500; color: #333; margin-bottom: .5rem; }
+    .gat-form .field-label [aria-hidden='true'] { color: #c00 !important; }
+    .gat-form .field-input { min-height: 3.3125rem; padding: 15px; border-color: #545454; }
+    .gat-form textarea.field-input { min-height: 12.5rem; }
+    .gat-form-lg .field-label { font-size: 1.5rem; color: #5b5b5b; margin-bottom: .25rem; }
+    .gat-form-lg .field-input { min-height: 3.4375rem; border-color: #5b5b5b; border-radius: 3px; }
 
     .card { background: #fff; border-radius: 0; box-shadow: 0 1px 2px rgb(1 26 29 / .06), 0 12px 32px -20px rgb(1 26 29 / .35); overflow: hidden; }
     .card img { transition: transform 1s ease; }

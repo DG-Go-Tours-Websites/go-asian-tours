@@ -50,7 +50,7 @@
                         <a href="{{ $href }}" class="py-2 pl-3 pr-1 hover:text-brand-clay xl:pl-[0.94rem]">{{ $label }}</a>
                         <button type="button" class="py-2 pr-3 xl:pr-[0.94rem]" :aria-expanded="menu === '{{ $key }}'" aria-controls="mega-{{ $key }}" aria-label="Show the {{ $label }} menu"
                                 @click="menu = menu === '{{ $key }}' ? null : '{{ $key }}'">
-                            <span class="inline-flex transition" :class="menu === '{{ $key }}' && 'rotate-180'"><x-icon name="chevron-down" class="size-4"/></span>
+                            <span class="inline-flex transition" :class="menu === '{{ $key }}' && 'rotate-180'"><svg viewBox="0 0 10 6" class="h-1.5 w-2.5 fill-current" aria-hidden="true"><path d="M0 0h10L5 6z"/></svg></span>
                         </button>
                     </span>
                     <div id="mega-{{ $key }}" x-show="menu === '{{ $key }}'" x-cloak x-transition.opacity.duration.200ms

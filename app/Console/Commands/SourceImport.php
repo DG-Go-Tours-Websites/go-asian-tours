@@ -142,6 +142,26 @@ class SourceImport extends Command
         return $this->media[$ref] = $m->path;
     }
 
+    /**
+     * Photos inside an article (`<img src="src:YYYY/MM/file">` in posts.json) -> the site-hosted copy (`/storage/media/...webp`,
+     * the size closest to the source's 1024px), so Html::clean keeps them. A photo that cannot be copied is left out.
+     */
+    private function inlineImages(string $html, string $title): string
+    {
+        return preg_replace_callback('~<img\s+src="(src:[^"]+)"([^>]*)>~i', function ($m) use ($title) {
+            $path = $this->image($m[1], $title);
+            $media = $path ? Media::where('path', $path)->first() : null;
+            if (! $media || ! $media->widths) {
+                return '';
+            }
+            $fit = collect($media->widths)->sort()->first(fn ($w) => $w >= 1024) ?? max($media->widths);
+            $alt = preg_match('~\salt="([^"]*)"~i', $m[2], $a) && $a[1] !== '' ? $a[1] : e($title);
+
+            return '<img src="/storage/'.$path.'-'.$fit.'.webp" alt="'.$alt.'" width="800" height="'
+                .(int) round(800 * ($media->height ?? 533) / max(1, $media->width ?? 1024)).'" loading="lazy">';
+        }, $html);
+    }
+
     /** Full upload URL -> "src:" reference (null for anything else). */
     private function ref(?string $url): ?string
     {
@@ -362,7 +382,7 @@ class SourceImport extends Command
             $category = $p['category'] && $p['category'] !== 'Uncategorized' ? Str::limit($p['category'], 40, '') : null;
             Post::updateOrCreate(['slug' => $p['slug']], [
                 'title' => $p['title'], 'excerpt' => Str::limit(trim((string) $p['excerpt']), 480), 'category' => $category,
-                'body' => DeadLinks::strip(Html::clean($p['body'])), 'image' => $this->image($p['image']['url'] ?? null, ($p['image']['alt'] ?? '') ?: $p['title']),
+                'body' => DeadLinks::strip(Html::clean($this->inlineImages($p['body'], $p['title']))), 'image' => $this->image($p['image']['url'] ?? null, ($p['image']['alt'] ?? '') ?: $p['title']),
                 'is_published' => ! $draft, 'published_at' => $p['date'], 'seo_title' => $p['title'],
                 'meta_description' => Str::limit(trim((string) $p['excerpt']), 155), 'noindex' => $draft,
             ]);

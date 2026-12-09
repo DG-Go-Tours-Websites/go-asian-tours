@@ -7,10 +7,10 @@
         [2, 'Luxury Touches', 'Benefit from curated upgrades, spa retreats, and personalized touches made for you.'],
     ];
 @endphp
-<section class="bg-white pb-20 pt-14 sm:pt-[3.75rem]" aria-labelledby="difference-title">
+<section class="bg-white pb-20 pt-11 lg:pb-24" aria-labelledby="difference-title">
     <div class="container-x">
-        <h2 id="difference-title" class="sr-only">The GoAsianTours Difference</h2>
-        <ul class="grid grid-cols-1 gap-12 text-center sm:grid-cols-2 lg:grid-cols-4">
+        <h2 id="difference-title" class="text-center font-display text-[1.625rem] capitalize leading-[1.2] sm:text-[1.875rem]">The GoAsianTours Difference</h2>
+        <ul class="mt-8 grid grid-cols-1 gap-12 text-center sm:grid-cols-2 lg:grid-cols-4">
             @foreach($items as [$icon, $t, $d])
                 <li>
                     <img src="{{ asset('images/site/icons/difference-'.$icon.'.png') }}" alt="" width="320" height="220" loading="lazy" class="mx-auto h-[7.3rem] w-auto">

@@ -19,8 +19,8 @@
 @endif
 
 @section('content')
-{{-- 1. HERO: photo slideshow, headline, destination picker, city ticker (820px tall on desktop, the headline on one line near the top) --}}
-<section class="relative isolate flex min-h-[38rem] flex-col overflow-hidden pt-32 text-white sm:min-h-[44rem] lg:h-[51.25rem] lg:min-h-0 lg:pt-[12.4rem]" aria-labelledby="hero-title"
+{{-- 1. HERO: photo slideshow, headline, destination picker, city ticker (91% of the window and at least 820px tall on desktop, as on the source; taller windows push the content down) --}}
+<section class="relative isolate flex min-h-[38rem] flex-col overflow-hidden pt-32 text-white sm:min-h-[44rem] lg:h-[max(51.25rem,91vh)] lg:min-h-0 lg:pt-[calc(12.4rem_+_max(0px,_91vh_-_51.25rem))]" aria-labelledby="hero-title"
          x-data="{ i: 0, n: {{ max(1, $heroSlides->count()) }} }" x-init="if (n > 1 && !matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(() => i = (i + 1) % n, 6000)">
     @foreach($heroSlides as $n => $slide)
         <div class="absolute inset-0 -z-20 transition-opacity duration-[1500ms]" @if($n) x-cloak @endif :class="i === {{ $n }} ? 'opacity-100' : 'opacity-0'" aria-hidden="{{ $n ? 'true' : 'false' }}">
@@ -36,10 +36,10 @@
                   @submit.prevent="location.href = $refs.dest.value">
                 <label for="hero-dest" class="block leading-none">Enter Destination</label>
                 <div class="mt-3 flex gap-2.5 max-sm:flex-col">
-                    <select id="hero-dest" x-ref="dest" class="field-input min-h-[3.25rem] flex-1 rounded-none border-white !bg-transparent !text-white [&>option]:text-ink">
+                    <select id="hero-dest" x-ref="dest" class="field-input min-h-[3.25rem] flex-1 rounded-none border-2 border-white !bg-transparent p-3 font-display text-xl font-light !text-white [&>option]:text-ink">
                         @foreach($destinations as $d)<option value="{{ route('destinations.show', $d->slug) }}">{{ $d->name }}</option>@endforeach
                     </select>
-                    <button type="submit" class="btn btn-primary btn-sm min-w-[11.5rem] text-xl normal-case">Explore Now</button>
+                    <button type="submit" class="btn btn-primary btn-sm min-w-[10.8rem] px-[1.875rem] text-xl normal-case">Explore Now</button>
                 </div>
             </form>
         </div>
@@ -131,11 +131,11 @@
 @include('partials.gat.testimonials', ['testimonials' => $testimonials])
 
 {{-- 9. GALLERY: full width, two 700px rows (1/3 + 2/3, then 2/3 + 1/3) --}}
-<section class="gat-section-grey py-20 lg:pb-[5.6rem] lg:pt-[3.75rem]" aria-labelledby="gallery-title">
+<section class="gat-section-grey py-20 lg:pb-[5.6rem] lg:pt-10" aria-labelledby="gallery-title">
     <div class="container-x">
-        @include('partials.gat.title', ['id' => 'gallery-title', 'ornament' => 'camera', 'title' => 'Gallery'])
+        @include('partials.gat.title', ['id' => 'gallery-title', 'ornament' => 'camera', 'title' => 'Gallery', 'titleClass' => '!text-brand-pine-dark'])
         @foreach([[0, 1, 'md:grid-cols-[1fr_2fr]'], [2, 3, 'md:grid-cols-[2fr_1fr]']] as [$x, $y, $cols])
-            <div class="{{ $x ? 'mt-2.5' : 'mt-12 lg:mt-[9.5rem]' }} grid grid-cols-2 gap-2.5 {{ $cols }}">
+            <div class="{{ $x ? 'mt-2.5' : 'mt-12 lg:mt-[8.6rem]' }} grid grid-cols-2 gap-2.5 {{ $cols }}">
                 @foreach([$gallery[$x], $gallery[$y]] as [$stem, $label])
                     <figure class="gat-tile h-64 bg-brand-frost md:h-[28rem] lg:h-[43.75rem]">
                         @if($m = $media($stem))<x-picture :path="$m->path" sizes="(min-width: 768px) 60vw, 50vw" class="h-full w-full object-cover"/>@endif
@@ -153,7 +153,7 @@
         <div class="aspect-square overflow-hidden bg-brand-frost">@if($m = $media('gat-story'))<x-picture :path="$m->path" sizes="(min-width: 1024px) 600px, 100vw" class="h-full w-full object-cover"/>@endif</div>
         <img src="{{ asset('images/site/ornament-key.svg') }}" alt="" width="54" height="254" loading="lazy" class="mx-auto hidden h-[15.9rem] w-auto lg:block">
         <div class="mobile-center">
-            <h2 id="story-title" class="gat-h2 !text-[1.875rem] lg:!text-[2.25rem]"><span class="block">Our Story,</span>Your Journey</h2>
+            <h2 id="story-title" class="gat-h2 !text-[1.875rem] lg:!text-[2.5rem]"><span class="block">Our Story,</span>Your Journey</h2>
             <p class="mt-5 text-lg leading-[1.3]">At <strong>GoAsianTours</strong>, we specialize in crafting immersive journeys where <strong>luxury meets culture</strong>. We carefully curate each detail to ensure every trip is unique—offering exclusive experiences, seamless comfort, and authentic local encounters. Whether it's private access to cultural landmarks or luxurious accommodations, we promise an unforgettable adventure with a personal touch.</p>
             <a href="{{ route('destinations.index') }}" class="btn btn-primary mt-8 min-h-[4.375rem] w-full max-w-[22.6rem] justify-between gap-6 px-10 text-left">Explore Our Destinations <x-icon name="arrow-right" class="size-5 shrink-0"/></a>
         </div>

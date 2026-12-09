@@ -12,11 +12,20 @@ const ent = (s) => s.replace(/&#8217;|&#039;|&#39;|&#8216;/g, "'").replace(/&#82
 // Keep only simple, safe tags (Html::clean runs again on save); drop page-builder wrappers, scripts, forms, iframes.
 const clean = (h) => {
   h = h.replace(/<(script|style|noscript|form|iframe|svg|button)[\s\S]*?<\/\1>/gi, '');
-  h = h.replace(/<img[^>]*>/gi, '');                                    // inline images are dropped (featured image is kept)
+  // inline photos are kept as on the source (800px wide in the text): src becomes "src:YYYY/MM/file" (the full-size upload),
+  // which `php artisan source:import` downloads and rewrites to the site-hosted copy
+  h = h.replace(/<img[^>]*>/gi, (tag) => {
+    const src = (tag.match(/\ssrc="([^"]+)"/i) || [])[1] || '';
+    const m = src.match(/wp-content\/uploads\/(.+)$/);
+    if (!m) return '';
+    const file = decodeURIComponent(m[1]).replace(/-\d+x\d+(\.(jpe?g|png|webp))$/i, '$1');
+    const attr = (n) => (tag.match(new RegExp(`\\s${n}="([^"]*)"`, 'i')) || [])[1];
+    return `<img src="src:${file}" alt="${(attr('alt') || '').replace(/"/g, '&quot;')}"${attr('width') ? ` width="${attr('width')}"` : ''}${attr('height') ? ` height="${attr('height')}"` : ''}>`;
+  });
   h = h.replace(/<(\/?)(h1|h2)(\s[^>]*)?>/gi, '<$1h2>').replace(/<(\/?)(h3|h4|h5|h6)(\s[^>]*)?>/gi, '<$1h3>');
   h = h.replace(/<(\/?)(p|ul|ol|li|strong|b|em|i|blockquote|br)(\s[^>]*)?>/gi, (m, c, t) => `<${c}${t.toLowerCase() === 'b' ? 'strong' : t.toLowerCase() === 'i' ? 'em' : t.toLowerCase()}>`);
   h = h.replace(/<a\s[^>]*href="([^"]+)"[^>]*>/gi, (m, href) => `<a href="${href.replace(/^https?:\/\/(www\.)?goasiantours\.com/i, '')}">`);
-  h = h.replace(/<(?!\/?(h2|h3|p|ul|ol|li|strong|em|blockquote|br|a)\b)[^>]+>/gi, '');   // unwrap everything else
+  h = h.replace(/<(?!\/?(h2|h3|p|ul|ol|li|strong|em|blockquote|br|a|img)\b)[^>]+>/gi, '');   // unwrap everything else
   h = ent(h).replace(/<p>\s*<\/p>|<h[23]>\s*<\/h[23]>|<li>\s*<\/li>/g, '').replace(/[ \t]+/g, ' ').replace(/\s*\n\s*/g, '\n').replace(/\n{2,}/g, '\n').trim();
   return h;
 };

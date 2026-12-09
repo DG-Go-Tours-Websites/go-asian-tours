@@ -11,7 +11,7 @@
         ['go-scotland', 'Go Scottish Tours', 633, 217],
     ];
 @endphp
-<section class="bg-[#223a3d] py-20 text-white lg:pb-28 lg:pt-[5.6rem]" aria-labelledby="partners-title">
+<section class="bg-[#223a3d] py-20 text-white lg:pb-[8.75rem] lg:pt-[5.6rem]" aria-labelledby="partners-title">
     <div class="container-x">
         @include('partials.gat.title', ['id' => 'partners-title', 'ornament' => 'partners', 'lead' => 'Our', 'title' => 'Partners', 'dark' => true])
         <ul data-carousel="md" data-carousel-light class="-mx-4 flex snap-x snap-mandatory overflow-x-auto px-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:mx-0 md:overflow-visible md:px-0 mx-auto mt-14 max-w-[80rem] items-center md:flex-wrap md:justify-center md:gap-x-5 md:gap-y-10 lg:mt-[4.4rem] lg:gap-y-16">

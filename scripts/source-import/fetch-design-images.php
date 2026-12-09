@@ -31,6 +31,9 @@ $stems = [
     'gat-dest-vietnam' => '2025/09/Vietnam.webp',
     'gat-dest-thailand' => '2025/09/Thailand.webp',
     'gat-dest-singapore' => '2025/08/hero-2.webp',
+    // the /destinations page tiles (Japan and Singapore reuse the home tiles above)
+    'gat-destpage-vietnam' => '2025/07/untitled-design-2025-08-04t183403295-68908ca460e0c.webp',
+    'gat-destpage-thailand' => '2025/07/untitled-design-25-6888be6b02b80.webp',
     // bands and sections
     'gat-band-offer' => '2025/07/untitled-design-28-6888c4e247ba1-1.webp',
     'gat-band-reviews' => '2025/07/untitled-design-32-1-6889da3709021.webp',

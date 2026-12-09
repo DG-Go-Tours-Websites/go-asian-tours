@@ -5,7 +5,7 @@ Content mode 2 (copy an existing website). Source: https://goasiantours.com/ (Wo
 Mapping (approved by the owner, 2026-12-07): the three regions are the tour types, the 19 countries are destinations, the theme categories are travel styles, all 116 packages keep their slugs, the 56 articles become travel guides. Skipped: `/test/`, `/coming-soon/`, `/refined-japan/` (an old page with no content of its own). Not copied: tracking codes, analytics IDs, chat widget, newsletter form, third-party account details.
 
 ## Files and commands
-- Extracted data: `database/seeders/data/source/destinations.json` (16 country pages), `packages.json` (116), `posts.json` (56), `page-content.json` (Terms, Privacy, 16 FAQs, 8 team members, 92 reviews).
+- Extracted data: `database/seeders/data/source/destinations.json` (16 country pages), `packages.json` (116), `posts.json` (56; the photos in the article text are kept as `src:` references and copied by the importer), `page-content.json` (Terms, Privacy, 16 FAQs, 8 team members, 92 reviews).
 - Scripts: `extract-asia-destinations.mjs`, `extract-asia-packages.mjs` (+ `-lib`), `extract-asia-pages.mjs`, `extract-posts.mjs`, `fetch-design-images.php` (the 29 design photos `gat-*` into `database/seed-images`).
 - Load: `php artisan source:import` (idempotent; `--refresh` overwrites, `--only=...`, `--no-images`). Photos are downloaded once into Media (`media.original_name` = `src:YYYY/MM/file`).
 - Home, About, Why Us and the shared sections (consult strip, the GoAsianTours difference, the GoAsianTours Standard, offer band, Our Story, gallery, partners, request a quote) were transcribed into the Blade views and `PagesSeeder`.

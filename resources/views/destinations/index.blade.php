@@ -19,7 +19,7 @@
 <section aria-label="Featured destinations" class="grid gap-2.5 sm:grid-cols-2">
     @foreach($tiles as $d)
         <a href="{{ route('destinations.show', $d->slug) }}" class="gat-tile h-80 bg-brand-pine sm:h-[28rem] lg:h-[37.5rem]">
-            @if($p = $media('gat-dest-'.$d->slug)?->path ?? $d->image)<x-picture :path="$p" alt="" sizes="(min-width: 640px) 50vw, 100vw" class="h-full w-full object-cover"/>@endif
+            @if($p = ($media('gat-destpage-'.$d->slug) ?? $media('gat-dest-'.$d->slug))?->path ?? $d->image)<x-picture :path="$p" alt="" sizes="(min-width: 640px) 50vw, 100vw" class="h-full w-full object-cover"/>@endif
             <span class="absolute bottom-8 left-[1.875rem] z-10 lg:bottom-10">
                 <span class="block font-display text-[1.75rem] font-light uppercase leading-tight">{{ $d->name }}</span>
                 <span class="mt-4 inline-flex min-h-[3.25rem] min-w-[13.5rem] items-center justify-center gap-2 border border-white px-7 font-display text-lg font-light uppercase">Explore <x-icon name="arrow-right" class="size-4"/></span>
@@ -37,22 +37,22 @@
 
 @foreach($tiles as $n => $d)
     @php $grey = $n % 2 === 0; $places = $d->placeList(); $imgs = $d->place_images ?? []; @endphp
-    <section class="{{ $grey ? 'gat-section-grey lg:pt-[4.75rem]' : 'bg-white lg:pt-[10.4rem]' }} pb-12 pt-12 lg:pb-8" aria-labelledby="row-{{ $d->slug }}">
-        <div class="container-x grid gap-8 lg:items-center lg:gap-8 {{ $grey ? 'lg:grid-cols-[14.6rem_1fr]' : 'lg:grid-cols-[1fr_14.6rem]' }}">
-            <div class="mobile-center {{ $grey ? '' : 'lg:order-2' }} lg:pt-14">
+    <section class="{{ $grey ? 'gat-section-grey lg:pb-[1.4rem] lg:pt-[3.3rem]' : 'bg-white lg:pb-[8.9rem] lg:pt-[8.9rem]' }} pb-12 pt-12" aria-labelledby="row-{{ $d->slug }}">
+        <div class="container-x grid gap-8 lg:items-start lg:gap-8 {{ $grey ? 'lg:grid-cols-[14.6rem_1fr]' : 'lg:grid-cols-[1fr_14.6rem]' }}">
+            <div class="mobile-center {{ $grey ? '' : 'lg:order-2' }} lg:pt-[4.4rem]">
                 <h3 id="row-{{ $d->slug }}" class="font-display text-[1.875rem] font-light uppercase leading-tight"><a href="{{ route('destinations.show', $d->slug) }}" class="hover:text-brand-copper">{{ $d->name }}</a></h3>
                 @if($text = $d->overview ?: $d->tagline)<p class="mt-3 text-lg leading-normal">{{ $text }}</p>@endif
-                <button type="button" class="btn btn-outline btn-sm mt-8 border-ink/40 text-ink-soft" data-title="Plan your {{ $d->name }} journey" @click="$store.modal.show({form:'header_modal', ...$el.dataset})">Get Quote</button>
+                <button type="button" class="btn btn-outline btn-sm mt-12 min-h-[3.125rem] border-ink/40 px-[1.875rem] text-xl text-ink-soft" data-title="Plan your {{ $d->name }} journey" @click="$store.modal.show({form:'header_modal', ...$el.dataset})">Get Quote</button>
             </div>
             <div class="min-w-0">
-                <div id="row-arrows-{{ $d->slug }}" class="mb-14 justify-end max-lg:hidden"></div>
+                <div id="row-arrows-{{ $d->slug }}" class="mb-[4.625rem] justify-end max-lg:hidden"></div>
                 @if($places)
                     <div data-carousel="all" data-carousel-arrows="#row-arrows-{{ $d->slug }}" class="flex snap-x snap-mandatory gap-2.5 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
                         @foreach($places as [$name, $note])
                             <a href="{{ route('destinations.show', $d->slug) }}" class="group flex w-[80%] shrink-0 snap-start flex-col bg-brand-pine text-white sm:w-[calc(50%-0.32rem)] lg:w-[calc(33.333%-0.42rem)]">
                                 <span class="block h-60 overflow-hidden bg-brand-frost sm:h-[18.75rem]">@if($p = $imgs[$name] ?? null)<x-picture :path="$p" alt="" sizes="(min-width: 1024px) 22rem, 80vw" class="h-full w-full object-cover transition duration-700 group-hover:scale-105"/>@endif</span>
                                 <span class="block px-4 pb-5 pt-5">
-                                    <span class="flex items-center gap-2 font-display text-lg font-medium leading-none">{{ $name }}, {{ $d->name }} <x-icon name="arrow-right" class="size-4"/></span>
+                                    <span class="flex items-center gap-2 font-display text-lg font-medium leading-none">{{ $name }}, {{ $d->name }} <x-icon name="arrow-right" class="ml-2 size-6 font-light"/></span>
                                     @if($note)<span class="mt-3 block text-[0.9375rem] font-light leading-tight">{{ $note }}</span>@endif
                                 </span>
                             </a>

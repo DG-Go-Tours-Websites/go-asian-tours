@@ -237,12 +237,12 @@ function initCarousels() {
         const light = track.hasAttribute('data-carousel-light');
         const hide = bp === 'all' ? '' : bp === 'sm' ? 'sm:hidden' : 'md:hidden';
         const slot = track.dataset.carouselArrows ? document.querySelector(track.dataset.carouselArrows) : null;
-        const arrow = (dir) => `<button type="button" data-dir="${dir}" aria-label="${dir < 0 ? 'Previous' : 'Next'}" class="grid size-12 place-items-center bg-brand-pine text-white transition hover:bg-brand-copper disabled:cursor-default disabled:bg-brand-pine/35 disabled:hover:bg-brand-pine/35 ${light ? 'ring-1 ring-white/25' : ''}"><svg viewBox="0 0 24 24" class="size-5 ${dir < 0 ? 'rotate-180' : ''}" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>`;
+        const arrow = (dir) => `<button type="button" data-dir="${dir}" aria-label="${dir < 0 ? 'Previous' : 'Next'}" class="grid h-12 w-10 place-items-center rounded-[3px] bg-brand-pine text-white sm:h-[3.625rem] sm:w-[2.8125rem] transition hover:bg-brand-copper disabled:cursor-default disabled:bg-brand-pine/35 disabled:hover:bg-brand-pine/35 ${light ? 'ring-1 ring-white/25' : ''}"><svg viewBox="0 0 24 24" class="size-6 ${dir < 0 ? 'rotate-180' : ''}" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>`;
         const nav = document.createElement('div');
         nav.className = `mt-6 flex items-center justify-center gap-4 ${hide}`;
         track.after(nav);
         const arrows = slot || nav;
-        if (slot) slot.classList.add('flex', 'gap-2', ...(hide ? [hide] : []));
+        if (slot) slot.classList.add('flex', 'gap-[0.9375rem]', ...(hide ? [hide] : []));
         // One "position" per card step; when several cards are visible (desktop) there are fewer positions than cards.
         const step = () => (items[1].offsetLeft - items[0].offsetLeft) || items[0].offsetWidth || 1;
         const positions = () => Math.max(1, items.length - Math.max(1, Math.round((track.clientWidth + 20) / step())) + 1);
@@ -251,7 +251,7 @@ function initCarousels() {
         const on = light ? 'bg-brand-clay' : 'bg-brand-copper';
         const build = () => {
             count = positions();
-            const barHtml = `<div class="flex items-center gap-2 sm:gap-4" aria-hidden="true">${Array.from({ length: count }, () => `<span class="h-[3px] w-10 transition-colors sm:w-20 ${off}"></span>`).join('')}</div>`;
+            const barHtml = `<div class="flex items-center gap-2 sm:gap-4" aria-hidden="true">${Array.from({ length: count }, () => `<span class="h-1 w-10 transition-colors sm:h-1.5 sm:w-20 ${off}"></span>`).join('')}</div>`;
             if (slot) { slot.innerHTML = arrow(-1) + arrow(1); nav.innerHTML = barHtml; } else nav.innerHTML = arrow(-1) + barHtml + arrow(1);
             bars = [...nav.querySelectorAll('span')];
             buttons = [...arrows.querySelectorAll('button')];

@@ -24,9 +24,12 @@
     $countryOptions = collect(Countries::all())->map(fn ($c, $iso) => "{$c[0]} ({$c[1]})")->all();
     $submitted = old('form_id') === $formId;
     $compact = ($quiz || $modal) && ! $inNoscript;   // shorter layout: tighter spacing, paired fields, optional request box
+    // full-size forms (package Enquire Now, contact) look like the goasiantours.com forms: large labels, placeholders, 55px fields
+    $big = ! $compact && ! $newsletter && ! $inNoscript;
+    $contact = $formName === 'contact';
 @endphp
 <form method="POST" action="{{ route('enquiry.store') }}" id="{{ $formId }}"
-      x-data="enquiryForm({ eager: {{ $eager ? 'true' : 'false' }}, formName: @js($formName) })" data-phones="{{ json_encode(Countries::forScript()) }}" @submit.prevent="submit($event)" class="{{ $compact ? 'space-y-3 [&_.field-input]:!min-h-11 [&_.field-input]:!py-2 [&_.field-label]:!mb-0.5'.($modal ? ' max-sm:!space-y-2 max-sm:[&_.field-input]:!min-h-10 max-sm:[&_.field-input]:!py-1.5' : '') : 'space-y-4' }}" aria-labelledby="{{ $formId }}-legend">
+      x-data="enquiryForm({ eager: {{ $eager ? 'true' : 'false' }}, formName: @js($formName) })" data-phones="{{ json_encode(Countries::forScript()) }}" @submit.prevent="submit($event)" class="{{ $big ? ($contact ? 'gat-form ' : 'gat-form gat-form-lg ') : '' }}{{ $compact ? 'space-y-3 [&_.field-input]:!min-h-11 [&_.field-input]:!py-2 [&_.field-label]:!mb-0.5'.($modal ? ' max-sm:!space-y-2 max-sm:[&_.field-input]:!min-h-10 max-sm:[&_.field-input]:!py-1.5' : '') : 'space-y-4' }}" aria-labelledby="{{ $formId }}-legend">
     @csrf
     <span id="{{ $formId }}-legend" class="sr-only">Enquiry form</span>
     <input type="hidden" name="form_id" value="{{ $formId }}">
@@ -58,26 +61,27 @@
         </div>
     @else
     <div class="grid {{ $compact ? 'gap-3' : 'gap-4' }} sm:grid-cols-2 {{ $modal ? 'max-sm:grid-cols-2 max-sm:gap-2' : '' }}">
-        <x-form-field name="first_name" label="First name" :form-id="$formId" :hide-label="$compact" :bag="$bag" required autocomplete="given-name"/>
-        <x-form-field name="last_name" label="Last name" :form-id="$formId" :hide-label="$compact" :bag="$bag" required autocomplete="family-name"/>
+        <x-form-field name="first_name" :label="$big ? 'First Name' : 'First name'" :placeholder="$big ? ($contact ? 'Enter your first name' : 'Enter first name') : ''" :form-id="$formId" :hide-label="$compact" :bag="$bag" required autocomplete="given-name"/>
+        <x-form-field name="last_name" :label="$big ? 'Last Name' : 'Last name'" :placeholder="$big ? ($contact ? 'Enter your last name' : 'Enter last name') : ''" :form-id="$formId" :hide-label="$compact" :bag="$bag" required autocomplete="family-name"/>
     </div>
-    <x-form-field name="email" type="email" label="Email" :form-id="$formId" :hide-label="$compact" :bag="$bag" required autocomplete="email"/>
+    <x-form-field name="email" type="email" :label="$contact ? 'Email Address' : 'Email'" :placeholder="$big ? ($contact ? 'Enter your email address' : 'Enter email address') : ''" :form-id="$formId" :hide-label="$compact" :bag="$bag" required autocomplete="email"/>
 
-    <div class="grid {{ $compact ? 'gap-3' : 'gap-4' }} grid-cols-[minmax(0,10rem)_1fr]">
-        <x-form-field name="phone_country" type="select" label="Country code" :form-id="$formId" :hide-label="$compact" :bag="$bag" :options="$countryOptions" :value="'US'" required/>
-        <x-form-field name="phone" type="tel" label="Phone" :form-id="$formId" :hide-label="$compact" :bag="$bag" required autocomplete="tel-national" placeholder="e.g. 555 123 4567"/>
+    <div class="grid {{ $compact ? 'gap-3' : 'gap-4' }} {{ $big && ! $contact ? 'grid-cols-[minmax(0,14.7rem)_1fr]' : 'grid-cols-[minmax(0,10rem)_1fr]' }}">
+        <x-form-field name="phone_country" type="select" :label="$big ? 'Country Code' : 'Country code'" :form-id="$formId" :hide-label="$compact" :bag="$bag" :options="$countryOptions" :value="'US'" required/>
+        <x-form-field name="phone" type="tel" :label="$contact ? 'Phone Number' : 'Phone'" :form-id="$formId" :hide-label="$compact" :bag="$bag" required autocomplete="tel-national" placeholder="e.g. 555 123 4567"/>
     </div>
 
     @if($extras)
         <div class="grid gap-4 sm:grid-cols-3 {{ $modal ? 'max-sm:grid-cols-3 max-sm:gap-2 max-sm:[&_.field-input]:!px-2 max-sm:[&_.field-input]:!text-sm' : '' }}">
             <x-form-field name="time_of_year" type="select" :label="$modal ? 'Season' : 'Time of year'" :form-id="$formId" :hide-label="$compact" :bag="$bag" :options="['Spring' => 'Spring', 'Summer' => 'Summer', 'Autumn' => 'Autumn', 'Winter' => 'Winter']"/>
-            <x-form-field name="group_size" type="select" label="Group size" :form-id="$formId" :hide-label="$compact" :bag="$bag" :options="array_combine(array_merge(range(1, 8), ['9 or more']), array_merge(range(1, 8), ['9 or more']))"/>
-            <x-form-field name="nights" type="select" label="Nights" :form-id="$formId" :hide-label="$compact" :bag="$bag" :options="collect([...range(1, 20), '21+'])->mapWithKeys(fn ($n) => [(string) $n => (string) $n])->all()"/>
+            <x-form-field name="group_size" type="select" :label="$big ? 'Approx. Group Size' : 'Group size'" :placeholder="$big ? 'How many people?' : ''" :form-id="$formId" :hide-label="$compact" :bag="$bag" :options="array_combine(array_merge(range(1, 8), ['9 or more']), array_merge(range(1, 8), ['9 or more']))"/>
+            <x-form-field name="nights" type="select" :label="$big ? 'Number of Nights' : 'Nights'" :placeholder="$big ? 'How many nights?' : ''" :form-id="$formId" :hide-label="$compact" :bag="$bag" :options="collect([...range(1, 20), '21+'])->mapWithKeys(fn ($n) => [(string) $n => (string) $n])->all()"/>
         </div>
     @endif
 
-    <div class="space-y-4">
-        <x-form-field name="travel_date" type="date" :min="now()->format('Y-m-d')" label="Preferred travel date (approx.)" :form-id="$formId" :hide-label="$compact" :bag="$bag"/>
+    {{-- the contact form on the source asks no travel date --}}
+    <div class="space-y-4 {{ $contact ? 'hidden' : '' }}">
+        <x-form-field name="travel_date" type="date" :min="now()->format('Y-m-d')" :label="$big ? 'Proposed Travel Date' : 'Preferred travel date (approx.)'" :form-id="$formId" :hide-label="$compact" :bag="$bag"/>
     </div>
     @if($compact)
         <div x-data="{ more: {{ $modal ? 'window.innerWidth >= 640' : 'false' }} }">
@@ -89,7 +93,7 @@
             </div>
         </div>
     @else
-        <x-form-field name="special_request" type="textarea" label="Special request" :form-id="$formId" :hide-label="$compact" :bag="$bag" :rows="3"
+        <x-form-field name="special_request" type="textarea" :label="$contact ? 'Your Message' : ($big ? 'Any Special Request?' : 'Special request')" :placeholder="$big ? ($contact ? 'How can we help you?' : 'Any special requests?') : ''" :form-id="$formId" :hide-label="$compact" :bag="$bag" :rows="$big ? 7 : 3"
                       :x-value="$modal ? '$store.modal.prefill' : null"/>
     @endif
     @endif
@@ -132,7 +136,7 @@
     <p x-show="success" x-cloak class="font-bold" role="status" x-text="message"></p>
     @if(session('newsletter_done'))<p class="font-bold" role="status">{{ session('newsletter_done') }}</p>@endif
     @else
-    <button type="submit" class="btn btn-primary btn-lg w-full {{ $modal ? 'max-sm:!min-h-11 max-sm:!py-2.5' : '' }}" :disabled="sending || success">
+    <button type="submit" class="btn btn-primary {{ $contact ? 'btn-sm ml-auto flex min-w-[10rem]' : ($big ? 'w-full min-h-[3.4375rem] text-xl' : 'btn-lg w-full') }} {{ $modal ? 'max-sm:!min-h-11 max-sm:!py-2.5' : '' }}" :disabled="sending || success">
         <span x-show="!sending && !success">{{ $submitLabel }}</span>
         <span x-show="sending" x-cloak>Sending...</span>
         <span x-show="success" x-cloak>Thank you!</span>

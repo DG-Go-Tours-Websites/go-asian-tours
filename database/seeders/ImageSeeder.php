@@ -37,6 +37,8 @@ class ImageSeeder extends Seeder
         'gat-dest-vietnam' => 'Boats with sun umbrellas below a pagoda among limestone peaks in Ninh Binh, Vietnam',
         'gat-dest-thailand' => 'A woman on a beach seen through a sea cave, with limestone islands offshore in Thailand',
         'gat-dest-singapore' => 'The Merlion statue facing the Marina Bay Sands towers in Singapore',
+        'gat-destpage-vietnam' => 'Limestone islands rising from the emerald water of Ha Long Bay, Vietnam',
+        'gat-destpage-thailand' => 'Long-tail boats moored below limestone cliffs on a Thai island',
         // bands and sections
         'gat-band-offer' => 'A woman in a kimono with an umbrella on a lantern-lit street below a pagoda in Kyoto, Japan',
         'gat-band-reviews' => 'Marina Bay Sands and the Singapore waterfront at dusk',

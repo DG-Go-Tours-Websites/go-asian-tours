@@ -156,13 +156,13 @@
 </section>
 @endif
 
-<section id="enquire" class="scroll-mt-24 bg-brand-pine py-14 sm:py-16" aria-labelledby="enquire-title">
+<section id="enquire" class="scroll-mt-24 bg-brand-pine py-14 sm:py-[3.75rem]" aria-labelledby="enquire-title">
     <div class="container-x">
-        <div class="bg-white px-5 py-10 sm:px-10">
-            <div class="mx-auto max-w-xl">
+        <div class="bg-white px-5 py-10 sm:px-10 lg:p-[5.625rem]">
+            <div class="mx-auto max-w-[41.875rem]">
                 <h2 id="enquire-title" class="gat-h2 text-center lg:!text-[3.125rem]">Enquire Now</h2>
                 <p class="mt-2 text-center text-xl text-brand-pine-dark sm:text-[1.6875rem]">Check availability and start your booking...</p>
-                <div class="mt-8"><x-enquiry-form form-id="package-quote" form-name="package_quote" :package="$p" :extras="true"/></div>
+                <div class="mt-8 lg:mt-[4.5rem]"><x-enquiry-form form-id="package-quote" form-name="package_quote" :package="$p" :extras="true" submit-label="Submit Enquiry"/></div>
             </div>
         </div>
     </div>

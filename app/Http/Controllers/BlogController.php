@@ -24,7 +24,6 @@ class BlogController extends Controller
 
         return view('blog.show', [
             'post' => $post,
-            'related' => Post::published()->where('id', '!=', $post->id)->when($post->category, fn ($q) => $q->where('category', $post->category))->take(3)->get(),
             'seo' => Seo::make($post->seo_title ?: $post->title, $post->meta_description ?: $post->excerpt, [
                 'image' => $post->image, 'noindex' => $post->noindex, 'type' => 'article',
                 'breadcrumbs' => [['name' => 'Home', 'url' => url('/')], ['name' => 'Travel guides', 'url' => route('blog.index')], ['name' => $post->title, 'url' => route('blog.show', $post->slug)]],

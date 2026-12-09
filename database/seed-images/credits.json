@@ -421,5 +421,23 @@
         "artist": "Go Asian Tours",
         "license": "Owned by Go Asian Tours (used with the owner's confirmation)",
         "license_url": ""
+    },
+    {
+        "slug": "gat-destpage-vietnam",
+        "type": "owner",
+        "title": "untitled-design-2025-08-04t183403295-68908ca460e0c.webp",
+        "page": "https://goasiantours.com/wp-content/uploads/2025/07/untitled-design-2025-08-04t183403295-68908ca460e0c.webp",
+        "artist": "Go Asian Tours",
+        "license": "Owned by Go Asian Tours (used with the owner's confirmation)",
+        "license_url": ""
+    },
+    {
+        "slug": "gat-destpage-thailand",
+        "type": "owner",
+        "title": "untitled-design-25-6888be6b02b80.webp",
+        "page": "https://goasiantours.com/wp-content/uploads/2025/07/untitled-design-25-6888be6b02b80.webp",
+        "artist": "Go Asian Tours",
+        "license": "Owned by Go Asian Tours (used with the owner's confirmation)",
+        "license_url": ""
     }
 ]
