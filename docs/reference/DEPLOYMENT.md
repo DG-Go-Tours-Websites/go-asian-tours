@@ -1,6 +1,6 @@
 # Deployment: Hostinger shared / Business web hosting (hPanel)
 
-> First install done 2026-12-09 on Hostinger at the temporary address https://willing-powderblue-guanaco-28.hostingersite.com/ (GitHub: DG-france/go-asian-tours). goasiantours.com still serves the existing WordPress site; when this site replaces it, point the domain here and change `APP_URL` in the server `.env` and `GAT_URL` in `.deploy.env`. The new hPanel website defaulted to PHP 8.3: the first line of `public/.htaccess` selects PHP 8.4 (the same line hPanel writes).
+> First install done 2026-12-09 on Hostinger at the temporary address https://willing-powderblue-guanaco-28.hostingersite.com/ (GitHub: DG-Go-Tours-Websites/go-asian-tours). goasiantours.com still serves the existing WordPress site; when this site replaces it, point the domain here and change `APP_URL` in the server `.env` and `GAT_URL` in `.deploy.env`. The new hPanel website defaulted to PHP 8.3: the first line of `public/.htaccess` selects PHP 8.4 (the same line hPanel writes).
 
 ## Go Asian Tours on Hostinger (quick path, when hosting is chosen)
 Planned layout (as on the sister sites): app in `~/domains/<domain>/app`, `public_html` symlinked to `app/public`. Host details (never passwords) go in the git-ignored `.deploy.env`: `GAT_SSH_HOST`, `GAT_SSH_PORT`, `GAT_SSH_USER`, `GAT_REMOTE_APP`, `GAT_URL`, `GAT_REPO`, DB names.
